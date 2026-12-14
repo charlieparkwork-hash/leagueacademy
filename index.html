@@ -224,12 +224,12 @@ td:first-child small{display:block;font-weight:400;color:var(--muted);font-size:
 .pin{width:100%;max-width:520px}
 .pl .pin{margin-right:clamp(0px,3vw,48px)}
 .pr .pin{margin-left:clamp(0px,3vw,48px)}
-.phil h2{font-size:clamp(32px,3.6vw,46px);margin-top:14px;font-weight:600}
+.phil h2{font-size:clamp(32px,3.6vw,46px);margin-top:0;font-weight:600}
 .pr h2{color:#fff}.pr .eyebrow{color:var(--gold)}
 .tri{margin:clamp(28px,4vw,48px) 0 0}
 .tri svg{display:block;width:100%;height:auto;overflow:visible}
-.tri .tn{fill:var(--crim);font:600 13px var(--sans);letter-spacing:.2em}
-.tri .tc1{fill:var(--ink);font:italic 400 27px var(--serif)}
+.tri .tn{fill:var(--ink);font:600 30px var(--serif)}.tri .tc0{fill:var(--gold);font:700 10px var(--sans);letter-spacing:.24em}
+.tri .tc1{fill:#fff;font:italic 400 25px var(--serif)}
 .mission{margin-top:clamp(28px,4vw,48px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--gold);font:italic 400 clamp(30px,3.4vw,44px)/1.3 var(--serif);color:#fff}
 .mko{margin-top:28px;font:500 17px/1.8 var(--krs);color:#DCE3EE}
 .pr .pin{align-self:center}
@@ -303,8 +303,8 @@ footer .credit{margin-top:14px;font-size:11.5px;color:#7D766D}
     <div class="cards">
       <a class="card" href="#writing" style="--c:var(--crim)"><img loading="lazy" src="img/p-writing.jpg" alt="A student writing in a notebook"><div><small>정규반 · Levels 1–8</small><h3>에세이 글쓰기</h3><p>브레인스토밍부터 완성된 5문단 에세이까지, 매주 한 편씩 씁니다.</p><span class="go">자세히 →</span></div></a>
       <a class="card" href="#habits" style="--c:var(--green)"><img loading="lazy" src="img/p-reading.jpg" alt="A child reading a book"><div><small>League Prep · Levels 3–8</small><h3>리딩 · 공부 습관</h3><p>유추 문제와 지문 독해. 모든 정답에는 근거를 찾습니다.</p><span class="go">자세히 →</span></div></a>
-      <a class="card" href="#books" style="--c:var(--blue)"><img loading="lazy" src="img/p-books.jpg" alt="Books on a wooden floor"><div><small>Vocabulary · Levels 1–8</small><h3>어휘</h3><p>매주 배운 단어를 확인하고, 에세이에 직접 써 봅니다.</p><span class="go">자세히 →</span></div></a>
-      <a class="card" href="#admissions" style="--c:var(--orange)"><img loading="lazy" src="img/p-test.jpg" alt="A student writing at a desk"><div><small>Level Test</small><h3>레벨테스트</h3><p>짧은 에세이와 리딩으로 꼭 맞는 레벨을 찾아드립니다.</p><span class="go">예약하기 →</span></div></a>
+      <a class="card" href="#books" style="--c:var(--blue)"><img loading="lazy" src="img/p-books.jpg" alt="Books on a wooden floor"><div><small>Levels 1–8</small><h3>어휘</h3><p>매주 배운 단어를 확인하고, 에세이에 직접 써 봅니다.</p><span class="go">자세히 →</span></div></a>
+      <a class="card" href="#admissions" style="--c:var(--orange)"><img loading="lazy" src="img/p-test.jpg" alt="A student writing at a desk"><div><small>입학 · 예약제</small><h3>레벨테스트</h3><p>짧은 에세이와 리딩으로 꼭 맞는 레벨을 찾아드립니다.</p><span class="go">예약하기 →</span></div></a>
     </div>
   </div>
 </section>
@@ -313,29 +313,26 @@ footer .credit{margin-top:14px;font-size:11.5px;color:#7D766D}
 <section class="phil" id="philosophy">
   <div class="pcol pl">
     <div class="pin">
-      <p class="eyebrow">교육 철학</p>
       <h2>Our Philosophy</h2>
       <figure class="tri">
-        <svg viewBox="0 0 600 600" role="img" aria-labelledby="triT">
+        <svg viewBox="0 0 600 520" role="img" aria-labelledby="triT">
           <title id="triT">Writing, Vocabulary and Grammar each feed the others, with strong study habits at the core</title>
-          <defs><marker id="ah" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M2 2L10.5 6L2 10" fill="none" stroke="#0C1D34" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-          <circle cx="300" cy="318" r="214" fill="none" stroke="#D9CFBC" stroke-width="1"/>
-          <g stroke="#0C1D34" stroke-width="1.25" fill="none" marker-start="url(#ah)" marker-end="url(#ah)"><line x1="263.0" y1="168.1" x2="151.7" y2="360.9"/><line x1="188.7" y1="425.0" x2="411.3" y2="425.0"/><line x1="448.3" y1="360.9" x2="337.0" y2="168.1"/></g>
-          <circle cx="300.0" cy="104.0" r="62" fill="#FFFFFF" stroke="#0C1D34" stroke-width="1.25"/><text class="tn" x="300.0" y="109.0" text-anchor="middle">WRITING</text><circle cx="114.7" cy="425.0" r="62" fill="#FFFFFF" stroke="#0C1D34" stroke-width="1.25"/><text class="tn" x="114.7" y="430.0" text-anchor="middle">VOCABULARY</text><circle cx="485.3" cy="425.0" r="62" fill="#FFFFFF" stroke="#0C1D34" stroke-width="1.25"/><text class="tn" x="485.3" y="430.0" text-anchor="middle">GRAMMAR</text>
-          <line x1="274" y1="284" x2="326" y2="284" stroke="#7F610E" stroke-width="1"/>
-          <text class="tc1" x="300" y="316" text-anchor="middle">Strong</text>
-          <text class="tc1" x="300" y="346" text-anchor="middle">Study Habits</text>
-          <line x1="274" y1="364" x2="326" y2="364" stroke="#7F610E" stroke-width="1"/>
+          <defs><marker id="ah" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M3 2.5L11 6L3 9.5" fill="none" stroke="#0C1D34" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+          <g stroke="#E8B848" stroke-width="1" stroke-dasharray="1 6" stroke-linecap="round"><line x1="300.0" y1="241.3" x2="300.0" y2="118.0"/><line x1="226.8" y1="366.5" x2="115.2" y2="429.2"/><line x1="373.2" y1="366.5" x2="484.8" y2="429.2"/></g>
+          <g stroke="#0C1D34" stroke-width="1" fill="none" marker-start="url(#ah)" marker-end="url(#ah)"><line x1="284.7" y1="121.8" x2="111.3" y2="414.2"/><line x1="126.0" y1="440.0" x2="474.0" y2="440.0"/><line x1="488.7" y1="414.2" x2="315.3" y2="121.8"/></g>
+          <circle cx="300" cy="96" r="12" fill="#fff" stroke="#0C1D34" stroke-width="1"/><circle cx="300" cy="96" r="4.5" fill="#E8B848"/><circle cx="96" cy="440" r="12" fill="#fff" stroke="#0C1D34" stroke-width="1"/><circle cx="96" cy="440" r="4.5" fill="#E8B848"/><circle cx="504" cy="440" r="12" fill="#fff" stroke="#0C1D34" stroke-width="1"/><circle cx="504" cy="440" r="4.5" fill="#E8B848"/><text class="tn" x="300" y="56" text-anchor="middle">Writing</text><text class="tn" x="96" y="492" text-anchor="middle">Vocabulary</text><text class="tn" x="504" y="492" text-anchor="middle">Grammar</text>
+          <circle cx="300" cy="325.3" r="84" fill="#0C1D34"/><circle cx="300" cy="325.3" r="77" fill="none" stroke="#E8B848" stroke-width="1"/>
+          <text class="tc0" x="300" y="303.3" text-anchor="middle">THE CORE</text>
+          <text class="tc1" x="300" y="333.3" text-anchor="middle">Strong</text>
+          <text class="tc1" x="300" y="361.3" text-anchor="middle">Study Habits</text>
         </svg>
       </figure>
     </div>
   </div>
   <div class="pcol pr" id="mission">
     <div class="pin">
-      <p class="eyebrow">우리의 미션</p>
       <h2>Our Mission</h2>
       <p class="mission">To raise independent learners through strong writing and stronger study habits.</p>
-      <p class="mko">탄탄한 글쓰기와 공부 습관으로, 스스로 공부하는 학생을 키웁니다.</p>
     </div>
   </div>
 </section>
@@ -366,7 +363,7 @@ footer .credit{margin-top:14px;font-size:11.5px;color:#7D766D}
 </section>
 
 <section class="stats" aria-label="League in numbers"><div class="wrap">
-  <div class="stat"><b>8</b><span>단계별 레벨<br>Levels 1–8</span></div>
+  <div class="stat"><b>8</b><span>단계별 레벨<br>Level 1부터 8까지</span></div>
   <div class="stat"><b>5</b><span>Level 3부터<br>5문단 에세이</span></div>
   <div class="stat"><b>100</b><span>점 만점<br>리그 글쓰기 루브릭</span></div>
 </div></section>
@@ -406,7 +403,7 @@ footer .credit{margin-top:14px;font-size:11.5px;color:#7D766D}
 
 <section class="sec day" id="admissions">
   <div class="wrap">
-    <div class="title"><p class="eyebrow">Admissions</p><h2>입학 안내</h2><div class="bar"></div></div>
+    <div class="title"><h2>입학 안내</h2><div class="bar"></div></div>
     <div class="adm">
       <div class="admL">
       <ol class="steps">
@@ -416,7 +413,7 @@ footer .credit{margin-top:14px;font-size:11.5px;color:#7D766D}
         <li><i>4</i><div><b>반 배정 · 수업 시작</b><span>레벨에 맞는 반과 교재로 시작합니다.</span></div></li>
       </ol>
       <div class="tt">
-        <h3>시간표 Timetable</h3>
+        <h3>시간표</h3>
         <table>
           <tr><td><span class="lv" style="--c:var(--orange)"></span>Levels 1–2<small>3문단 에세이</small></td><td class="ph">월 · 수</td><td class="ph">14:00–16:00</td></tr>
           <tr><td><span class="lv" style="--c:var(--crim)"></span>Levels 3–5<small>5문단 에세이</small></td><td class="ph">화 · 목</td><td class="ph">16:00–18:00</td></tr>
