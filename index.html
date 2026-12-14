@@ -54,11 +54,11 @@ header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 0 var(-
 .wm{display:flex;flex-direction:column;gap:5px}
 .wm b{font:700 20px/1 var(--serif);letter-spacing:.16em;color:var(--ink)}
 .wm small{font:500 11px/1 var(--kr);letter-spacing:.28em;color:var(--muted)}
-nav{display:flex;gap:34px;margin-left:auto}
+nav{display:flex;gap:26px;margin-left:auto}
 nav a{font:600 15px/1 var(--kr);text-decoration:none;color:var(--ink);padding:12px 0;border-bottom:2px solid transparent}
 nav a:hover{color:var(--crim);border-color:var(--crim)}
 header .btn{padding:14px 20px;font-size:14px;white-space:nowrap}
-@media(max-width:980px){nav{display:none}header .btn{margin-left:auto}}
+@media(max-width:1120px){nav{display:none}header .btn{margin-left:auto}}
 @media(max-width:480px){.wm b{font-size:16px}.wm small{display:none}.lock .cr{height:38px;width:35px}.hb{gap:12px;height:68px}header .btn{padding:12px 14px}header .btn::after{display:none}}
 
 /* hero slider */
@@ -218,12 +218,15 @@ td:first-child small{display:block;font-weight:400;color:var(--muted);font-size:
 
 
 /* philosophy triangle */
-.phil{background:var(--paper)}
-.tri{margin:0 auto;max-width:600px}
+.phil{background:#fff}
+.tri{margin:0 auto;max-width:640px}
 .tri svg{display:block;width:100%;height:auto;overflow:visible}
-.tri .node text{fill:#fff;font:600 25px var(--serif);letter-spacing:.02em}
-.tri .tc{fill:var(--ink);font:700 22px var(--serif);letter-spacing:.06em;text-transform:uppercase}
-
+.tri .tn{fill:#F6F0E3;font:600 24px var(--serif);letter-spacing:.03em}
+.tri .tc1{fill:var(--goldt);font:italic 400 26px var(--serif)}
+.tri .tc2{fill:var(--ink);font:600 23px var(--serif);letter-spacing:.02em}
+.dirlink{text-align:center;margin-top:clamp(36px,5vw,56px)}
+.more{font:600 16px/1 var(--serif);letter-spacing:.04em;color:var(--crim);text-decoration:none;border-bottom:1px solid var(--crim);padding-bottom:6px;display:inline-flex;gap:10px}
+.more::after{content:"→";font-family:var(--sans)}
 
 /* look inside */
 .peek{font:600 15px/1 var(--kr);background:none;border:0;border-bottom:1.5px solid currentColor;padding:6px 0;color:var(--crim);cursor:pointer}
@@ -264,6 +267,7 @@ footer .credit{margin-top:14px;font-size:11.5px;color:#7D766D}
       <a href="#habits">공부 습관</a>
       <a href="#books">교재</a>
       <a href="#admissions">입학 안내</a>
+      <a href="/director">원장 인사말</a>
     </nav>
     <a class="btn solid" href="#admissions">레벨테스트 예약</a>
   </div>
@@ -300,26 +304,21 @@ footer .credit{margin-top:14px;font-size:11.5px;color:#7D766D}
 
 <section class="sec phil" id="philosophy">
   <div class="wrap">
-    <div class="title"><p class="eyebrow">교육 철학</p><h2>Our Teaching Philosophy</h2><div class="bar"></div></div>
+    <div class="title"><h2>Our Philosophy</h2><div class="bar"></div></div>
     <figure class="tri">
-      <svg viewBox="0 0 600 540" role="img" aria-labelledby="triT">
-        <title id="triT">Writing, Vocabulary and Grammar feed each other, with strong study habits at the core</title>
-        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7F610E"/></marker></defs>
-        <g stroke="#7F610E" stroke-width="2.5" fill="none" marker-start="url(#ah)" marker-end="url(#ah)">
-          <line x1="250" y1="176" x2="160" y2="334"/>
-          <line x1="350" y1="176" x2="440" y2="334"/>
-          <line x1="204" y1="430" x2="396" y2="430"/>
-        </g>
-        <circle cx="300" cy="300" r="86" fill="#E3C26A"/>
-        <circle cx="300" cy="300" r="78" fill="none" stroke="#fff" stroke-width="1.5"/>
-        <text x="300" y="284" text-anchor="middle" class="tc">Strong</text>
-        <text x="300" y="312" text-anchor="middle" class="tc">Study</text>
-        <text x="300" y="340" text-anchor="middle" class="tc">Habits</text>
-        <g class="node"><circle cx="300" cy="96" r="82" fill="#7A1528"/><text x="300" y="104" text-anchor="middle">Writing</text></g>
-        <g class="node"><circle cx="112" cy="420" r="82" fill="#0F4D92"/><text x="112" y="428" text-anchor="middle">Vocabulary</text></g>
-        <g class="node"><circle cx="488" cy="420" r="82" fill="#0C5536"/><text x="488" y="428" text-anchor="middle">Grammar</text></g>
+      <svg viewBox="0 0 720 640" role="img" aria-labelledby="triT">
+        <title id="triT">Writing, Vocabulary and Grammar each feed the others, with strong study habits at the core</title>
+        <defs><marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1.5L10.5 6L1 10.5" fill="none" stroke="#7A1528" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <g stroke="#D9CFBC" stroke-width="1" stroke-dasharray="2 5"><line x1="360.0" y1="266.0" x2="360.0" y2="224.0"/><line x1="268.2" y1="425.0" x2="231.8" y2="446.0"/><line x1="451.8" y1="425.0" x2="488.2" y2="446.0"/></g>
+        <g stroke="#7A1528" stroke-width="1.4" fill="none" marker-end="url(#ah)"><line x1="306.9" y1="213.9" x2="196.6" y2="405.1"/><line x1="208.7" y1="412.1" x2="319.1" y2="220.9"/><line x1="249.6" y1="497.0" x2="470.4" y2="497.0"/><line x1="470.4" y1="483.0" x2="249.6" y2="483.0"/><line x1="523.4" y1="405.1" x2="413.1" y2="213.9"/><line x1="400.9" y1="220.9" x2="511.3" y2="412.1"/></g>
+        <circle cx="360" cy="372" r="96" fill="#fff" stroke="#E3C26A" stroke-width="1.5"/>
+        <circle cx="360" cy="372" r="88" fill="none" stroke="#E3C26A" stroke-width=".75"/>
+        <text class="tc1" x="360" y="364" text-anchor="middle">Strong</text>
+        <text class="tc2" x="360" y="394" text-anchor="middle">Study Habits</text>
+        <g><circle cx="360.0" cy="136.0" r="78" fill="#7A1528"/><circle cx="360.0" cy="136.0" r="71" fill="none" stroke="#E3C26A" stroke-width="1"/><text class="tn" x="360.0" y="144.0" text-anchor="middle">Writing</text></g><g><circle cx="155.6" cy="490.0" r="78" fill="#7A1528"/><circle cx="155.6" cy="490.0" r="71" fill="none" stroke="#E3C26A" stroke-width="1"/><text class="tn" x="155.6" y="498.0" text-anchor="middle">Vocabulary</text></g><g><circle cx="564.4" cy="490.0" r="78" fill="#7A1528"/><circle cx="564.4" cy="490.0" r="71" fill="none" stroke="#E3C26A" stroke-width="1"/><text class="tn" x="564.4" y="498.0" text-anchor="middle">Grammar</text></g>
       </svg>
     </figure>
+    <p class="dirlink"><a class="more" href="/director">A Message from the Director</a></p>
   </div>
 </section>
 
@@ -328,7 +327,7 @@ footer .credit{margin-top:14px;font-size:11.5px;color:#7D766D}
     <div>
       <p class="eyebrow">Writing at the centre</p>
       <h2>Every essay is built, part by part.</h2>
-      <p class="lead">리그의 모든 수업은 글쓰기를 중심으로 움직입니다. 학생들은 에세이의 각 부분을 색으로 표시하며 구조를 익히고, 선생님의 첨삭을 거쳐 완성본을 노트에 옮겨 씁니다.</p>
+      <p class="lead">리그는 학생이 스스로 공부하는 힘을 기르도록 돕습니다. 매주 같은 순서로 생각을 정리하고, 직접 쓰고, 첨삭을 받아 고쳐 쓰는 과정을 반복하며 탄탄한 공부 습관을 만들어 갑니다.</p>
       <ol class="flow">
         <li style="--c:var(--orange)"><i>1</i><div><b>Brainstorm</b><span>세 가지 핵심 아이디어, 논지, 그리고 훅</span></div></li>
         <li style="--c:var(--crim)"><i>2</i><div><b>First draft</b><span>왼쪽엔 브레인스토밍, 오른쪽엔 초안</span></div></li>
