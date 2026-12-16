@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월간 리포트 | League Academy 리그아카데미</title>
+<meta name="claude:search" content="A parent page on a writing academy website, made with sample data. A parent sees their child's scanned handwritten essays, each scored out of 100 with six part scores, the score climbing over time, attendance and the teacher's monthly comment, inside the site's own header, menu and footer. Royal blue and gold on white, Korean labels.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<meta name="theme-color" content="#002366">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ---- site chrome (from leagueacademy.kr index.html; rgba/opacity replaced with solid equivalents) ---- */
+:root{--paper:#FFFFFF;--white:#fff;--ink:#1E1A17;--text:#3A3430;--muted:#6E6A60;--rule:#E3E6EC;--gold:#F0BE52;--goldt:#846018;
+--crim:#002366;--crimd:#00194A;--navy:#002366;--navy2:#123A86;
+--serif:"Crimson Text","Noto Serif KR",Georgia,serif;--krs:"Noto Serif KR",serif;--sans:Inter,"Noto Sans KR",Arial,sans-serif;--kr:"Noto Sans KR",sans-serif;}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--white);color:var(--text);font:17px/1.65 var(--kr);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0;color:var(--ink)}
+p{margin:0}
+.cr{display:inline-block;vertical-align:middle;aspect-ratio:2700/2920;flex:none;object-fit:contain}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,20px)}
+.eyebrow{font:700 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--crim)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--kr);text-decoration:none;padding:16px 26px;border-radius:2px;transition:background .2s,color .2s}
+.btn.solid{background:var(--gold);color:var(--crim)}.btn.solid:hover{background:#F1CB6B}
+.btn::after{content:"→";font-family:var(--sans)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.strip{background:var(--crimd);color:#DCE3EE;font:500 13px/1 var(--kr)}
+.strip .wrap{display:flex;gap:22px;align-items:center;justify-content:center;height:40px;max-width:1300px}
+.strip b{color:var(--gold);font-weight:700}
+.strip .r{margin-left:auto;display:flex;gap:18px}
+.strip a{text-decoration:none;color:#DCE3EE}.strip a:hover{color:#fff}
+@media(max-width:700px){.strip .wrap>span:first-child{display:none}.strip .r{margin:0;align-items:center}.strip .wrap{justify-content:center}.strip .r a{display:inline-flex;align-items:center;min-height:40px}}
+header{position:sticky;top:0;z-index:20;background:var(--crim);border-bottom:1px solid #6B5A2E}
+.hb{display:flex;align-items:center;gap:28px;height:80px;max-width:1300px;margin:0 auto;padding-inline:max(5vw,20px)}
+.lock{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--gold);flex:none}
+.lock .cr{height:50px;width:46px}
+.wm{display:flex;flex-direction:column;gap:5px}
+.wm b{font:700 20px/1 var(--serif);letter-spacing:.16em;color:var(--gold)}
+.wm small{font:500 11px/1 var(--kr);letter-spacing:.28em;color:#C9D2E0}
+nav{display:flex;gap:34px;margin-left:auto}
+nav a{font:600 15px/1 var(--kr);text-decoration:none;color:#F3EEDF;padding:12px 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--gold);border-color:var(--gold)}
+header .btn{padding:14px 20px;font-size:14px;white-space:nowrap}
+.mb{display:none;width:44px;height:44px;border:1px solid #84785B;background:none;cursor:pointer;padding:0;flex:none;position:relative}.mb i,.mb i::before,.mb i::after{position:absolute;left:12px;width:18px;height:2px;background:var(--gold);content:"";transition:transform .2s}.mb i{top:21px}.mb i::before{left:0;top:-6px}.mb i::after{left:0;top:6px}header.open .mb i{background:transparent}header.open .mb i::before{transform:translateY(6px) rotate(45deg)}header.open .mb i::after{transform:translateY(-6px) rotate(-45deg)}@media(max-width:1000px){header .btn{margin-left:auto}.mb{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;background:var(--crim);border-top:1px solid #54595F;padding:8px max(5vw,20px) 20px}header.open nav{display:flex}nav a{font-size:17px;padding:16px 0;border-bottom:1px solid #1F3D78}nav a:last-child{border-bottom:0}}@media(max-width:700px){header .btn{margin-left:auto}}
+@media(max-width:480px){.wm b{font-size:16px}.wm small{display:none}.lock .cr{height:38px;width:35px}.hb{gap:12px;height:68px}header .btn{padding:12px 14px}header .btn::after{display:none}}
+@media(max-width:480px){.hb{gap:8px;padding-inline:16px}.lock{gap:9px}.wm b{font-size:13px;letter-spacing:.1em}.lock .cr{height:36px;width:33px}header .btn{padding:0 11px;min-height:44px;font-size:13px}}
+@media(max-width:374px){.wm b{font-size:12px;letter-spacing:.08em}.lock{gap:7px}.hb{gap:8px;padding-inline:12px}header .btn{padding:0 10px}}
+
+footer{background:var(--crimd);color:#A79F94;text-align:center;padding:60px max(5vw,20px) 46px;font:400 13px/1.9 var(--kr)}
+footer .motto{display:block;width:84px;height:auto;margin:0 auto 14px}
+footer .mt{font:italic 400 18px/1.4 var(--serif);color:#EDE4DA;margin-top:8px}
+footer .fw{font:700 15px/1 var(--serif);letter-spacing:.24em;color:#fff;margin:24px 0 16px}
+
+/* ---- monthly report ---- */
+body{font-size:16px}
+.kick{font:700 13px/1.2 var(--kr);color:var(--crim);letter-spacing:.04em}
+.en{font-family:var(--sans);font-weight:400;color:#8A8578}
+
+/* page title band */
+.pt{background:var(--crim);color:#DCE3EE}
+.pt .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);max-width:1300px;margin:0 auto}
+.pt .tx{padding:clamp(40px,5vw,64px) clamp(20px,3vw,40px) clamp(40px,5vw,60px) calc(max(5vw,20px) + clamp(0px,(100vw - 1200px)/2,50px));align-self:center}
+.crumb{font:500 13px/1 var(--kr);color:#AFBBD0;display:flex;gap:8px;flex-wrap:wrap}
+.crumb a{text-decoration:none}.crumb a:hover{color:#fff}
+.pt .eyebrow{color:var(--gold);margin-top:30px}
+.pt h1{color:#fff;font:600 clamp(36px,4.2vw,52px)/1.15 var(--serif);margin-top:14px}
+.pt .who{margin-top:16px;font:500 15px/1.6 var(--kr);color:#C9D2E0}
+.pt .who b{color:#fff;font-weight:500}
+.pt .ph{min-height:300px;border-left:6px solid var(--gold)}
+.pt .ph img{width:100%;height:100%;object-fit:cover}
+@media(max-width:800px){.pt .in{grid-template-columns:minmax(0,1fr)}.pt .ph{min-height:0;height:140px;border-left:0;border-top:5px solid var(--gold);order:-1}}
+
+/* month bar */
+.mbar{border-bottom:1px solid var(--rule);background:#fff}
+.mbar .wrap{display:flex;align-items:center;gap:24px;min-height:84px;flex-wrap:wrap;padding-block:12px}
+.mbar h2{font:600 28px/1.2 var(--serif);margin-right:auto}
+.months{display:flex;gap:4px}
+.months a,.step{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:52px;padding:0 12px;font:600 15px/1 var(--kr);text-decoration:none;color:var(--muted);border-bottom:3px solid transparent}
+.months a:hover,.step:hover{color:var(--crim)}
+.months a[aria-current]{color:var(--crim);border-bottom-color:var(--gold)}
+.steps{display:flex;align-items:center;gap:2px;border-left:1px solid var(--rule);padding-left:16px}
+.step{color:var(--crim);min-width:0}
+.step.off{color:#C4C7CE;pointer-events:none}
+.steps i{width:1px;height:18px;background:var(--rule)}
+.prt{font:600 14px/1 var(--kr);color:var(--crim);background:none;border:1px solid var(--crim);min-height:44px;padding:0 16px;cursor:pointer;border-radius:2px}
+.prt:hover{background:var(--crim);color:#fff}
+@media(max-width:760px){.mbar .wrap{gap:6px 10px}.mbar h2{width:100%;font-size:26px}.steps{border:0;padding:0;margin-left:auto}.prt{display:none}.months a{min-width:44px;padding:0 8px}}
+
+/* sections */
+.rsec{padding-block:clamp(56px,7vw,96px);border-bottom:1px solid var(--rule)}
+.rsec:last-of-type{border-bottom:0}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);margin-bottom:clamp(28px,4vw,44px)}
+.sh h2{font:600 clamp(30px,3.4vw,40px)/1.15 var(--serif)}
+.sh h2 .en{font:italic 400 .62em/1 var(--serif);color:var(--goldt);margin-left:10px}
+.sh p{font:500 15px/1.4 var(--kr);color:var(--muted)}
+.sh p b{color:var(--ink);font-weight:700}
+
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(40px,7vw,96px);align-items:start}
+.letter .rule{width:48px;height:3px;background:var(--gold);margin:18px 0 26px}
+.letter blockquote{margin:0;font:400 clamp(21px,2vw,24px)/1.6 "Crimson Text",Georgia,serif;color:var(--ink)}
+.letter blockquote::first-letter{font-size:3.1em;float:left;line-height:.82;margin:8px 6px 0 0;color:var(--crim);font-weight:600}
+.sig{margin-top:30px;display:flex;align-items:center;gap:16px}
+.sig .cr{width:30px;height:32px}
+.sig b{display:block;font:italic 600 22px/1.1 var(--serif);color:var(--ink)}
+.sig span{display:block;font:500 13px/1.4 var(--kr);color:var(--muted);margin-top:4px}
+.letter .wait{font:400 22px/1.6 var(--serif);color:var(--muted)}
+.figs{border-top:4px solid var(--crim)}
+.fig{padding:24px 0;border-bottom:1px solid var(--rule)}
+.fig .kick{color:var(--muted)}
+.big{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.big b{font:600 clamp(64px,7vw,84px)/.9 var(--serif);color:var(--crim)}
+.big span{font:600 22px/1 var(--serif);color:var(--muted)}
+.delta{margin-top:12px;font:500 15px/1.5 var(--kr);color:var(--text)}
+.delta b{color:var(--crim);font-weight:700}
+.mid{display:flex;align-items:baseline;gap:6px;margin-top:8px}
+.mid b{font:600 48px/1 var(--serif);color:var(--ink)}
+.mid span{font:500 16px/1 var(--kr);color:var(--muted)}
+.att3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.att3 div{border-left:1px solid var(--rule);padding-left:14px}
+.att3 div:first-child{border-left:0;padding-left:0}
+.att3 b{display:block;font:600 40px/1 var(--serif);color:var(--ink)}
+.att3 span{display:block;margin-top:6px;font:500 13px/1 var(--kr);color:var(--muted)}
+@media(max-width:860px){.cover{grid-template-columns:minmax(0,1fr)}}
+
+/* paper (scan) */
+.paper{display:block;background:#fff;border:1px solid var(--rule);padding:0}
+.paper img{width:100%;height:auto}
+a.paper:hover{border-color:#9AA6BD}
+.sheets{display:grid;gap:clamp(24px,3vw,40px)}
+.sheet{margin:0}
+.sheet figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;font:500 13px/1.4 var(--kr);color:var(--muted)}
+.sheet figcaption span{font-weight:700;color:var(--ink)}
+.sheet figcaption a{color:var(--crim);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin-block:-14px}
+.sheet figcaption a::after{content:"↗";margin-left:5px;font-family:var(--sans)}
+.sheet figcaption a:hover{text-decoration:underline}
+.feat .sheet figcaption{margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.feat .sheet figcaption span{font-size:14px}
+/* placeholder paper: no image until the real photo arrives */
+.ptile{position:relative;display:block;aspect-ratio:800/1120;background:#fff;border:1px solid var(--rule);overflow:hidden}
+.ptile i{position:absolute;left:9%;right:9%;height:0;border-top:1px solid #EEF1F6}
+.ptile i:nth-child(1){top:18%}.ptile i:nth-child(2){top:26%}.ptile i:nth-child(3){top:34%}.ptile i:nth-child(4){top:42%}.ptile i:nth-child(5){top:58%}.ptile i:nth-child(6){top:66%}.ptile i:nth-child(7){top:74%}.ptile i:nth-child(8){top:82%}
+.ptile i:nth-child(9){top:10%;bottom:10%;left:16%;right:auto;width:0;height:auto;border-top:0;border-left:1px solid #E3E8F1}
+.ptile span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;padding:6px 12px;font:500 13px/1.3 var(--kr);color:#8A8F9A;white-space:nowrap}
+@media(max-width:600px){.ptile{aspect-ratio:4/3}}
+.ptile.fit{aspect-ratio:var(--ar,3/2)}
+.ptile.fill{aspect-ratio:auto;height:100%;border:0}
+
+/* this month's essays */
+.eg{display:grid;gap:clamp(28px,3.4vw,48px);grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.eg.n1{grid-template-columns:minmax(0,560px)}
+.feat{padding-bottom:clamp(40px,5vw,64px);margin-bottom:clamp(40px,5vw,64px);border-bottom:1px solid var(--rule)}
+.feat:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
+.feat .fh{margin-bottom:clamp(20px,2.6vw,30px)}
+.feat .fh .kick{color:var(--goldt)}
+.feat .fh h3{font:600 clamp(26px,2.8vw,34px)/1.2 var(--serif);margin-top:10px}
+.feat .fh .meta{margin-top:10px}
+.fsc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);margin-top:clamp(28px,3.4vw,40px);align-items:start}
+.fsc .kick{color:var(--muted)}
+.fsc .tot{margin-top:10px}.fsc .tot b{font-size:64px}
+.fsc .parts{border-top:4px solid var(--crim)}
+@media(max-width:760px){.fsc{grid-template-columns:minmax(0,1fr)}}
+.es .meta{margin-top:20px;font:500 13px/1.4 var(--kr);color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.es h3{font:600 23px/1.25 var(--serif);margin-top:8px;color:var(--ink)}
+.tot{display:flex;align-items:baseline;gap:6px;margin-top:14px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.tot b{font:600 44px/1 var(--serif);color:var(--crim)}
+.tot span{font:600 18px/1 var(--serif);color:var(--muted)}
+.parts{width:100%;border-collapse:collapse;font-size:14px}
+.parts td{padding:8px 0;border-bottom:1px solid var(--rule);color:var(--text)}
+.parts td:last-child{text-align:right;font:600 16px/1 var(--serif);color:var(--ink);white-space:nowrap}
+.parts td:last-child small{font-weight:400;color:var(--muted);font-size:14px}
+.tnote{margin-top:14px;font:italic 400 18px/1.5 var(--serif);color:var(--text)}
+@media(max-width:1000px){.eg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.eg,.eg.n1{grid-template-columns:minmax(0,1fr)}}
+
+/* first and now */
+.fn{display:grid;grid-template-columns:minmax(0,1fr) 180px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;max-width:1040px;margin:0 auto}
+.fn figure{margin:0}
+.fn figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;padding-top:12px;border-top:2px solid var(--ink)}
+.fn figcaption span{font:500 14px/1.4 var(--kr);color:var(--muted)}
+.fn figcaption span b{display:block;font:700 15px/1.4 var(--kr);color:var(--ink)}
+.fn figcaption strong{font:600 40px/1 var(--serif);color:var(--crim);white-space:nowrap}
+.fn figcaption strong small{font-size:18px;color:var(--muted)}
+.gain{text-align:center;align-self:center}
+.gain b{display:block;font:600 72px/1 var(--serif);color:var(--crim)}
+.gain span{display:block;margin-top:10px;font:500 14px/1.5 var(--kr);color:var(--muted)}
+.gain i{display:block;width:48px;height:3px;background:var(--gold);margin:0 auto 18px}
+@media(max-width:760px){.fn{grid-template-columns:minmax(0,1fr)}.gain{padding:8px 0}}
+
+/* chart */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:Inter,"Noto Sans KR",sans-serif}
+.ckey{display:flex;gap:22px;flex-wrap:wrap;font:500 13px/1.2 var(--kr);color:var(--muted);margin-top:18px}
+.ckey span{display:inline-flex;align-items:center;gap:8px}
+.ckey i{width:12px;height:12px;border-radius:50%;background:var(--crim);border:2px solid var(--crim)}
+.ckey i.o{background:#fff}
+.ckey i.b{border-radius:0;width:18px;background:#EEF2F8;border:0}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font:500 13px/1.45 var(--kr);padding:8px 12px;white-space:nowrap;display:none;z-index:2}
+.tip b{font:600 18px/1 var(--serif);color:var(--gold);margin-right:6px}
+
+/* attendance */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule);max-width:880px}
+.cal div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);min-height:84px;padding:8px 10px;font:500 14px/1 var(--sans);color:var(--muted);display:flex;flex-direction:column;justify-content:space-between}
+.cal .dh{min-height:0;padding:12px 10px;font:700 13px/1 var(--kr);color:var(--ink);background:#F6F7F9}
+.cal .x{background:#FAFAFB}
+.cal em{font:700 13px/1 var(--kr);font-style:normal;padding:6px 0;text-align:center}
+.cal .p{background:var(--crim);color:#fff}
+.cal .l{background:var(--gold);color:var(--crim)}
+.cal .a{box-shadow:inset 0 0 0 2px #9B2C2C;color:#9B2C2C}
+.cal .a em{color:#9B2C2C}
+.attw{display:grid;grid-template-columns:minmax(0,880px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.alist{border-top:4px solid var(--crim)}
+.alist div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--rule);font:500 15px/1.3 var(--kr)}
+.alist b{font:600 24px/1 var(--serif);color:var(--ink)}
+@media(max-width:1000px){.attw{grid-template-columns:minmax(0,1fr)}.alist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.alist div{flex-direction:column;gap:8px;border-bottom:0;padding:14px 0 0}}
+@media(max-width:600px){.cal div{min-height:58px;padding:6px 4px;font-size:13px}.cal em{font-size:13px;padding:3px 0}.cal .dh{padding:10px 4px;text-align:center}}
+
+/* other reports */
+.others{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.rc{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--rule);border-top:4px solid var(--gold);background:#fff;transition:border-color .2s}
+.rc:hover{border-color:#9AA6BD;border-top-color:var(--gold)}
+.rc .th{height:150px;overflow:hidden;border-bottom:1px solid var(--rule)}
+.rc .th img{width:100%;height:100%;object-fit:contain;background:#fff;padding:10px}
+@media(max-width:600px){.rc .th.ph{display:none}}
+.rc div.b{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.rc small{font:700 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--goldt)}
+.rc h3{font:600 26px/1.15 var(--serif)}
+.rc p{font:500 14px/1.5 var(--kr);color:var(--muted)}
+.rc p b{font:600 20px/1 var(--serif);color:var(--crim)}
+.rc .go{margin-top:auto;padding-top:10px;font:600 14px/1 var(--kr);color:var(--crim)}
+
+.sample{text-align:center;font:400 13px/1.5 var(--kr);color:var(--muted);padding:28px 20px;border-top:1px solid var(--rule)}
+
+@media print{
+  .strip,nav,header .btn,.mb,.steps,.prt,.months,.tip{display:none!important}
+  header{position:static}
+  .rsec{break-inside:avoid-page;padding-block:36px}
+  .es{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+  <span><b>2027 봄학기</b> 신입생 모집 · 레벨테스트 예약 중</span>
+  <span class="r"><span>김하늘 학부모님</span><a href="/">로그아웃</a></span>
+</div></div>
+
+<header>
+  <div class="hb">
+    <a class="lock" href="/" aria-label="League Academy"><img class="cr" src="/img/shield-gold.svg" alt=""><span class="wm"><b>LEAGUE ACADEMY</b><small>리그아카데미</small></span></a>
+    <nav>
+      <a href="/#philosophy">교육 철학</a>
+      <a href="/#programs">교육 과정</a>
+      <a href="/#habits">공부 습관</a>
+      <a href="/#books">교재</a>
+      <a href="/#admissions">입학 안내</a>
+    </nav>
+    <a class="btn solid" href="/#admissions">레벨테스트 예약</a>
+    <button class="mb" type="button" aria-label="메뉴" aria-expanded="false"><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="pt">
+    <div class="in">
+      <div class="tx">
+        <p class="crumb"><a href="/">홈</a><span>›</span><span>학부모</span><span>›</span><span>월간 리포트</span></p>
+        <p class="eyebrow">Monthly Report</p>
+        <h1 id="ptName"></h1>
+        <p class="who" id="ptWho"></p>
+      </div>
+      <div class="ph"><img src="/img/p-writing.jpg" alt=""></div>
+    </div>
+  </section>
+
+  <div class="mbar" id="mbar">
+    <div class="wrap">
+      <h2 id="mTitle"></h2>
+      <div class="months" id="mLinks" aria-label="월 선택"></div>
+      <div class="steps" id="mSteps"></div>
+      <button class="prt" type="button" onclick="print()">PDF 저장</button>
+    </div>
+  </div>
+
+  <div id="report"></div>
+</main>
+
+<p class="sample">샘플 데이터입니다</p>
+
+<footer>
+  <img class="motto" src="/img/shield-gold.svg" alt="League Academy shield" width="84" height="91">
+  <p class="mt">By writing, we learn.</p>
+  <div class="fw">LEAGUE ACADEMY</div>
+  <p>리그아카데미 · 교습과목 외국어(영어)</p>
+  <p>© League Academy</p>
+</footer>
+
+<script src="/p/data.js"></script>
+<script>
+(()=>{const h=document.querySelector('header'),b=h.querySelector('.mb');const set=o=>{h.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>set(!h.classList.contains('open'));h.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)))})();
+
+(()=>{
+const C=window.CHILD,R=window.RUBRIC;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const WD='일월화수목금토';
+const mOf=s=>s.slice(0,7);
+const mNum=m=>+m.slice(5,7);
+const mLong=m=>m.slice(0,4)+'년 '+mNum(m)+'월';
+const dShort=s=>{const d=D(s);return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')'};
+const dLong=s=>{const d=D(s);return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일'};
+const essays=[...(C.essays||[])].sort((a,b)=>a.date<b.date?-1:1);
+const att=C.attendance||[],coms=C.comments||[];
+const months=[...new Set([...essays.map(e=>mOf(e.date)),...att.map(a=>mOf(a.date)),...coms.map(c=>c.month)])].sort();
+const withC=coms.map(c=>c.month).filter(m=>months.includes(m)).sort();
+const isPh=sc=>!!(window.PLACEHOLDER_SCANS&&window.PLACEHOLDER_SCANS.has(sc.id));
+const pagesOf=e=>(e.scans||[]).slice().sort((a,b)=>a.page-b.page);
+const isReal=e=>pagesOf(e).some(sc=>!isPh(sc));
+const realM=essays.filter(isReal).map(e=>mOf(e.date));
+const DEF=realM.length?realM[realM.length-1]:withC.length?withC[withC.length-1]:months[months.length-1];
+const inM=m=>essays.filter(e=>mOf(e.date)===m);
+const avg=m=>{const l=inM(m);return l.length?Math.round(l.reduce((s,e)=>s+e.total,0)/l.length):null};
+const img=s=>window.scanUrl(s.id);
+const first=essays[0];
+const S=C.student||{};
+
+document.getElementById('ptName').textContent=(S.name||'')+' 학생 월간 리포트';
+const teacher=(coms[coms.length-1]||{}).teacher;
+document.getElementById('ptWho').innerHTML='<b>'+esc(S.className||'')+'</b>'+(teacher?' · 담임 '+esc(teacher):'');
+
+const LINES='<i></i>'.repeat(9);
+const tile=(cls)=>'<div class="ptile'+(cls?' '+cls:'')+'" role="img" aria-label="원고 사진 준비 중">'+LINES+'<span>원고 사진 준비 중</span></div>';
+const sheet=(e,p,n,big)=>{
+  const cap=p.label?'<figcaption><span>'+esc(p.label)+'</span>'+(big&&!isPh(p)?'<a href="'+esc(img(p))+'" target="_blank" rel="noopener">원본 보기</a>':'')+'</figcaption>':'';
+  const body=isPh(p)?tile():'<a class="paper" href="'+esc(img(p))+'" target="_blank" rel="noopener"><img src="'+esc(img(p))+'" alt="'+esc(e.title)+(p.label?' · '+esc(p.label):n>1?' · '+p.page+'쪽':'')+'" loading="lazy"></a>';
+  return '<figure class="sheet">'+(big?cap+body:body+cap)+'</figure>'};
+const paper=(e,big)=>{const s=pagesOf(e);return s.length?'<div class="sheets">'+s.map(p=>sheet(e,p,s.length,big)).join('')+'</div>':tile()};
+
+function cover(m){
+  const c=coms.find(x=>x.month===m);
+  const i=months.indexOf(m),pm=months.slice(0,i).reverse().find(x=>avg(x)!=null);
+  const a=avg(m),pa=pm?avg(pm):null,n=inM(m).length;
+  const am=att.filter(x=>mOf(x.date)===m);
+  const cnt=k=>am.filter(x=>x.status===k).length;
+  let delta='';
+  if(a!=null&&pa!=null){const d=a-pa;delta='<p class="delta">'+(d>0?'<b>▲ '+d+'점</b>':d<0?'<b>▼ '+(-d)+'점</b>':'<b>변동 없음</b>')+' · '+mNum(pm)+'월 평균 '+pa+'점</p>'}
+  else if(a!=null)delta='<p class="delta">첫 달 평균</p>';
+  const L=c?'<p class="kick">선생님 코멘트</p><div class="rule"></div><blockquote lang="en">'+esc(c.text)+'</blockquote>'+
+     '<div class="sig"><img class="cr" src="/img/shield-gold.svg" alt=""><div><b>'+esc(c.teacher)+'</b><span>'+mLong(m)+' · '+esc(S.className||'')+'</span></div></div>'
+    :'<p class="kick">선생님 코멘트</p><div class="rule"></div><p class="wait">'+mNum(m)+'월 코멘트는 월말에 올라옵니다.</p>'+(()=>{const pc=coms.filter(x=>x.month<m).pop();return pc?'<p style="margin-top:22px"><a class="step" style="padding:0;justify-content:flex-start" href="#m-'+pc.month+'">'+mNum(pc.month)+'월 코멘트 보기 →</a></p>':''})();
+  return '<section class="rsec"><div class="wrap cover"><div class="letter">'+L+'</div><div class="figs">'+
+    '<div class="fig"><p class="kick">이달 평균 점수</p>'+(a!=null?'<div class="big"><b>'+a+'</b><span>/ 100</span></div>'+delta:'<p class="delta">이달 에세이가 없습니다.</p>')+'</div>'+
+    '<div class="fig"><p class="kick">이달 에세이</p><div class="mid"><b>'+n+'</b><span>편</span></div></div>'+
+    '<div class="fig"><p class="kick">이달 출석 · 수업 '+am.length+'회</p><div class="att3"><div><b>'+cnt('present')+'</b><span>출석</span></div><div><b>'+cnt('late')+'</b><span>지각</span></div><div><b>'+cnt('absent')+'</b><span>결석</span></div></div></div>'+
+    '</div></div></section>';
+}
+
+function partsTable(e){
+  return '<table class="parts"><tbody>'+R.map(r=>'<tr><td>'+esc(r.ko)+' <span class="en">'+esc(r.en)+'</span></td><td>'+esc((e.scores||{})[r.k])+' <small>/ '+r.max+'</small></td></tr>').join('')+'</tbody></table>';
+}
+
+function monthEssays(m){
+  const l=inM(m);if(!l.length)return '';
+  const n=l.length,ft=l.filter(isReal),rest=l.filter(e=>!isReal(e)),rn=rest.length,cols=rn===4?2:Math.min(rn,3);
+  const feat=e=>{const pg=pagesOf(e);
+    return '<article class="es feat" id="e-'+esc(e.id)+'"><div class="fh"><p class="kick">'+(first&&e.id===first.id?'첫 에세이':esc(e.week||'에세이'))+(pg.length>1?' · 초안과 완성본':'')+'</p>'+
+    '<h3 lang="en">'+esc(e.title)+'</h3><p class="meta"><span>'+dLong(e.date)+' ('+WD[D(e.date).getDay()]+')</span><span>'+esc(e.week||'')+'</span></p></div>'+
+    paper(e,true)+'<div class="fsc"><div><p class="kick">루브릭 점수</p><div class="tot"><b>'+esc(e.total)+'</b><span>/ 100</span></div>'+
+    (e.note?'<p class="tnote" lang="en">“'+esc(e.note)+'”</p>':'')+'</div>'+partsTable(e)+'</div></article>'};
+  return '<section class="rsec"><div class="wrap"><div class="sh"><h2>이달의 에세이<span class="en">Essays</span></h2><p><b>'+n+'편</b> · 평균 '+avg(m)+'점</p></div>'+
+   ft.map(feat).join('')+
+   (rn?'<div class="eg'+(rn===1?' n1':'')+'" style="--n:'+cols+'">'+rest.map(e=>'<article class="es" id="e-'+esc(e.id)+'">'+paper(e)+
+   '<p class="meta"><span>'+dShort(e.date)+'</span><span>'+esc(e.week||'')+'</span></p><h3 lang="en">'+esc(e.title)+'</h3>'+
+   '<div class="tot"><b>'+esc(e.total)+'</b><span>/ 100</span></div>'+partsTable(e)+
+   (e.note?'<p class="tnote" lang="en">“'+esc(e.note)+'”</p>':'')+'</article>').join('')+'</div>':'')+'</div></section>';
+}
+
+function firstNow(m){
+  const l=inM(m);if(!l.length||!first)return '';
+  const last=l[l.length-1];if(last.id===first.id)return '';
+  const g=last.total-first.total;
+  const one=e=>{const p=pagesOf(e)[0];return !p||isPh(p)?tile('fit'):'<a class="paper" href="'+esc(img(p))+'" target="_blank" rel="noopener"><img src="'+esc(img(p))+'" alt="'+esc(e.title)+(p.label?' · '+esc(p.label):'')+'"></a>'};
+  const f=(e,k)=>'<figure>'+one(e)+'<figcaption><span><b>'+k+'</b>'+dLong(e.date)+'</span><strong>'+esc(e.total)+'<small> / 100</small></strong></figcaption></figure>';
+  return '<section class="rsec"><div class="wrap"><div class="sh"><h2>처음과 지금<span class="en">First &amp; Now</span></h2><p>'+dLong(first.date).slice(6)+' → '+dLong(last.date).slice(6)+'</p></div>'+
+   '<div class="fn">'+f(first,'첫 에세이')+'<div class="gain"><i></i><b>'+(g>0?'+':'')+g+'</b><span>점 '+(g>=0?'상승':'변화')+'</span></div>'+f(last,mNum(m)+'월 마지막 에세이')+'</div></div></section>';
+}
+
+function chartSec(m){
+  if(!essays.length)return '';
+  return '<section class="rsec"><div class="wrap"><div class="sh"><h2>점수 흐름<span class="en">Progress</span></h2><p>전체 에세이 <b>'+essays.length+'편</b> · '+first.total+'점 → '+essays[essays.length-1].total+'점</p></div>'+
+   '<div class="chart" id="chart"></div><div class="ckey"><span><i></i>'+mNum(m)+'월 에세이</span><span><i class="o"></i>다른 달</span></div></div></section>';
+}
+
+function drawChart(m){
+  const box=document.getElementById('chart');if(!box)return;
+  const W=Math.max(300,box.clientWidth),ph=W<600,H=ph?260:340;
+  const pl=ph?34:44,pr=ph?16:24,pt=30,pb=40;
+  const t0=D(months[0]+'-01').getTime(),lm=months[months.length-1],t1=new Date(+lm.slice(0,4),mNum(lm),1).getTime();
+  const x=t=>pl+(t-t0)/(t1-t0)*(W-pl-pr);
+  const lo=Math.min(50,Math.floor((Math.min(...essays.map(e=>e.total))-5)/10)*10),hi=100;
+  const y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+  let s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="에세이 점수 흐름">';
+  months.forEach(mm=>{const a=x(D(mm+'-01').getTime()),b=x(new Date(+mm.slice(0,4),mNum(mm),1).getTime());
+    if(mm===m)s+='<rect x="'+a+'" y="'+(pt-14)+'" width="'+(b-a)+'" height="'+(H-pt-pb+14)+'" fill="#EEF2F8"/>';
+    s+='<line x1="'+a+'" x2="'+a+'" y1="'+(H-pb)+'" y2="'+(H-pb+6)+'" stroke="#C9CFDA"/>';
+    s+='<text x="'+((a+b)/2)+'" y="'+(H-pb+24)+'" text-anchor="middle" font-size="13" font-weight="'+(mm===m?700:500)+'" fill="'+(mm===m?'#002366':'#6E6A60')+'">'+mNum(mm)+'월</text>'});
+  for(let v=lo;v<=hi;v+=10){s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+(v===lo?'#B9BFCB':'#ECEEF2')+'"/><text x="'+(pl-10)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="13" fill="#8A8578">'+v+'</text>'}
+  const P=essays.map(e=>({e,X:x(D(e.date).getTime()+43200000),Y:y(e.total),on:mOf(e.date)===m}));
+  s+='<polyline fill="none" stroke="#002366" stroke-width="2" stroke-linejoin="round" points="'+P.map(p=>p.X+','+p.Y).join(' ')+'"/>';
+  P.forEach((p,i)=>{
+    s+='<circle cx="'+p.X+'" cy="'+p.Y+'" r="'+(p.on?6:4.5)+'" fill="'+(p.on?'#002366':'#fff')+'" stroke="'+(p.on?'#fff':'#002366')+'" stroke-width="2"/>';
+    if(p.on)s+='<circle cx="'+p.X+'" cy="'+p.Y+'" r="8" fill="none" stroke="#002366" stroke-width="1.5"/>';
+    if((ph?(p.on&&!(P[i+1]&&P[i+1].on)):p.on)||i===0||i===P.length-1)s+='<text x="'+p.X+'" y="'+(p.Y-15)+'" text-anchor="middle" font-size="'+(p.on?15:13)+'" font-weight="'+(p.on?700:500)+'" fill="'+(p.on?'#1E1A17':'#6E6A60')+'">'+p.e.total+'</text>';
+  });
+  P.forEach((p,i)=>{s+='<circle class="hit" data-i="'+i+'" cx="'+p.X+'" cy="'+p.Y+'" r="18" fill="none" pointer-events="all" style="cursor:pointer"></circle>'});
+  s+='</svg><div class="tip" id="tip"></div>';
+  box.innerHTML=s;
+  const tip=box.querySelector('#tip');
+  box.querySelectorAll('.hit').forEach(c=>{
+    const p=P[+c.dataset.i];
+    const show=()=>{tip.innerHTML='<b>'+p.e.total+'</b>'+dShort(p.e.date)+'<br><span lang="en">'+esc(p.e.title)+'</span>';tip.style.display='block';
+      const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,p.X-tw/2))+'px';tip.style.top=(p.Y-tip.offsetHeight-20)+'px'};
+    c.addEventListener('mouseenter',show);c.addEventListener('mouseleave',()=>tip.style.display='none');
+    c.addEventListener('click',()=>{location.hash='#m-'+mOf(p.e.date)});
+  });
+}
+
+function calSec(m){
+  const am=att.filter(x=>mOf(x.date)===m);const by={};am.forEach(a=>by[a.date]=a.status);
+  const y=+m.slice(0,4),mo=mNum(m),days=new Date(y,mo,0).getDate(),lead=(new Date(y,mo-1,1).getDay()+6)%7;
+  const lab={present:'출석',late:'지각',absent:'결석'},cls={present:'p',late:'l',absent:'a'};
+  let g='월화수목금토일'.split('').map(d=>'<div class="dh">'+d+'</div>').join('');
+  for(let i=0;i<lead;i++)g+='<div class="x"></div>';
+  for(let d=1;d<=days;d++){const k=m+'-'+String(d).padStart(2,'0'),st=by[k];
+    g+='<div'+(st?' class="'+cls[st]+'"':'')+'><span>'+d+'</span>'+(st?'<em>'+lab[st]+'</em>':'')+'</div>'}
+  const tail=(7-(lead+days)%7)%7;for(let i=0;i<tail;i++)g+='<div class="x"></div>';
+  const cnt=k=>am.filter(x=>x.status===k).length;
+  return '<section class="rsec"><div class="wrap"><div class="sh"><h2>출석<span class="en">Attendance</span></h2><p>'+esc(S.className||'')+'</p></div>'+
+   '<div class="attw"><div class="cal" role="table" aria-label="'+mLong(m)+' 출석">'+g+'</div><div class="alist">'+
+   '<div><span>수업</span><b>'+am.length+'</b></div><div><span>출석</span><b>'+cnt('present')+'</b></div><div><span>지각</span><b>'+cnt('late')+'</b></div><div><span>결석</span><b>'+cnt('absent')+'</b></div></div></div></div></section>';
+}
+
+function othersSec(m){
+  const o=months.filter(x=>x!==m);if(!o.length)return '';
+  return '<section class="rsec"><div class="wrap"><div class="sh"><h2>다른 달 리포트<span class="en">Reports</span></h2></div><div class="others">'+
+   o.map(mm=>{const l=inM(mm),a=avg(mm),e=l.find(isReal)||l[l.length-1],sc=e&&pagesOf(e)[0];
+    return '<a class="rc" href="#m-'+mm+'">'+(sc?'<div class="th'+(isPh(sc)?' ph':'')+'">'+(isPh(sc)?tile('fill'):'<img src="'+esc(img(sc))+'" alt="" loading="lazy">')+'</div>':'')+
+    '<div class="b"><small>'+mm.slice(0,4)+'</small><h3>'+mNum(mm)+'월 리포트</h3><p>'+(a!=null?'평균 <b>'+a+'</b>점 · 에세이 '+l.length+'편':'에세이 없음')+'</p><span class="go">리포트 보기 →</span></div></a>'}).join('')+
+   '</div></div></section>';
+}
+
+let cur=null;
+function route(scroll){
+  const h=location.hash.match(/^#m-(\d{4}-\d{2})$/);
+  const m=h&&months.includes(h[1])?h[1]:DEF;
+  cur=m;
+  document.title=mLong(m)+' 리포트 · '+(S.name||'')+' | League Academy';
+  document.getElementById('mTitle').textContent=mLong(m)+' 리포트';
+  document.getElementById('mLinks').innerHTML=months.map(mm=>'<a href="#m-'+mm+'"'+(mm===m?' aria-current="page"':'')+'>'+mNum(mm)+'월</a>').join('');
+  const i=months.indexOf(m),pv=months[i-1],nx=months[i+1];
+  document.getElementById('mSteps').innerHTML=(pv?'<a class="step" href="#m-'+pv+'" aria-label="이전 달">‹ '+mNum(pv)+'월</a>':'<span class="step off">‹</span>')+'<i></i>'+(nx?'<a class="step" href="#m-'+nx+'" aria-label="다음 달">'+mNum(nx)+'월 ›</a>':'<span class="step off">›</span>');
+  document.getElementById('report').innerHTML=(inM(m).some(isReal)?monthEssays(m)+cover(m):cover(m)+monthEssays(m))+firstNow(m)+chartSec(m)+calSec(m)+othersSec(m);
+  drawChart(m);
+  const fn=document.querySelector('.fn');if(fn){const im=fn.querySelector('img');if(im){const a=()=>{if(im.naturalWidth)fn.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight)};a();im.addEventListener('load',a)}}
+  if(scroll){const b=document.getElementById('mbar'),hd=document.querySelector('header').offsetHeight;window.scrollTo({top:b.getBoundingClientRect().top+scrollY-hd,behavior:'auto'})}
+}
+addEventListener('hashchange',()=>route(true));
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;drawChart(cur)}});
+route(false);
+})();
+</script>
+</body>
+</html>

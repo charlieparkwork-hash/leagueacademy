@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /desk
+Disallow: /login
+Disallow: /p
 Disallow: /thanks.html
 
 Sitemap: https://leagueacademy.kr/sitemap.xml
