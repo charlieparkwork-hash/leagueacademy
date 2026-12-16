@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#FFFFFF;--white:#fff;--ink:#1E1A17;--text:#3A3430;--muted:#6E6A60;--rule:#E3E6EC;--gold:#F0BE52;--goldt:#846018;
 --crim:#002366;--crimd:#00194A;--green:#002366;--navy:#002366;--blue:#002366;--orange:#002366;--navy2:#123A86;--brown:#4E3629;
@@ -52,114 +52,67 @@ p{margin:0}
 a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .ph{text-decoration:underline dotted currentColor;text-decoration-thickness:1px;text-underline-offset:4px}
 
-/* top strip + header */
-.strip{background:var(--crimd);color:#DCE3EE;font:500 13px/1 var(--kr)}
-.strip .wrap{display:flex;gap:22px;align-items:center;justify-content:center;height:40px;max-width:1300px}
-.strip b{color:var(--gold);font-weight:700}
-.strip .r{margin-left:auto;display:flex;gap:18px}
-.strip a{text-decoration:none;opacity:.9}.strip a:hover{opacity:1}
-@media(max-width:700px){.strip .r{display:none}.strip .wrap{justify-content:center}}
-header{position:sticky;top:0;z-index:20;background:var(--crim);box-shadow:0 1px 0 rgba(232,184,72,.35)}
-.hb{display:flex;align-items:center;gap:28px;height:80px;max-width:1300px;margin:0 auto;padding-inline:max(5vw,20px)}
-.lock{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--gold);flex:none}
-.lock .cr{height:50px;width:46px}
-.wm{display:flex;flex-direction:column;gap:5px}
-.wm b{font:700 20px/1 var(--serif);letter-spacing:.16em;color:var(--gold)}
-.wm small{font:500 11px/1 var(--kr);letter-spacing:.28em;color:#C9D2E0}
-nav{display:flex;gap:34px;margin-left:auto}
-nav a{font:600 15px/1 var(--kr);text-decoration:none;color:#F3EEDF;padding:12px 0;border-bottom:2px solid transparent}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--crim)}
+.hb{display:flex;align-items:center;gap:28px;height:68px;max-width:1300px;margin:0 auto;padding-inline:max(5vw,20px)}
+.lock{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--gold);flex:none}
+.lock .cr{height:40px;width:37px}
+.wm b{font:700 18px/1 var(--serif);letter-spacing:.16em;color:var(--gold)}
+nav{display:flex;gap:30px;margin-left:auto}
+nav a{font:500 14px/1 var(--kr);text-decoration:none;color:#F3EEDF;padding:10px 0;border-bottom:1.5px solid transparent}
 nav a:hover{color:var(--gold);border-color:var(--gold)}
-header .btn{padding:14px 20px;font-size:14px;white-space:nowrap}
-.mb{display:none;width:44px;height:44px;border:1px solid rgba(240,190,82,.55);background:none;cursor:pointer;padding:0;flex:none;position:relative}.mb i,.mb i::before,.mb i::after{position:absolute;left:12px;width:18px;height:2px;background:var(--gold);content:"";transition:transform .2s,opacity .2s}.mb i{top:21px}.mb i::before{left:0;top:-6px}.mb i::after{left:0;top:6px}header.open .mb i{background:transparent}header.open .mb i::before{transform:translateY(6px) rotate(45deg)}header.open .mb i::after{transform:translateY(-6px) rotate(-45deg)}@media(max-width:1000px){header .btn{margin-left:auto}.mb{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;background:var(--crim);border-top:1px solid rgba(240,190,82,.35);padding:8px max(5vw,20px) 20px;box-shadow:0 18px 30px -12px rgba(0,0,0,.45)}header.open nav{display:flex}nav a{font-size:17px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12)}nav a:last-child{border-bottom:0}}@media(max-width:700px){header .btn{display:none}.mb{margin-left:auto}}
-@media(max-width:480px){.wm b{font-size:16px}.wm small{display:none}.lock .cr{height:38px;width:35px}.hb{gap:12px;height:68px}header .btn{padding:12px 14px}header .btn::after{display:none}}
+.login{font:500 13px/1 var(--kr);color:#C9D2E0;text-decoration:none;padding:9px 12px;border:1px solid rgba(240,190,82,.45)}
+.login:hover{color:var(--gold);border-color:var(--gold)}
+@media(max-width:760px){nav{display:none}.login{margin-left:auto}}
+@media(max-width:400px){.wm b{font-size:15px}}
 
-/* hero slider */
-.hero{position:relative;height:clamp(520px,78vh,720px);overflow:hidden;background:var(--ink);color:#fff}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
-.slide.on{opacity:1}
-.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 7s ease}
-.slide.on img{transform:scale(1)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,20,40,.86) 0%,rgba(8,20,40,.62) 45%,rgba(8,20,40,.12) 100%)}
-.hcopy{position:absolute;inset:0;z-index:2;display:flex;align-items:center}
-.hcopy .wrap{width:100%}
-.hcopy .eyebrow{color:var(--gold)}
-.hero h1{color:#fff;font-size:clamp(44px,6vw,80px);font-weight:600;margin-top:22px;max-width:13em;letter-spacing:-.01em}
-.hero h1 em{font-style:italic;color:var(--gold);font-weight:400}
-.hero .ko{font:500 clamp(18px,1.8vw,22px)/1.6 var(--krs);margin-top:22px;color:#F1E9E0;max-width:30em}
-.hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-.dots{position:absolute;z-index:3;left:0;right:0;bottom:120px;display:flex;gap:10px;max-width:1200px;margin:0 auto;padding-inline:max(5vw,20px)}
-.dots button{width:34px;height:4px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer}
-.dots button.on{background:var(--gold)}
-@media(max-width:700px){.hero::after{background:rgba(8,20,40,.7)}.dots{bottom:100px}}
+/* window onto the parent page */
+.win{padding:clamp(36px,6vw,80px) 0 clamp(56px,7vw,96px);border-bottom:1px solid var(--rule)}
+.win h1{text-align:center;font:700 clamp(30px,4.6vw,54px)/1.25 var(--krs);color:var(--crim);letter-spacing:-.01em}
+.win h1 em{font:600 1.08em/1 var(--serif);font-style:normal;color:var(--crim)}
+.win .go{display:flex;justify-content:center;margin-top:clamp(28px,4vw,44px)}
+.pp{max-width:980px;margin:clamp(24px,4vw,44px) auto 0;border:1px solid var(--rule);border-top:4px solid var(--crim);background:#fff;padding:clamp(16px,3vw,32px)}
+.pph{display:flex;align-items:center;gap:12px}
+.who{font:500 14px/1 var(--sans);color:var(--muted)}.who b{font:700 18px/1 var(--kr);color:var(--ink);margin-right:10px}
+.tag{margin-left:auto;font:600 11px/1 var(--kr);color:var(--crim);border:1px solid var(--crim);padding:5px 8px}
+.ln{display:block;width:100%;height:auto;margin-top:14px;overflow:visible}
+.ln .gr line{stroke:#E3E6EC;stroke-width:1}.ln .gr text,.ln .mx text{fill:#8A8F99;font:500 11px var(--sans)}
+.ln polyline{fill:none;stroke:var(--crim);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ln .pt circle{fill:var(--gold);stroke:#fff;stroke-width:2}.ln .pt .hit{fill:transparent;stroke:none}
+.ln .pt:hover circle:not(.hit),.ln .pt:focus circle:not(.hit){fill:var(--crim)}.ln .pt{outline:none;cursor:default}
+.ln .v{fill:var(--ink);font:600 22px var(--serif)}
+.ln polyline{vector-effect:non-scaling-stroke}
+@media(max-width:560px){.ln .gr text,.ln .mx text{font-size:21px}.ln .v{font-size:40px}.ln .pt circle:not(.hit){r:8px;stroke-width:3px}}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font:500 12px/1 var(--kr);padding:7px 9px;transform:translate(-50%,-130%);white-space:nowrap}
+.chart{position:relative}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,3vw,36px);margin-top:clamp(16px,3vw,28px)}
+.es{margin:0}
+.es figcaption{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.es figcaption span{font:600 14px/1 var(--kr);color:var(--ink)}
+.es figcaption b{font:600 clamp(28px,4vw,40px)/1 var(--serif);color:var(--crim)}
+.pg{all:unset;display:block;width:100%;box-sizing:border-box;position:relative;margin-top:12px;cursor:zoom-in;container-type:inline-size;box-shadow:0 0 0 1px #E3E6EC,0 12px 24px -16px rgba(30,26,23,.45)}
+.pg:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.pg img{width:100%}
+.hw{aspect-ratio:210/297;background:#fff repeating-linear-gradient(#fff 0 calc(4.2cqw - 1px),#DCE6F2 calc(4.2cqw - 1px) 4.2cqw);background-position:0 7cqw;padding:7.6cqw 7cqw 6cqw 11cqw;font:400 2.75cqw/4.2cqw Gaegu,var(--kr);color:#2E3138;overflow:hidden;border-left:0;position:relative}
+.hw::before{content:"";position:absolute;top:0;bottom:0;left:8.5cqw;width:1px;background:#F2B8B8}
+.hw p{margin:0;text-indent:3cqw}
+.hw .pr{text-indent:0;font-weight:700;margin-bottom:4.2cqw;font-size:2.9cqw}
+.hw s{text-decoration-color:#2E3138;text-decoration-thickness:.25cqw}
+.hw .tn{text-indent:0;margin-top:4.2cqw;color:#C62828;font:italic 600 3cqw/4.2cqw var(--serif)}
+.red{position:absolute;z-index:2;top:2.2cqw;right:3cqw;width:13cqw;height:13cqw;border:.5cqw solid #C62828;border-radius:50%;display:grid;place-items:center;color:#C62828;font:700 6cqw/1 Gaegu,var(--serif);transform:rotate(-8deg)}
+.parts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+.parts li{display:grid;grid-template-columns:5.6em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font:500 13px/1 var(--sans);color:var(--text)}
+.parts i{height:6px;background:#EEF1F5;display:block}.parts i b{display:block;height:100%;background:var(--crim)}
+.parts em{font-style:normal;font-weight:600;color:var(--ink);text-align:right}.parts small{color:var(--muted);font-weight:400}
+@media(max-width:560px){.parts li{grid-template-columns:minmax(0,1fr) 3.2em;font-size:12px;row-gap:4px}.parts i{grid-column:1/-1;grid-row:2}.parts em{grid-row:1;grid-column:2}}
+.zoom{border:0;padding:0;max-width:min(720px,96vw);width:100%;background:none}
+.zoom::backdrop{background:rgba(10,16,30,.82)}
+.zoom .x{position:fixed;top:10px;right:14px;font:400 36px/1 var(--sans);background:none;border:0;cursor:pointer;color:#fff}
+.zoom .pg{cursor:zoom-out;box-shadow:none}
 
-/* program cards, overlapping the hero */
-.cards{position:relative;z-index:4;margin-top:-80px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.card{background:#fff;box-shadow:0 18px 40px -18px rgba(30,26,23,.35);border-top:4px solid var(--gold);display:flex;flex-direction:column;text-decoration:none;transition:transform .25s}
-.card:hover{transform:translateY(-6px)}
-.card img{aspect-ratio:10/7;object-fit:cover;width:100%}
-.card div{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card small{font:700 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--c)}
-.card h3{font:700 21px/1.3 var(--kr);color:var(--ink)}
-.card p{font-size:15px;color:var(--muted);line-height:1.6}
-.card .go{margin-top:auto;padding-top:10px;font:600 14px/1 var(--kr);color:var(--c)}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr);margin-top:-48px}}
-
-/* stats */
-.stats{background:var(--crim);color:#fff}
-.stats .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.stat{padding:46px 20px;text-align:center;border-left:1px solid rgba(255,255,255,.18)}
-.stat:first-child{border-left:0}
-.stat b{display:block;font:600 clamp(44px,5vw,64px)/1 var(--serif);color:var(--gold)}
-.stat span{display:block;margin-top:12px;font:500 15px/1.4 var(--kr);color:#DCE3EE}
-@media(max-width:560px){.stat{padding:32px 8px}.stat span{font-size:13px}}
-
-/* writing feature */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);align-items:center}
-.split h2{font-size:clamp(34px,4vw,50px);margin-top:14px}
-.split .lead{margin-top:18px;font-size:18px;color:var(--text)}
-.essay{position:relative}
-.essay img{width:100%;box-shadow:0 30px 60px -30px rgba(30,26,23,.5),0 0 0 1px var(--rule);transform:rotate(-1deg)}
-.essay .tag{position:absolute;right:-12px;bottom:28px;background:var(--gold);color:var(--ink);font:700 14px/1.3 var(--kr);padding:14px 18px;box-shadow:0 10px 20px -10px rgba(0,0,0,.4)}
-.essay .tag b{display:block;font:700 30px/1 var(--serif)}
-.flow{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
-.flow li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;align-items:start}
-.flow i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:600 20px/1 var(--serif);font-style:normal;color:var(--gold);background:var(--crim)}
-.flow b{display:block;font:700 17px/1.3 var(--kr);color:var(--ink);margin-top:2px}
-.flow span{font-size:15px;color:var(--muted)}
-.rules{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.rules span{font:500 14px/1 var(--kr);padding:11px 14px;background:var(--paper);outline:1px solid var(--rule);border-left:3px solid var(--gold)}
-@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.essay{max-width:560px;margin-inline:auto}}
-
-/* study habits band */
-.habit{background:var(--paper);border-block:1px solid var(--rule)}
-.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.tcell{background:#fff;padding:32px 26px;border:1px solid var(--rule);border-top:4px solid var(--gold)}
-.tcell .n{font:600 42px/1 var(--serif);color:var(--goldt)}
-.tcell h3{color:var(--ink);font:700 19px/1.35 var(--kr);margin-top:16px}
-.tcell p{font-size:15px;color:var(--muted);margin-top:10px}
-.tphoto{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-top:clamp(32px,4vw,56px);background:var(--crim)}
-.tphoto img{width:100%;height:100%;object-fit:cover;min-height:320px}
-.tphoto div{padding:clamp(30px,4vw,56px);align-self:center}
-.tphoto h3{color:#fff;font-size:clamp(28px,3vw,38px)}
-.tphoto p{margin-top:14px;color:#DCE3EE}
-.tphoto .q{margin-top:22px;background:#fff;color:var(--ink);padding:18px 20px;font:500 15px/1.6 var(--kr)}
-.tphoto .q em{font-style:normal;background:#FAE58C;padding:0 3px}
-.tphoto .q .pen{display:block;margin-top:8px;color:#C62828;font:italic 600 16px/1.4 var(--serif)}
-@media(max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tphoto{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.tgrid{grid-template-columns:minmax(0,1fr)}}
-
-/* a class at League */
-.day{background:var(--paper);border-block:1px solid var(--rule)}
-.timeline{display:grid;grid-template-columns:20fr 46fr 32fr 20fr;gap:6px;margin-top:10px}
-.blk{background:var(--c);color:#fff;padding:26px 22px;min-height:190px;display:flex;flex-direction:column}
-.blk small{font:700 12px/1 var(--sans);letter-spacing:.14em;opacity:.85}
-.blk h3{color:#fff;font:700 20px/1.3 var(--kr);margin-top:14px}
-.blk p{font-size:14.5px;margin-top:8px;opacity:.92;line-height:1.55}
-.tl-note{text-align:center;margin-top:22px;color:var(--muted);font-size:15px}
-@media(max-width:900px){.timeline{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:520px){.timeline{grid-template-columns:minmax(0,1fr)}.blk{min-height:0}}
-
+/* timetable */
+.ttw{max-width:860px;margin:0 auto}
 /* books */
 .set{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
 .set figure{margin:0;text-align:center}
@@ -176,16 +129,6 @@ header .btn{padding:14px 20px;font-size:14px;white-space:nowrap}
 .whead p{color:var(--muted);font-size:15px}
 @media(max-width:760px){.set{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:26px}}
 
-/* admissions + timetable */
-.adm{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start}
-.admL{display:grid;gap:28px}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
-.book{position:sticky;top:110px}
-.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:center;background:#fff;border:1px solid var(--rule);padding:20px 22px}
-.steps i{font:600 34px/1 var(--serif);font-style:normal;color:var(--crim);text-align:center}
-.steps b{display:block;font:700 17px/1.3 var(--kr);color:var(--ink)}
-.steps span{font-size:14.5px;color:var(--muted)}
 .tt{background:#fff;border:1px solid var(--rule)}
 .tt h3{font:700 18px/1 var(--kr);padding:22px 24px;border-bottom:1px solid var(--rule);background:#fff;color:var(--ink)}
 table{width:100%;border-collapse:collapse}
@@ -208,54 +151,10 @@ td.ph{white-space:nowrap}@media(max-width:520px){tr{display:grid;grid-template-c
 .book .btn{justify-content:center;border:0;cursor:pointer}
 .book .fine{font-size:12px;color:var(--muted)}
 
-/* visit + cta */
-.cta-band{position:relative;color:#fff;overflow:hidden;background:var(--crimd)}
-.cta-band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
-.cta-band .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:clamp(64px,8vw,100px)}
-.cta-band h2{color:#fff;font:700 clamp(30px,3.6vw,44px)/1.3 var(--krs)}
-.cta-band p{margin-top:14px;color:#EDE4DA}
-.cta-band .eyebrow{color:var(--gold)}
-.vcta{justify-self:end}
-@media(max-width:860px){.vcta{justify-self:start}}
-.vbox{background:#fff;color:var(--text);padding:30px 32px}
-.vbox dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 24px}
-.vbox dt{font:700 13px/1.6 var(--kr);color:var(--crim)}
-.vbox dd{margin:0;font-size:16px;color:var(--ink)}
-.vbox .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.vbox .btn{padding:13px 18px;font-size:14px}
-.vbox .btn.ghost{border:1.5px solid var(--crim);color:var(--crim)}
-.vbox .btn.ghost:hover{background:var(--crim);color:#fff}
-@media(max-width:860px){.cta-band .wrap{grid-template-columns:minmax(0,1fr)}}
 
-
-/* philosophy (left) + director (right) */
-.phil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:clamp(72px,9vw,110px)}
-.pcol{padding:clamp(64px,8vw,110px) max(5vw,20px);display:flex}
-.pl{background:var(--paper);justify-content:flex-end}
-.pr{background:var(--crim);color:#DCE3EE}
-.pin{width:100%;max-width:520px}
-.pl .pin{margin-right:clamp(0px,3vw,48px)}
-.pr .pin{margin-left:clamp(0px,3vw,48px)}
-.phil h2{font-size:clamp(32px,3.6vw,46px);margin-top:0;font-weight:600}
-.pr h2{color:#fff}.pr .eyebrow{color:var(--gold)}
-.tri{margin:clamp(28px,4vw,48px) 0 0}
-.tri svg{display:block;width:100%;height:auto;overflow:visible}
-.tri .tn{fill:var(--ink);font:600 30px var(--serif)}.tri .tc0{fill:var(--gold);font:700 10px var(--sans);letter-spacing:.24em}
-.tri .tc1{fill:#fff;font:italic 400 25px var(--serif)}
-.mission{margin-top:clamp(28px,4vw,48px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--gold);font:italic 400 clamp(30px,3.4vw,44px)/1.3 var(--serif);color:#fff}
-.mko{margin-top:28px;font:500 17px/1.8 var(--krs);color:#DCE3EE}
-.pr .pin{align-self:center}
-.dq{margin:clamp(28px,4vw,48px) 0 0}
-.portrait{width:150px;aspect-ratio:4/5;background:var(--paper);display:grid;place-items:center;box-shadow:10px 10px 0 var(--gold)}
-.portrait svg{width:62%}
-.dq blockquote{margin:44px 0 0;position:relative}
-.dq .qm{display:block;font:700 110px/.7 var(--serif);color:var(--gold);height:52px}
-.dq blockquote p{font:italic 400 clamp(26px,2.8vw,36px)/1.35 var(--serif);color:#fff}
-.dq footer{all:unset;display:block;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25)}
-.dq footer b{display:block;font:600 22px/1 var(--serif);color:#fff}
-.dq footer span{display:block;margin-top:10px;font:700 11.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-@media(max-width:900px){.phil{grid-template-columns:minmax(0,1fr)}.pl,.pr{justify-content:center}.pl .pin,.pr .pin{margin:0}}
-
+/* level test */
+.lt{background:#F6F8FB;border-top:1px solid var(--rule)}
+.book{max-width:520px;margin:0 auto}
 /* look inside */
 .peek{font:600 15px/1 var(--kr);background:none;border:0;border-bottom:1.5px solid currentColor;padding:6px 0;color:var(--crim);cursor:pointer}
 .vhead .peek{color:var(--gold)}
@@ -267,144 +166,53 @@ td.ph{white-space:nowrap}@media(max-width:520px){tr{display:grid;grid-template-c
 .look img{width:100%;box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
 .look .lnote{margin-top:14px;font-size:13px;color:var(--muted);text-align:center}
 
-/* sticky booking button on phones */
-.fab{display:none}
-@media(max-width:700px){.fab{display:flex;position:fixed;z-index:30;left:12px;right:12px;bottom:12px;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}body>footer{padding-bottom:122px}}
-
 footer{background:var(--crimd);color:#A79F94;text-align:center;padding:60px max(5vw,20px) 46px;font:400 13px/1.9 var(--kr)}
 footer .motto{display:block;width:84px;height:auto;margin:0 auto 14px}
 footer .mt{font:italic 400 18px/1.4 var(--serif);color:#EDE4DA;margin-top:8px}
 footer .fw{font:700 15px/1 var(--serif);letter-spacing:.24em;color:#fff;margin:24px 0 16px}
-footer .credit{margin-top:14px;font-size:11.5px;color:#7D766D}
 </style>
 </head>
 <body>
 
-<div class="strip"><div class="wrap">
-  <span><b>2027 봄학기</b> 신입생 모집 · 레벨테스트 예약 중</span>
-</div></div>
-
 <header>
   <div class="hb">
-    <a class="lock" href="#top" aria-label="League Academy"><i class="cr"></i><span class="wm"><b>LEAGUE ACADEMY</b><small>리그아카데미</small></span></a>
+    <a class="lock" href="#top" aria-label="League Academy"><i class="cr"></i><span class="wm"><b>LEAGUE ACADEMY</b></span></a>
     <nav>
-      <a href="#philosophy">교육 철학</a>
-      <a href="#programs">교육 과정</a>
-      <a href="#habits">공부 습관</a>
+      <a href="#timetable">시간표</a>
       <a href="#books">교재</a>
-      <a href="#admissions">입학 안내</a>
+      <a href="#level-test">레벨테스트</a>
     </nav>
-    <a class="btn solid" href="#admissions">레벨테스트 예약</a>
-    <button class="mb" type="button" aria-label="메뉴" aria-expanded="false"><i></i></button>
+    <a class="login" href="/login/">로그인</a>
   </div>
 </header>
 
-<section class="hero" id="top" aria-label="League Academy">
-  <div class="slide on"><img src="img/hero-1.jpg" alt=""></div>
-  <div class="slide"><img loading="lazy" src="img/hero-2.jpg" alt=""></div>
-  <div class="slide"><img loading="lazy" src="img/hero-3.jpg" alt=""></div>
-  <div class="hcopy"><div class="wrap">
-    <p class="eyebrow">Seoul · Levels 1–8</p>
-    <h1>Strong writers.<br><em>Stronger study habits.</em></h1>
-    <div class="acts"><a class="btn solid" href="#admissions">레벨테스트 예약</a><a class="btn line" href="#programs">교육 과정 보기</a></div>
-  </div></div>
-  <div class="dots" role="tablist" aria-label="Slides"><button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div>
-</section>
-
-<section id="programs">
+<section class="win" id="top">
   <div class="wrap">
-    <div class="cards">
-      <a class="card" href="#writing" style="--c:var(--crim)"><img loading="lazy" src="img/p-writing.jpg" alt="A student writing in a notebook"><div><small>정규반 · Levels 1–8</small><h3>에세이 글쓰기</h3><p>브레인스토밍부터 완성된 5문단 에세이까지, 매주 한 편씩 씁니다.</p><span class="go">자세히 →</span></div></a>
-      <a class="card" href="#habits" style="--c:var(--green)"><img loading="lazy" src="img/p-reading.jpg" alt="A child reading a book"><div><small>League Prep · Levels 3–8</small><h3>리딩 · 공부 습관</h3><p>유추 문제와 지문 독해. 모든 정답에는 근거를 찾습니다.</p><span class="go">자세히 →</span></div></a>
-      <a class="card" href="#books" style="--c:var(--blue)"><img loading="lazy" src="img/p-books.jpg" alt="Books on a wooden floor"><div><small>Levels 1–8</small><h3>어휘</h3><p>매주 배운 단어를 확인하고, 에세이에 직접 써 봅니다.</p><span class="go">자세히 →</span></div></a>
-      <a class="card" href="#admissions" style="--c:var(--orange)"><img loading="lazy" src="img/p-test.jpg" alt="A student writing at a desk"><div><small>입학 · 예약제</small><h3>레벨테스트</h3><p>짧은 에세이와 리딩으로 꼭 맞는 레벨을 찾아드립니다.</p><span class="go">예약하기 →</span></div></a>
-    </div>
+    <h1>3월 <em>54</em>점, 6월 <em>93</em>점.</h1>
+    <div class="pp"><div class="pph"><span class="who"><b>김하늘</b>Level 3</span><span class="tag">샘플</span></div><svg class="ln" viewBox="0 0 640 210" role="img" aria-label="에세이 점수: 54점에서 93점으로"><g class="gr"><line x1="34" x2="610" y1="162.0" y2="162.0"/><text x="26" y="166.0" text-anchor="end">50</text><line x1="34" x2="610" y1="90.0" y2="90.0"/><text x="26" y="94.0" text-anchor="end">75</text><line x1="34" x2="610" y1="18.0" y2="18.0"/><text x="26" y="22.0" text-anchor="end">100</text></g><g class="mx"><text x="34.0" y="204">3월</text><text x="211.2" y="204">4월</text><text x="401.1" y="204">5월</text><text x="597.3" y="204">6월</text></g><polyline points="34.0,150.5 78.3,139.0 122.6,141.8 166.9,124.6 211.2,115.9 255.5,101.5 299.8,104.4 344.2,87.1 432.8,72.7 521.4,64.1 565.7,52.6 610.0,38.2"/><g class="pt" tabindex="0"><circle r="14" class="hit" cx="34.0" cy="150.5"/><circle r="4.5" cx="34.0" cy="150.5"/><title>3월 4일 · 54점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="78.3" cy="139.0"/><circle r="4.5" cx="78.3" cy="139.0"/><title>3월 11일 · 58점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="122.6" cy="141.8"/><circle r="4.5" cx="122.6" cy="141.8"/><title>3월 18일 · 57점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="166.9" cy="124.6"/><circle r="4.5" cx="166.9" cy="124.6"/><title>3월 25일 · 63점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="211.2" cy="115.9"/><circle r="4.5" cx="211.2" cy="115.9"/><title>4월 1일 · 66점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="255.5" cy="101.5"/><circle r="4.5" cx="255.5" cy="101.5"/><title>4월 8일 · 71점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="299.8" cy="104.4"/><circle r="4.5" cx="299.8" cy="104.4"/><title>4월 15일 · 70점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="344.2" cy="87.1"/><circle r="4.5" cx="344.2" cy="87.1"/><title>4월 22일 · 76점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="432.8" cy="72.7"/><circle r="4.5" cx="432.8" cy="72.7"/><title>5월 6일 · 81점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="521.4" cy="64.1"/><circle r="4.5" cx="521.4" cy="64.1"/><title>5월 20일 · 84점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="565.7" cy="52.6"/><circle r="4.5" cx="565.7" cy="52.6"/><title>5월 27일 · 88점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="610.0" cy="38.2"/><circle r="4.5" cx="610.0" cy="38.2"/><title>6월 3일 · 93점</title></g><text class="v" x="46.0" y="176.5" text-anchor="start">54</text><text class="v" x="610.0" y="26.2" text-anchor="end">93</text></svg><div class="two"><figure class="es"><figcaption><span>3월 4일</span><b>54</b></figcaption><button class="pg" type="button" aria-label="첫 에세이 크게 보기"><span class="red">54</span><div class="hw"><p class="pr">Should students have homework on weekends?</p><p>Should students have homework on weekends? I think no. Students should not have homework on weekends <s>becuse</s> because we are tired and we want to play and it is boring.</p><p>First, we are tired. We go to school and academy every day. On weekend I want to sleep alot. My mom say I need sleep.</p><p>Second, we want to play. I like to play with my <s>freinds</s> friends in the playground. Homework is no fun.</p><p>Third, homework is boring. I dont like it. My brother also dont like it.</p><p>So students should not have homework on weekends. It is important to relax.</p><p class="tn">Good start! Try a hook that doesn&#x27;t copy the question.</p></div></button><ol class="parts"><li><span>Hook</span><i><b style="width:40.0%"></b></i><em>4<small>/10</small></em></li><li><span>Bridge</span><i><b style="width:50.0%"></b></i><em>2<small>/4</small></em></li><li><span>Thesis</span><i><b style="width:63.6%"></b></i><em>14<small>/22</small></em></li><li><span>Body</span><i><b style="width:60.0%"></b></i><em>18<small>/30</small></em></li><li><span>Conclusion</span><i><b style="width:50.0%"></b></i><em>6<small>/12</small></em></li><li><span>Language</span><i><b style="width:45.5%"></b></i><em>10<small>/22</small></em></li></ol></figure><figure class="es"><figcaption><span>6월 3일</span><b>93</b></figcaption><button class="pg" type="button" aria-label="석 달 뒤 에세이 크게 보기"><span class="red">93</span><div class="hw"><p class="pr">Should students have homework during summer vacation?</p><p>Last August, I opened my English notebook after five weeks of vacation and stared at a word I knew in June. The word was &quot;because,&quot; and I could not remember how to spell it! That moment surprised me. Students should have a little homework during summer vacation because it helps them remember what they learned, it builds a good daily habit, and it keeps their minds curious.</p><p>Firstly, students should have summer homework because it helps them remember what they learned. Our brains are like muscles, and if we don&#x27;t use them for two months, we forget a lot. If I practice ten new words a week, they stay in my head until September. This is the first reason why a little homework is a good idea.</p><p>Secondly, summer homework builds a good daily habit because we do it at the same time every day. My plan is twenty minutes after breakfast, and then I can play the whole afternoon. This gives me a good balance between work and fun. This is the second reason why a little homework is a good idea.</p><p>Lastly, homework can keep our minds curious because it can be a fun project, not just worksheets. Last summer we had to find five kinds of insects, so I went to explore the park near my apartment with a <s>magnifing</s> magnifying glass and found a praying mantis! This is the third reason why a little homework is a good idea.</p><p>In conclusion, students should have a little homework during summer vacation because it helps them remember, builds a good habit, and keeps them curious. So this summer, teachers, please give us small homework, and students, give it twenty minutes a day!</p><p class="tn">Look how far you&#x27;ve come! You spelled &quot;because&quot; perfectly.</p></div></button><ol class="parts"><li><span>Hook</span><i><b style="width:100.0%"></b></i><em>10<small>/10</small></em></li><li><span>Bridge</span><i><b style="width:100.0%"></b></i><em>4<small>/4</small></em></li><li><span>Thesis</span><i><b style="width:100.0%"></b></i><em>22<small>/22</small></em></li><li><span>Body</span><i><b style="width:90.0%"></b></i><em>27<small>/30</small></em></li><li><span>Conclusion</span><i><b style="width:83.3%"></b></i><em>10<small>/12</small></em></li><li><span>Language</span><i><b style="width:90.9%"></b></i><em>20<small>/22</small></em></li></ol></figure></div></div>
+    <div class="go"><a class="btn solid" href="#level-test">레벨테스트 예약</a></div>
   </div>
 </section>
 
-
-<section class="phil" id="philosophy">
-  <div class="pcol pl">
-    <div class="pin">
-      <h2>Our Philosophy</h2>
-      <figure class="tri">
-        <svg viewBox="0 0 600 520" role="img" aria-labelledby="triT">
-          <title id="triT">Writing, Vocabulary and Grammar each feed the others, with strong study habits at the core</title>
-          <defs><marker id="ah" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M3 2.5L11 6L3 9.5" fill="none" stroke="#002366" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-          <g stroke="#F0BE52" stroke-width="1" stroke-dasharray="1 6" stroke-linecap="round"><line x1="300.0" y1="241.3" x2="300.0" y2="118.0"/><line x1="226.8" y1="366.5" x2="115.2" y2="429.2"/><line x1="373.2" y1="366.5" x2="484.8" y2="429.2"/></g>
-          <g stroke="#002366" stroke-width="1" fill="none" marker-start="url(#ah)" marker-end="url(#ah)"><line x1="284.7" y1="121.8" x2="111.3" y2="414.2"/><line x1="126.0" y1="440.0" x2="474.0" y2="440.0"/><line x1="488.7" y1="414.2" x2="315.3" y2="121.8"/></g>
-          <circle cx="300" cy="96" r="12" fill="#fff" stroke="#002366" stroke-width="1"/><circle cx="300" cy="96" r="4.5" fill="#F0BE52"/><circle cx="96" cy="440" r="12" fill="#fff" stroke="#002366" stroke-width="1"/><circle cx="96" cy="440" r="4.5" fill="#F0BE52"/><circle cx="504" cy="440" r="12" fill="#fff" stroke="#002366" stroke-width="1"/><circle cx="504" cy="440" r="4.5" fill="#F0BE52"/><text class="tn" x="300" y="56" text-anchor="middle">Writing</text><text class="tn" x="96" y="492" text-anchor="middle">Vocabulary</text><text class="tn" x="504" y="492" text-anchor="middle">Grammar</text>
-          <circle cx="300" cy="325.3" r="84" fill="#002366"/><circle cx="300" cy="325.3" r="77" fill="none" stroke="#F0BE52" stroke-width="1"/>
-          <text class="tc0" x="300" y="303.3" text-anchor="middle">THE CORE</text>
-          <text class="tc1" x="300" y="333.3" text-anchor="middle">Strong</text>
-          <text class="tc1" x="300" y="361.3" text-anchor="middle">Study Habits</text>
-        </svg>
-      </figure>
-    </div>
-  </div>
-  <div class="pcol pr" id="mission">
-    <div class="pin">
-      <h2>Our Mission</h2>
-      <p class="mission">To raise independent learners through strong writing and stronger study habits.</p>
+<section class="sec" id="timetable">
+  <div class="wrap ttw">
+    <div class="tt">
+      <h3>시간표</h3>
+      <table>
+          <tr><td><span class="lv"></span>정규반 Levels 1–2<small>3문단 에세이 · 최대 8명</small></td><td class="ph">월 · 수</td><td class="ph">14:00–17:00</td></tr>
+          <tr><td><span class="lv"></span>정규반 Levels 3–5<small>5문단 에세이 · 최대 8명</small></td><td class="ph">화 · 목</td><td class="ph">17:00–20:00</td></tr>
+          <tr><td><span class="lv"></span>정규반 Levels 6–8<small>5문단 에세이 · 최대 8명</small></td><td class="ph">월 · 수</td><td class="ph">17:00–20:00</td></tr>
+          <tr><td><span class="lv"></span>League Prep<small>수업당 2시간 · 주 1회부터 원하는 만큼</small></td><td class="ph">월–금<br>토</td><td class="ph">16:00 · 18:00<br>10:00 · 13:00</td></tr>
+          <tr><td><span class="lv"></span>1:1 수업<small>레벨테스트 후 상담</small></td><td class="ph">상담</td><td class="ph">별도 안내</td></tr>
+        </table>
+      <p class="note">2027년 2월 개강 기준입니다. 점선 표시는 변경될 수 있습니다.</p>
     </div>
   </div>
 </section>
-
-<section class="sec" id="writing">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Writing at the centre</p>
-      <h2>Every essay is built, part by part.</h2>
-      <p class="lead">리그는 학생이 스스로 공부하는 힘을 기르도록 돕습니다. 매주 같은 순서로 생각을 정리하고, 직접 쓰고, 첨삭을 받아 고쳐 쓰는 과정을 반복하며 탄탄한 공부 습관을 만들어 갑니다.</p>
-      <ol class="flow">
-        <li style="--c:var(--orange)"><i>1</i><div><b>Brainstorm</b><span>세 가지 핵심 아이디어, 논지, 그리고 훅</span></div></li>
-        <li style="--c:var(--crim)"><i>2</i><div><b>First draft</b><span>왼쪽엔 브레인스토밍, 오른쪽엔 초안</span></div></li>
-        <li style="--c:var(--green)"><i>3</i><div><b>Teacher correction</b><span>루브릭 점수와 빨간 펜 첨삭</span></div></li>
-        <li style="--c:var(--blue)"><i>4</i><div><b>Final draft</b><span>전용 노트에 완성본 작성</span></div></li>
-      </ol>
-      <div class="rules">
-        <span style="--c:var(--orange)">Hook never repeats the prompt</span>
-        <span style="--c:var(--gold)">Thesis names three ideas</span>
-        <span style="--c:var(--green)">Every paragraph closes</span>
-      </div>
-    </div>
-    <div class="essay">
-      <img loading="lazy" src="img/model-essay.jpg" alt="A League model essay with each part highlighted in its own colour">
-      <div class="tag"><b>100</b>점 만점 모범 에세이</div>
-    </div>
-  </div>
-</section>
-
-<section class="stats" aria-label="League in numbers"><div class="wrap">
-  <div class="stat"><b>8</b><span>단계별 레벨<br>Level 1부터 8까지</span></div>
-  <div class="stat"><b>5</b><span>Level 3부터<br>5문단 에세이</span></div>
-  <div class="stat"><b>100</b><span>점 만점<br>리그 글쓰기 루브릭</span></div>
-</div></section>
-
-<section class="sec habit" id="habits">
-  <div class="wrap">
-    <div class="title"><p class="eyebrow">Stronger study habits</p><h2>Good habits, built every week</h2><p>매주 같은 순서로 공부하며, 스스로 확인하고 고치는 습관을 기릅니다.</p><div class="bar"></div></div>
-    <div class="tgrid">
-      <div class="tcell"><div class="n">I.</div><h3>단어 확인</h3><p>매 수업은 15분 단어 확인으로 시작합니다. 외운 단어는 그 주 에세이에 씁니다.</p></div>
-      <div class="tcell"><div class="n">II.</div><h3>생각하는 연습</h3><p>단어 사이의 관계를 찾는 유추 문제로 생각을 정리합니다.</p></div>
-      <div class="tcell"><div class="n">III.</div><h3>근거 찾기</h3><p>지문을 읽고, 문제마다 답의 근거가 되는 문장을 표시합니다.</p></div>
-      <div class="tcell"><div class="n">IV.</div><h3>다시 보기</h3><p>틀린 문제는 수업에서 함께 다시 풀고, 왜 틀렸는지 확인합니다.</p></div>
-    </div>
-    <div class="tphoto">
-      <img loading="lazy" src="img/p-class.jpg" alt="A student working at a desk with books">
-      <div>
-        <h3>Every answer comes with its proof.</h3>
-        <p>답만 고르지 않습니다. 지문에서 근거를 찾아 표시하는 습관은 모든 과목의 공부를 바꿉니다.</p>
-        <div class="q">Why did the explorers turn back?<br>The passage says the river was <em>frozen solid by early November</em>.<span class="pen">Answer: C · proof, line 12</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 
 <section class="sec" id="books">
   <div class="wrap">
-    <div class="title"><p class="eyebrow">Our own books</p><h2>League Guidebooks, Levels 1–8</h2><p>리그가 직접 만든 교재로 수업합니다. 글쓰기 교재와 어휘 교재는 레벨마다 한 세트입니다.</p><div class="bar"></div></div>
+    <div class="title"><p class="eyebrow">Our own books</p><h2>League Guidebooks, Levels 1–8</h2><div class="bar"></div></div>
     <div class="whead"><h3>Essay Writing Guidebooks</h3><button class="peek" data-book="w">Look inside →</button></div>
     <div class="set" data-book="w" aria-label="Essay Writing Guidebooks, Level 1 to Level 8"><figure><div class="cov"><img loading="lazy" src="img/c-w1.jpg" alt="Essay Writing Guidebook Level 1 cover"></div><figcaption>Level 1</figcaption></figure><figure><div class="cov"><img loading="lazy" src="img/c-w2.jpg" alt="Essay Writing Guidebook Level 2 cover"></div><figcaption>Level 2</figcaption></figure><figure><div class="cov"><img loading="lazy" src="img/c-w3.jpg" alt="Essay Writing Guidebook Level 3 cover"></div><figcaption>Level 3</figcaption></figure><figure><div class="cov"><img loading="lazy" src="img/c-w4.jpg" alt="Essay Writing Guidebook Level 4 cover"></div><figcaption>Level 4</figcaption></figure><figure><div class="cov"><img loading="lazy" src="img/c-w5.jpg" alt="Essay Writing Guidebook Level 5 cover"></div><figcaption>Level 5</figcaption></figure><figure><div class="cov"><img loading="lazy" src="img/c-w6.jpg" alt="Essay Writing Guidebook Level 6 cover"></div><figcaption>Level 6</figcaption></figure><figure><div class="cov"><img loading="lazy" src="img/c-w7.jpg" alt="Essay Writing Guidebook Level 7 cover"></div><figcaption>Level 7</figcaption></figure><figure><div class="cov"><img loading="lazy" src="img/c-w8.jpg" alt="Essay Writing Guidebook Level 8 cover"></div><figcaption>Level 8</figcaption></figure></div>
     <div class="vocab">
@@ -414,30 +222,10 @@ footer .credit{margin-top:14px;font-size:11.5px;color:#7D766D}
   </div>
 </section>
 
-<section class="sec day" id="admissions">
+
+<section class="sec lt" id="level-test">
   <div class="wrap">
-    <div class="title"><h2>입학 안내</h2><div class="bar"></div></div>
-    <div class="adm">
-      <div class="admL">
-      <ol class="steps">
-        <li><i>1</i><div><b>레벨테스트 신청</b><span>아래 양식으로 신청합니다.</span></div></li>
-        <li><i>2</i><div><b>에세이 · 리딩 테스트</b><span>짧은 에세이 한 편과 리딩 문제를 풉니다.</span></div></li>
-        <li><i>3</i><div><b>결과 상담</b><span>루브릭 점수로 강점과 보완점을 설명드립니다.</span></div></li>
-        <li><i>4</i><div><b>반 배정 · 수업 시작</b><span>레벨에 맞는 반과 교재로 시작합니다.</span></div></li>
-      </ol>
-      <div class="tt">
-        <h3>시간표</h3>
-        <table>
-          <tr><td><span class="lv"></span>정규반 Levels 1–2<small>3문단 에세이 · 최대 8명</small></td><td class="ph">월 · 수</td><td class="ph">14:00–17:00</td></tr>
-          <tr><td><span class="lv"></span>정규반 Levels 3–5<small>5문단 에세이 · 최대 8명</small></td><td class="ph">화 · 목</td><td class="ph">17:00–20:00</td></tr>
-          <tr><td><span class="lv"></span>정규반 Levels 6–8<small>5문단 에세이 · 최대 8명</small></td><td class="ph">월 · 수</td><td class="ph">17:00–20:00</td></tr>
-          <tr><td><span class="lv"></span>League Prep<small>수업당 2시간 · 주 1회부터 원하는 만큼</small></td><td class="ph">월–금<br>토</td><td class="ph">16:00 · 18:00<br>10:00 · 13:00</td></tr>
-          <tr><td><span class="lv"></span>1:1 수업<small>레벨테스트 후 상담</small></td><td class="ph">상담</td><td class="ph">별도 안내</td></tr>
-        </table>
-        <p class="note">2027년 2월 개강 기준입니다. 점선 표시는 변경될 수 있습니다.</p>
-      </div>
-      </div>
-      <form class="book" name="level-test" method="POST" data-netlify="true" netlify-honeypot="company" action="/thanks.html">
+    <form class="book" name="level-test" method="POST" data-netlify="true" netlify-honeypot="company" action="/thanks.html">
         <h3>레벨테스트 신청</h3>
         <input type="hidden" name="form-name" value="level-test">
         <p hidden><label>Company <input name="company"></label></p>
@@ -449,15 +237,6 @@ footer .credit{margin-top:14px;font-size:11.5px;color:#7D766D}
         <button class="btn navy" type="submit">신청하기</button>
         <p class="fine">상담 목적 외에는 사용하지 않습니다.</p>
       </form>
-    </div>
-  </div>
-</section>
-
-<section class="cta-band" id="visit">
-  <img loading="lazy" src="img/hero-3.jpg" alt="">
-  <div class="wrap">
-    <div><p class="eyebrow">Visit League</p><h2>우리 아이의 글쓰기,<br>지금 시작하세요.</h2><p>레벨테스트와 상담은 예약제로 진행됩니다. 위치와 연락처는 곧 안내드리겠습니다.</p></div>
-    <div class="vcta"><a class="btn solid" href="#admissions">레벨테스트 신청</a></div>
   </div>
 </section>
 
@@ -469,7 +248,6 @@ footer .credit{margin-top:14px;font-size:11.5px;color:#7D766D}
   <p>© League Academy</p>
 </footer>
 
-
 <dialog class="look" id="look" aria-label="Look inside">
   <form method="dialog"><button class="x" aria-label="Close">×</button></form>
   <p class="eyebrow" id="lookT">Look inside</p>
@@ -477,15 +255,17 @@ footer .credit{margin-top:14px;font-size:11.5px;color:#7D766D}
   <p class="lnote">Sample pages from Level 3, Unit One.</p>
 </dialog>
 
-<a class="btn solid fab" href="#admissions">레벨테스트 예약</a>
+<dialog class="zoom" id="zoom" aria-label="에세이 크게 보기">
+  <form method="dialog"><button class="x" aria-label="닫기">×</button></form>
+  <div id="zoomS"></div>
+</dialog>
 
 <script>
-(()=>{const h=document.querySelector('header'),b=h.querySelector('.mb');const set=o=>{h.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>set(!h.classList.contains('open'));h.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)))})();
-(()=>{const s=[...document.querySelectorAll('.slide')],d=[...document.querySelectorAll('.dots button')];let i=0,t;
-const go=n=>{s[i].classList.remove('on');d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on')};
-const run=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(i+1),6000)};
-d.forEach((b,k)=>b.onclick=()=>{go(k);run()});run()})();
-
+(()=>{const z=document.getElementById('zoom'),S=document.getElementById('zoomS');
+document.querySelectorAll('.win .pg').forEach(p=>p.addEventListener('click',()=>{S.innerHTML='';const c=p.cloneNode(true);c.removeAttribute('aria-label');c.onclick=()=>z.close();S.append(c);z.showModal()}));
+z.addEventListener('click',e=>{if(e.target===z)z.close()})})();
+(()=>{const svg=document.querySelector('.ln');if(!svg)return;const w=document.createElement('div');w.className='chart';svg.before(w);w.append(svg);const t=document.createElement('div');t.className='tip';t.hidden=true;w.append(t);
+svg.querySelectorAll('.pt').forEach(g=>{const c=g.querySelector('circle:not(.hit)'),txt=g.querySelector('title').textContent,show=()=>{const r=svg.getBoundingClientRect(),k=r.width/svg.viewBox.baseVal.width;t.textContent=txt;t.style.left=c.cx.baseVal.value*k+'px';t.style.top=c.cy.baseVal.value*k+'px';t.hidden=false};g.addEventListener('mouseenter',show);g.addEventListener('focus',show);g.addEventListener('mouseleave',()=>t.hidden=true);g.addEventListener('blur',()=>t.hidden=true);g.querySelector('title').remove()})})();
 (()=>{const L={w:['Essay Writing Guidebook',['img/look-w-brainstorm.jpg','Brainstorm and first draft'],['img/look-w-model.jpg','Model essay']],v:['Vocabulary Guidebook',['img/look-v-words.jpg','Word study'],['img/look-v-practice.jpg','Analogies and practice']]};
 const d=document.getElementById('look'),S=document.getElementById('lookS'),T=document.getElementById('lookT');
 const open=k=>{const b=L[k];T.textContent=b[0]+' · Look inside';S.innerHTML=b.slice(1).map(x=>'<img src="'+x[0]+'" alt="'+x[1]+'" loading="lazy">').join('');d.showModal()};
