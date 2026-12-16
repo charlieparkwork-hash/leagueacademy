@@ -20,7 +20,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--white);color:var(--text);font:17px/1.65 var(--kr);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--white);color:var(--text);font:17px/1.65 var(--kr);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{display:block;max-width:100%}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0;color:var(--ink)}
@@ -59,7 +59,7 @@ nav{display:flex;gap:34px;margin-left:auto}
 nav a{font:600 15px/1 var(--kr);text-decoration:none;color:#F3EEDF;padding:12px 0;border-bottom:2px solid transparent}
 nav a:hover{color:var(--gold);border-color:var(--gold)}
 header .btn{padding:14px 20px;font-size:14px;white-space:nowrap}
-@media(max-width:1000px){nav{display:none}header .btn{margin-left:auto}}
+.mb{display:none;width:44px;height:44px;border:1px solid rgba(240,190,82,.55);background:none;cursor:pointer;padding:0;flex:none;position:relative}.mb i,.mb i::before,.mb i::after{position:absolute;left:12px;width:18px;height:2px;background:var(--gold);content:"";transition:transform .2s,opacity .2s}.mb i{top:21px}.mb i::before{left:0;top:-6px}.mb i::after{left:0;top:6px}header.open .mb i{background:transparent}header.open .mb i::before{transform:translateY(6px) rotate(45deg)}header.open .mb i::after{transform:translateY(-6px) rotate(-45deg)}@media(max-width:1000px){header .btn{margin-left:auto}.mb{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;background:var(--crim);border-top:1px solid rgba(240,190,82,.35);padding:8px max(5vw,20px) 20px;box-shadow:0 18px 30px -12px rgba(0,0,0,.45)}header.open nav{display:flex}nav a{font-size:17px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12)}nav a:last-child{border-bottom:0}}@media(max-width:700px){header .btn{display:none}.mb{margin-left:auto}}
 @media(max-width:480px){.wm b{font-size:16px}.wm small{display:none}.lock .cr{height:38px;width:35px}.hb{gap:12px;height:68px}header .btn{padding:12px 14px}header .btn::after{display:none}}
 
 /* hero slider */
@@ -176,7 +176,7 @@ header .btn{padding:14px 20px;font-size:14px;white-space:nowrap}
 .steps b{display:block;font:700 17px/1.3 var(--kr);color:var(--ink)}
 .steps span{font-size:14.5px;color:var(--muted)}
 .tt{background:#fff;border:1px solid var(--rule)}
-.tt h3{font:700 18px/1 var(--kr);padding:22px 24px;border-bottom:1px solid var(--rule);background:#FBF8F1;color:var(--ink)}
+.tt h3{font:700 18px/1 var(--kr);padding:22px 24px;border-bottom:1px solid var(--rule);background:#fff;color:var(--ink)}
 table{width:100%;border-collapse:collapse}
 td{padding:16px 24px;border-bottom:1px solid var(--rule);font-size:15.5px}
 tr:last-child td{border-bottom:0}
@@ -185,13 +185,13 @@ td:first-child small{display:block;font-weight:400;color:var(--muted);font-size:
 .lv{display:inline-block;width:8px;height:8px;background:var(--gold);margin-right:10px;transform:rotate(45deg)}
 .note{font-size:13px;color:var(--muted);padding:14px 24px;border-top:1px solid var(--rule)}
 @media(max-width:860px){.adm{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){td{padding:14px 14px}}
+td.ph{white-space:nowrap}@media(max-width:520px){tr{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:14px 16px;border-bottom:1px solid var(--rule)}tr:last-child{border-bottom:0}td{padding:0;border:0}td:first-child{grid-column:1/-1;margin-bottom:6px}td:first-child small{display:inline;margin-left:8px}}
 
 
 .book{background:#fff;border:1px solid var(--rule);border-top:5px solid var(--crim);padding:22px 24px;display:grid;gap:14px}
 .book h3{font:700 18px/1.2 var(--kr)}
 .book label{display:grid;gap:6px;font:600 13px/1.2 var(--kr);color:var(--muted)}
-.book input,.book select{font:400 16px/1.2 var(--kr);padding:12px;border:1px solid var(--rule);background:#FBF8F1;color:var(--ink);border-radius:2px}
+.book input,.book select{font:400 16px/1.2 var(--kr);padding:12px;border:1px solid #C9CFDA;background:#fff;color:var(--ink);border-radius:2px}
 .book input:focus,.book select:focus{outline:2px solid var(--crim);outline-offset:0}
 .book .btn{justify-content:center;border:0;cursor:pointer}
 .book .fine{font-size:12px;color:var(--muted)}
@@ -257,7 +257,7 @@ td:first-child small{display:block;font-weight:400;color:var(--muted);font-size:
 
 /* sticky booking button on phones */
 .fab{display:none}
-@media(max-width:700px){.fab{display:flex;position:fixed;z-index:30;left:12px;right:12px;bottom:12px;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}body{padding-bottom:76px}}
+@media(max-width:700px){.fab{display:flex;position:fixed;z-index:30;left:12px;right:12px;bottom:12px;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}body>footer{padding-bottom:122px}}
 
 footer{background:var(--crimd);color:#A79F94;text-align:center;padding:60px max(5vw,20px) 46px;font:400 13px/1.9 var(--kr)}
 footer .motto{display:block;width:84px;height:auto;margin:0 auto 14px}
@@ -283,6 +283,7 @@ footer .credit{margin-top:14px;font-size:11.5px;color:#7D766D}
       <a href="#admissions">입학 안내</a>
     </nav>
     <a class="btn solid" href="#admissions">레벨테스트 예약</a>
+    <button class="mb" type="button" aria-label="메뉴" aria-expanded="false"><i></i></button>
   </div>
 </header>
 
@@ -465,6 +466,7 @@ footer .credit{margin-top:14px;font-size:11.5px;color:#7D766D}
 <a class="btn solid fab" href="#admissions">레벨테스트 예약</a>
 
 <script>
+(()=>{const h=document.querySelector('header'),b=h.querySelector('.mb');const set=o=>{h.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>set(!h.classList.contains('open'));h.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)))})();
 (()=>{const s=[...document.querySelectorAll('.slide')],d=[...document.querySelectorAll('.dots button')];let i=0,t;
 const go=n=>{s[i].classList.remove('on');d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on')};
 const run=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(i+1),6000)};
