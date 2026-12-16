@@ -76,7 +76,8 @@ nav a:hover{color:var(--gold);border-color:var(--gold)}
 .pg{all:unset;display:block;width:100%;box-sizing:border-box;position:relative;cursor:zoom-in;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12),0 18px 36px -18px rgba(10,20,40,.45)}
 .pg:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .pg img{width:100%;height:auto}
-.zoom{border:0;padding:0;max-width:min(760px,96vw);width:100%;background:none}
+.zoom{border:0;padding:0;max-width:min(1500px,98vw);width:100%;max-height:96vh;overflow:auto;background:none}
+.zoom .pg.wide{width:max(100%,900px)}
 .zoom::backdrop{background:rgba(10,16,30,.86)}
 .zoom .x{position:fixed;top:10px;right:14px;font:400 36px/1 var(--sans);background:none;border:0;cursor:pointer;color:#fff;z-index:2}
 .zoom .pg{cursor:zoom-out}
@@ -112,6 +113,18 @@ nav a:hover{color:var(--gold);border-color:var(--gold)}
 .ph-note{padding:10px 16px;border-top:1px solid var(--rule)}.ph-note span{font-size:11.5px;color:var(--muted)}.ph-note p{font-size:12.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px}
 .ph-paper{margin:4px 16px 0;border:1px solid var(--rule)}
 .smp{margin-top:18px;font-size:12.5px;color:var(--muted);text-align:center}
+.ess{display:grid;gap:clamp(36px,5vw,64px);max-width:1080px;margin:0 auto}
+.ess figure{margin:0}
+.ess figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:12px}
+.ess figcaption span{font:italic 600 clamp(20px,2.2vw,26px)/1 var(--serif);color:var(--crim)}
+.ess figcaption b{font:400 clamp(30px,4vw,44px)/1 Graduate,var(--serif);color:var(--crim)}
+.ess figcaption b small{font:500 14px var(--sans);color:var(--muted);margin-left:3px}
+.ess figcaption b:empty{display:none}
+.ess .parts{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px}
+.ess .parts li{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.ess .parts i{grid-column:1/-1;grid-row:2}
+@media(max-width:560px){.ess .parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hint{display:none;font-size:12.5px;color:var(--muted);margin-top:8px}
+@media(max-width:700px){.hint{display:block}}
 
 /* A: phone in the hero */
 .ha{background:var(--crim);color:#fff;position:relative;z-index:1}
@@ -226,19 +239,20 @@ footer .fw{font:700 15px/1 var(--serif);letter-spacing:.24em;color:#fff;margin:2
 <div class="ph-row"><span>출석</span><b>25/26</b></div>
 <div class="ph-row"><span>에세이</span><b>12편</b></div>
 <div class="ph-note"><span>5월 선생님 코멘트</span><p>May was Haneul&#x27;s best month yet: the kimchi fried rice hook, the Lava Monster game, and the &quot;Splash! Crunch!&quot; opening all made me smile. Every body paragraph now ends with a clear concluding sentence, and all five vocabulary words appeared in the vacation essay. Next, we will keep each thesis to three sharp reasons.</p></div>
-<div class="ph-paper"><img loading="lazy" src="img/essay-z.jpg" alt=""></div>
+<div class="ph-paper"><img loading="lazy" src="img/essay-a.jpg" alt=""></div>
 </div></div>
   </div>
 </section>
 <section class="sec pa" id="parents">
   <div class="wrap">
-    <div class="pa-h"><h2>3월 <span class="num">54</span>점, 6월 <span class="num">93</span>점.</h2></div>
-    <div class="pa-two">
-      <figure><button class="pg" type="button" aria-label="3월 에세이 크게 보기"><img loading="lazy" src="img/essay-a.jpg" alt="Should students have homework on weekends?" width="800" height="1120"></button><figcaption><span>3월 4일</span><b>54</b></figcaption><ol class="parts"><li><span>Hook</span><i><b style="width:40.0%"></b></i><em>4<small>/10</small></em></li><li><span>Bridge</span><i><b style="width:50.0%"></b></i><em>2<small>/4</small></em></li><li><span>Thesis</span><i><b style="width:63.6%"></b></i><em>14<small>/22</small></em></li><li><span>Body</span><i><b style="width:60.0%"></b></i><em>18<small>/30</small></em></li><li><span>Conclusion</span><i><b style="width:50.0%"></b></i><em>6<small>/12</small></em></li><li><span>Language</span><i><b style="width:45.5%"></b></i><em>10<small>/22</small></em></li></ol></figure>
-      <figure><button class="pg" type="button" aria-label="6월 에세이 크게 보기"><img loading="lazy" src="img/essay-z.jpg" alt="Should students have homework during summer vacation?" width="800" height="1120"></button><figcaption><span>6월 3일</span><b>93</b></figcaption><ol class="parts"><li><span>Hook</span><i><b style="width:100.0%"></b></i><em>10<small>/10</small></em></li><li><span>Bridge</span><i><b style="width:100.0%"></b></i><em>4<small>/4</small></em></li><li><span>Thesis</span><i><b style="width:100.0%"></b></i><em>22<small>/22</small></em></li><li><span>Body</span><i><b style="width:90.0%"></b></i><em>27<small>/30</small></em></li><li><span>Conclusion</span><i><b style="width:83.3%"></b></i><em>10<small>/12</small></em></li><li><span>Language</span><i><b style="width:90.9%"></b></i><em>20<small>/22</small></em></li></ol></figure>
+    <div class="pa-h"><h2>같은 에세이, 초안과 완성본.</h2></div>
+    <div class="ess">
+      <figure><figcaption><span>First Draft</span><b>54<small>/100</small></b></figcaption><button class="pg wide" type="button" aria-label="First Draft 크게 보기"><img loading="lazy" src="img/essay-a.jpg" alt="Should students have homework on weekends?" width="1557" height="1010"></button><ol class="parts"><li><span>Introduction</span><i><b style="width:55.6%"></b></i><em>20<small>/36</small></em></li><li><span>Body</span><i><b style="width:60.0%"></b></i><em>18<small>/30</small></em></li><li><span>Conclusion</span><i><b style="width:50.0%"></b></i><em>6<small>/12</small></em></li><li><span>Language</span><i><b style="width:45.5%"></b></i><em>10<small>/22</small></em></li></ol></figure>
+      <figure><figcaption><span>Final Draft</span><b></b></figcaption><button class="pg wide" type="button" aria-label="Final Draft 크게 보기"><img loading="lazy" src="img/essay-z.jpg" alt="Should students have homework during summer vacation?" width="1563" height="1006"></button></figure>
+      <p class="hint">사진을 누르면 크게 볼 수 있습니다.</p>
     </div>
     <div class="pa-chart"><svg class="ln" viewBox="0 0 640 210" role="img" aria-label="에세이 점수: 54점에서 93점으로"><g class="gr"><line x1="34" x2="610" y1="162.0" y2="162.0"/><text x="26" y="166.0" text-anchor="end">50</text><line x1="34" x2="610" y1="90.0" y2="90.0"/><text x="26" y="94.0" text-anchor="end">75</text><line x1="34" x2="610" y1="18.0" y2="18.0"/><text x="26" y="22.0" text-anchor="end">100</text></g><g class="mx"><text x="34.0" y="204">3월</text><text x="211.2" y="204">4월</text><text x="401.1" y="204">5월</text><text x="597.3" y="204">6월</text></g><polyline points="34.0,150.5 78.3,139.0 122.6,141.8 166.9,124.6 211.2,115.9 255.5,101.5 299.8,104.4 344.2,87.1 432.8,72.7 521.4,64.1 565.7,52.6 610.0,38.2"/><g class="pt" tabindex="0"><circle r="14" class="hit" cx="34.0" cy="150.5"/><circle r="4.5" cx="34.0" cy="150.5"/><title>3월 4일 · 54점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="78.3" cy="139.0"/><circle r="4.5" cx="78.3" cy="139.0"/><title>3월 11일 · 58점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="122.6" cy="141.8"/><circle r="4.5" cx="122.6" cy="141.8"/><title>3월 18일 · 57점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="166.9" cy="124.6"/><circle r="4.5" cx="166.9" cy="124.6"/><title>3월 25일 · 63점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="211.2" cy="115.9"/><circle r="4.5" cx="211.2" cy="115.9"/><title>4월 1일 · 66점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="255.5" cy="101.5"/><circle r="4.5" cx="255.5" cy="101.5"/><title>4월 8일 · 71점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="299.8" cy="104.4"/><circle r="4.5" cx="299.8" cy="104.4"/><title>4월 15일 · 70점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="344.2" cy="87.1"/><circle r="4.5" cx="344.2" cy="87.1"/><title>4월 22일 · 76점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="432.8" cy="72.7"/><circle r="4.5" cx="432.8" cy="72.7"/><title>5월 6일 · 81점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="521.4" cy="64.1"/><circle r="4.5" cx="521.4" cy="64.1"/><title>5월 20일 · 84점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="565.7" cy="52.6"/><circle r="4.5" cx="565.7" cy="52.6"/><title>5월 27일 · 88점</title></g><g class="pt" tabindex="0"><circle r="14" class="hit" cx="610.0" cy="38.2"/><circle r="4.5" cx="610.0" cy="38.2"/><title>6월 3일 · 93점</title></g><text class="v" x="46.0" y="176.5">54</text><text class="v" x="610.0" y="26.2" text-anchor="end">93</text></svg></div>
-    <p class="smp">샘플 학생의 샘플 에세이입니다.</p>
+    <p class="smp">샘플 에세이와 샘플 점수입니다.</p>
   </div>
 </section>
 
