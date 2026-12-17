@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://leagueacademy.kr/</loc></url>
+  <url><loc>https://leagueacademy.kr/about/</loc></url>
+  <url><loc>https://leagueacademy.kr/curriculum/</loc></url>
   <url><loc>https://leagueacademy.kr/apply/</loc></url>
-  <url><loc>https://leagueacademy.kr/privacy/</loc></url>
   <url><loc>https://leagueacademy.kr/notice/</loc></url>
   <url><loc>https://leagueacademy.kr/notice/opening/</loc></url>
   <url><loc>https://leagueacademy.kr/notice/level-test/</loc></url>
+  <url><loc>https://leagueacademy.kr/privacy/</loc></url>
 </urlset>
