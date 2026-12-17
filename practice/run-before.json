@@ -1,0 +1,1135 @@
+{
+ "ran": "2026-12-17T05:46:28.671Z",
+ "days": 72,
+ "first": "2027-02-01",
+ "last": "2027-04-30",
+ "people": 100,
+ "tasks": [
+  {
+   "group": "Front desk",
+   "name": "Check children in and out",
+   "tries": 72,
+   "ok": 72,
+   "medTaps": 42,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Teacher",
+   "name": "Take attendance",
+   "tries": 167,
+   "ok": 167,
+   "medTaps": 0,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Teacher",
+   "name": "Enter vocabulary test scores",
+   "tries": 167,
+   "ok": 167,
+   "medTaps": 7,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Teacher",
+   "name": "Check last week’s homework",
+   "tries": 167,
+   "ok": 167,
+   "medTaps": 9,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Teacher",
+   "name": "Post homework",
+   "tries": 55,
+   "ok": 55,
+   "medTaps": 2,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Teacher",
+   "name": "Enter essay scores",
+   "tries": 24,
+   "ok": 24,
+   "medTaps": 8,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Teacher",
+   "name": "Edit monthly comments",
+   "tries": 20,
+   "ok": 20,
+   "medTaps": 0,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "원장",
+   "name": "Morning overview",
+   "tries": 72,
+   "ok": 72,
+   "medTaps": 0,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "원장",
+   "name": "Approve monthly reports",
+   "tries": 9,
+   "ok": 9,
+   "medTaps": 0,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "원장",
+   "name": "Book consultation requests",
+   "tries": 72,
+   "ok": 72,
+   "medTaps": 1,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Admin",
+   "name": "Weekly look at who signs in",
+   "tries": 11,
+   "ok": 11,
+   "medTaps": 0,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Open the site and see today",
+   "tries": 1956,
+   "ok": 1956,
+   "medTaps": 0,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Look at essay scores",
+   "tries": 694,
+   "ok": 689,
+   "medTaps": 1,
+   "fails": [
+    "송나영 (u15): locator.click: Timeout 3000ms exceeded.",
+    "박민정 (u44): locator.click: Timeout 3000ms exceeded.",
+    "정유진 (u34): locator.click: Timeout 3000ms exceeded.",
+    "강영수 (u79): locator.click: Timeout 3000ms exceeded.",
+    "이지훈 (u92): locator.click: Timeout 3000ms exceeded."
+   ],
+   "failCount": 5
+  },
+  {
+   "group": "Parent",
+   "name": "Read the monthly report",
+   "tries": 321,
+   "ok": 271,
+   "medTaps": 1,
+   "fails": [
+    "김수정 (u18)",
+    "장소영 (u72)",
+    "강수진 (u32)",
+    "신미경 (u71)",
+    "홍지훈 (u96)"
+   ],
+   "failCount": 50
+  },
+  {
+   "group": "Parent",
+   "name": "Ask for a consultation",
+   "tries": 52,
+   "ok": 52,
+   "medTaps": 2,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Pay tuition",
+   "tries": 146,
+   "ok": 146,
+   "medTaps": 2,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Read alerts",
+   "tries": 328,
+   "ok": 328,
+   "medTaps": 1,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Check schedule, retests and make-ups",
+   "tries": 186,
+   "ok": 186,
+   "medTaps": 1,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Check homework",
+   "tries": 231,
+   "ok": 231,
+   "medTaps": 1,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Read a new notice",
+   "tries": 638,
+   "ok": 638,
+   "medTaps": 2,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "원장",
+   "name": "Update level-test sign-ups",
+   "tries": 13,
+   "ok": 13,
+   "medTaps": 1,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "원장",
+   "name": "Post a notice",
+   "tries": 4,
+   "ok": 4,
+   "medTaps": 3,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "원장",
+   "name": "Send overdue reminders",
+   "tries": 2,
+   "ok": 2,
+   "medTaps": 1,
+   "fails": [],
+   "failCount": 0
+  }
+ ],
+ "issues": [
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · bills · tablet",
+   "detail": "1 12px",
+   "count": 2,
+   "people": 2
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · bills · tablet",
+   "detail": "월 13.4504px",
+   "count": 2,
+   "people": 2
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Desk · checkin · pc",
+   "detail": "데스크 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Desk · checkin · pc",
+   "detail": "아직 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · today · pc",
+   "detail": "Teacher 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · today · pc",
+   "detail": "Student 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · today · pc",
+   "detail": "Attendance 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · today · pc",
+   "detail": "초2 13.4504px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Teacher · today · pc",
+   "detail": "35 Korean lines",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · homework · pc",
+   "detail": "Teacher 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · essays · pc",
+   "detail": "Teacher 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · essays · pc",
+   "detail": "Student 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · essays · pc",
+   "detail": "Essay 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · essays · pc",
+   "detail": "First 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Teacher · essays · pc",
+   "detail": "9 Korean lines",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · comments · pc",
+   "detail": "Teacher 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · comments · pc",
+   "detail": "Waiting 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Teacher · comments · pc",
+   "detail": "65 Korean lines",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · today · phone",
+   "detail": "Teacher 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · today · phone",
+   "detail": "Student 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · today · phone",
+   "detail": "Attendance 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · today · phone",
+   "detail": "Vocab /20 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Teacher · today · phone",
+   "detail": "20 Korean lines",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · homework · phone",
+   "detail": "Teacher 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Teacher · homework · phone",
+   "detail": "4 Korean lines",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · essays · phone",
+   "detail": "Teacher 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · essays · phone",
+   "detail": "Student 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · essays · phone",
+   "detail": "Essay 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · essays · phone",
+   "detail": "First 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Teacher · essays · phone",
+   "detail": "10 Korean lines",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · comments · phone",
+   "detail": "Teacher 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · comments · phone",
+   "detail": "Waiting 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Teacher · comments · phone",
+   "detail": "85 Korean lines",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · today · tablet",
+   "detail": "Teacher 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · today · tablet",
+   "detail": "Student 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · today · tablet",
+   "detail": "Attendance 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · today · tablet",
+   "detail": "Vocab /20 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Teacher · today · tablet",
+   "detail": "14 Korean lines",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · homework · tablet",
+   "detail": "Teacher 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Teacher · homework · tablet",
+   "detail": "4 Korean lines",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · essays · tablet",
+   "detail": "Teacher 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · essays · tablet",
+   "detail": "Student 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · essays · tablet",
+   "detail": "Essay 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · essays · tablet",
+   "detail": "First 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Teacher · essays · tablet",
+   "detail": "7 Korean lines",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · comments · tablet",
+   "detail": "Teacher 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Teacher · comments · tablet",
+   "detail": "Waiting 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Teacher · comments · tablet",
+   "detail": "65 Korean lines",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Director · overview · pc",
+   "detail": "원장 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Director · reports · pc",
+   "detail": "원장 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Director · consults · pc",
+   "detail": "원장 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Admin · people · pc",
+   "detail": "Admin 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Admin · people · pc",
+   "detail": "Name 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Admin · people · pc",
+   "detail": "Role 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Admin · people · pc",
+   "detail": "Device 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Admin · people · pc",
+   "detail": "275 Korean lines",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Tap target under 44 px",
+   "where": "Parent · start · phone",
+   "detail": "홈 44×52",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · start · phone",
+   "detail": "학부모 · 엄마 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · start · phone",
+   "detail": "모두 결제됨 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Menu items off-screen on a phone",
+   "where": "Parent · start · phone",
+   "detail": "수납, 상담, 월간 리포트",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Tap target under 44 px",
+   "where": "Parent · bills · phone",
+   "detail": "홈 44×52",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · bills · phone",
+   "detail": "학부모 · 아빠 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · bills · phone",
+   "detail": "1 12px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · bills · phone",
+   "detail": "결제 대기 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · bills · phone",
+   "detail": "3회 13.4504px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Tap target under 44 px",
+   "where": "Parent · start · tablet",
+   "detail": "홈 44×52",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · start · tablet",
+   "detail": "학부모 · 엄마 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · start · tablet",
+   "detail": "출석 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · start · tablet",
+   "detail": "모두 결제됨 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · start · pc",
+   "detail": "학부모 · 엄마 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · start · pc",
+   "detail": "출석 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · start · pc",
+   "detail": "모두 결제됨 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · bills · pc",
+   "detail": "학부모 · 엄마 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · bills · pc",
+   "detail": "1 12px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · bills · pc",
+   "detail": "결제 대기 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · bills · pc",
+   "detail": "3회 13.4504px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · start · phone · large text",
+   "detail": "학부모 · 할아버지 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · start · phone · large text",
+   "detail": "글자 크게 14px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · start · phone · large text",
+   "detail": "EN 14px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · start · phone · large text",
+   "detail": "1 12px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Menu items off-screen on a phone",
+   "where": "Parent · start · phone · large text",
+   "detail": "공지, 수납, 상담, 월간 리포트",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Tap target under 44 px",
+   "where": "Parent · start · tablet",
+   "detail": "See all essays 108×25",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Tap target under 44 px",
+   "where": "Parent · start · tablet",
+   "detail": "Read notices 101×25",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · start · tablet",
+   "detail": "Parent · 아빠 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · start · tablet",
+   "detail": "1 12px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · start · tablet",
+   "detail": "Present 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · start · tablet",
+   "detail": "All paid 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Parent · start · tablet",
+   "detail": "6 Korean lines",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Director · tests · pc",
+   "detail": "원장 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Director · tests · pc",
+   "detail": "2 12px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Director · tests · pc",
+   "detail": "새 신청 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · start · tablet · large text",
+   "detail": "학부모 · 할아버지 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · start · tablet · large text",
+   "detail": "글자 크게 14px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · start · tablet · large text",
+   "detail": "EN 14px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · start · tablet · large text",
+   "detail": "1 12px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Desk · checkin · tablet",
+   "detail": "데스크 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Desk · checkin · tablet",
+   "detail": "아직 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Tap target under 44 px",
+   "where": "Parent · bills · tablet",
+   "detail": "홈 44×52",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · bills · tablet",
+   "detail": "학부모 · 엄마 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · bills · tablet",
+   "detail": "결제 대기 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · bills · phone · large text",
+   "detail": "학부모 · 할머니 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · bills · phone · large text",
+   "detail": "글자 크게 14px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · bills · phone · large text",
+   "detail": "EN 14px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · bills · phone · large text",
+   "detail": "1 12px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · bills · tablet · large text",
+   "detail": "학부모 · 할아버지 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · bills · tablet · large text",
+   "detail": "글자 크게 14px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · bills · tablet · large text",
+   "detail": "EN 14px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 16 px for a 60+ reader",
+   "where": "Parent · bills · tablet · large text",
+   "detail": "1 12px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Director · notices · pc",
+   "detail": "원장 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Director · notices · pc",
+   "detail": "3 12px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Director · notices · pc",
+   "detail": "날짜 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Director · notices · pc",
+   "detail": "공지 13.294px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Director · bills · pc",
+   "detail": "원장 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Director · bills · pc",
+   "detail": "1 12px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · bills · tablet",
+   "detail": "Parent · 아빠 13.5px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Text under 14 px",
+   "where": "Parent · bills · tablet",
+   "detail": "To pay 13.94px",
+   "count": 1,
+   "people": 1
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Parent · bills · tablet",
+   "detail": "8 Korean lines",
+   "count": 1,
+   "people": 1
+  }
+ ],
+ "errors": [],
+ "outcome": {
+  "bills": 216,
+  "paidOnTime": 212,
+  "unpaid": 0,
+  "notices": [
+   {
+    "t": "안내 2027-04-26",
+    "d": "2027-04-26",
+    "read": 66,
+    "of": 91
+   },
+   {
+    "t": "중간고사 기간 수업",
+    "d": "2027-04-19",
+    "read": 89,
+    "of": 91
+   },
+   {
+    "t": "안내 2027-04-09",
+    "d": "2027-04-09",
+    "read": 76,
+    "of": 91
+   },
+   {
+    "t": "4월 에세이 대회",
+    "d": "2027-04-05",
+    "read": 89,
+    "of": 91
+   },
+   {
+    "t": "학부모 상담 주간",
+    "d": "2027-03-22",
+    "read": 88,
+    "of": 91
+   },
+   {
+    "t": "안내 2027-03-12",
+    "d": "2027-03-12",
+    "read": 67,
+    "of": 91
+   },
+   {
+    "t": "정규반 B 교실 변경",
+    "d": "2027-03-08",
+    "read": 10,
+    "of": 10
+   },
+   {
+    "t": "안내 2027-02-26",
+    "d": "2027-02-26",
+    "read": 81,
+    "of": 91
+   },
+   {
+    "t": "삼일절 휴원 및 3월 3일 휴원",
+    "d": "2027-02-24",
+    "read": 89,
+    "of": 91
+   },
+   {
+    "t": "레벨테스트 일정",
+    "d": "2027-02-15",
+    "read": 90,
+    "of": 91
+   },
+   {
+    "t": "설 연휴 휴원",
+    "d": "2027-02-02",
+    "read": 87,
+    "of": 91
+   },
+   {
+    "t": "2월 개원 안내",
+    "d": "2027-01-26",
+    "read": 88,
+    "of": 91
+   }
+  ],
+  "never": [],
+  "attRecorded": 1517,
+  "consults": 64,
+  "consultsOpen": 0,
+  "log": 2000,
+  "parentsVisited": 91
+ }
+}

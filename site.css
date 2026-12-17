@@ -204,3 +204,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  .fm{border-radius:26px}.fm .g{grid-template-columns:minmax(0,1fr)}.fm .pill{width:100%}
 }
 @media(max-width:360px){.logo{gap:8px}.logo img{width:30px}.logo b{font-size:15px;letter-spacing:.08em}.logo small{letter-spacing:.18em}.ut{margin-left:6px}.ut .lg{font-size:13.5px}}
+.pp section+section{margin-top:56px}.pp h2{font-size:24px;margin-bottom:16px}.pp p{font:400 17px/1.75 var(--kr);color:var(--text)}.pp .tt{margin-bottom:14px}.pp .muted{color:var(--muted)}.pp a{color:var(--royal)}
+@media(max-width:640px){.pp .tt th,.pp .tt td{display:block;padding:10px 18px;border-bottom:0}.pp .tt thead{display:none}.pp .tt tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}.pp .tt{border-radius:18px}}
