@@ -1,5 +1,5 @@
 // Draws a monthly report from window.CHILD + window.RUBRIC (see /p/data.js for the shape). Used by /p/ (sample) and /my/ (signed-in parents).
-(()=>{const h=document.querySelector('header'),b=h.querySelector('.mb');const set=o=>{h.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>set(!h.classList.contains('open'));h.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)))})();
+/* menu lives in /chrome.css now */
 
 (()=>{
 const C=window.CHILD,R=window.RUBRIC;

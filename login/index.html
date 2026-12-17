@@ -8,23 +8,22 @@
 <title>로그인 | League Academy</title>
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/chrome.css">
 <style>
-:root{color-scheme:light;--royal:#002366;--deep:#00194A;--gold:#F0BE52;--goldt:#846018;--ink:#1E1A17;--text:#3A3430;--muted:#6B6760;--rule:#E3E6EC;--panel:#EEF1F7;--serif:"Crimson Text","Noto Serif KR",Georgia,serif;--kr:"Noto Sans KR",Inter,sans-serif;--sans:Inter,"Noto Sans KR",Arial,sans-serif}
+:root{color-scheme:light;--royal:#002366;--deep:#00194A;--gold:#F0BE52;--goldt:#846018;--ink:#1E1A17;--text:#3A3430;--muted:#6B6760;--rule:#E3E6EC;--panel:#EEF1F7;--serif:"Noto Serif KR",serif;--kr:"Noto Sans KR",sans-serif;--sans:Inter,"Noto Sans KR",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#fff;color:var(--text);font:16px/1.65 var(--kr);word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}button,input,select{font:inherit}button{cursor:pointer}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.util{background:var(--deep);color:#C9D3E6;font:500 13px/1 var(--kr)}.util div{max-width:1240px;margin:0 auto;padding:0 max(4.5vw,18px);height:36px;display:flex;align-items:center;justify-content:flex-end;gap:20px}.util b{color:var(--gold);margin-right:auto}.util a:hover,.util button:hover{color:#fff}.util button{background:none;border:0;color:inherit;padding:0}
-.hd{border-bottom:1px solid var(--rule)}.hd div{max-width:1240px;margin:0 auto;padding:0 max(4.5vw,18px);height:84px;display:flex;align-items:center}
-.logo{display:flex;align-items:center;gap:12px;color:var(--royal)}.logo img{width:38px}.logo b{display:block;font:700 19px/1 var(--serif);letter-spacing:.14em}.logo small{display:block;font:500 12px/1 var(--kr);color:var(--muted);margin-top:5px;letter-spacing:.2em}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .side{background:var(--royal);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,7vw,110px)}
-.side p{font:600 15px/1 var(--serif);letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
-.side h1{font:700 clamp(30px,3.6vw,46px)/1.25 var(--kr);margin-top:18px}
+.side p{font:700 14px/1 var(--kr);color:#C9D3E6}
+.side h1{font:700 clamp(28px,3.2vw,42px)/1.35 var(--serif);margin-top:18px}
 .side i{display:block;width:56px;height:4px;background:var(--gold);margin-top:28px}
 .box{display:flex;align-items:center;justify-content:center;padding:clamp(36px,6vw,80px) max(5vw,20px)}
 form{width:100%;max-width:400px}
-h2{font:700 28px/1.2 var(--kr);color:var(--royal)}
+.go{border-radius:999px}input{border-radius:10px!important}
+h2{font:700 28px/1.2 var(--serif);color:var(--royal)}
 .sub{margin-top:8px;color:var(--muted);font-size:15px}
 label{display:block;margin-top:22px;font:700 14px/1 var(--kr);color:var(--ink)}
 input{display:block;width:100%;margin-top:9px;height:52px;padding:0 14px;border:1px solid #B9C0CE;border-radius:0;background:#fff;color:var(--ink);font-size:17px}
@@ -41,10 +40,13 @@ input[readonly]{background:var(--panel);border-color:var(--rule)}
 </style>
 </head>
 <body>
-<div class="util"><div><b>2027 봄학기 레벨테스트 예약 중</b><a href="/">홈</a></div></div>
-<header class="hd"><div><a class="logo" href="/" aria-label="League Academy 홈"><img src="/img/shield-gold.svg" alt=""><span><b>LEAGUE ACADEMY</b><small>리그아카데미</small></span></a></div></header>
+<header class="hd page" id="hd"><div class="hd-in">
+ <a class="hd-logo" href="/" aria-label="League Academy 홈"><img class="on-royal" src="/img/shield-gold.svg" alt="" width="40" height="43"><img class="on-white" src="/img/shield-royal.svg" alt="" width="40" height="43"><span><b>LEAGUE ACADEMY</b><small>리그아카데미</small></span></a>
+ <nav class="hd-nav" aria-label="주 메뉴"><a href="/#about">학원 소개</a><a href="/#levels">교육과정</a><a href="/p/">에세이 리포트</a><a href="/apply/">입학 안내</a><a href="/notice/">공지사항</a></nav>
+ <div class="hd-ut"><a class="hd-cta" href="/apply/#form">레벨테스트 신청</a><a class="hd-login" href="/login/">로그인</a></div>
+</div></header>
 <main>
-<div class="side"><p>League Academy</p><h1>우리 아이의 에세이,<br>로그인하면 보입니다.</h1><i></i></div>
+<div class="side"><p>학부모 · 선생님</p><h1>로그인하면 아이의 에세이와<br>점수를 볼 수 있습니다.</h1><i></i></div>
 <div class="box">
 <form id="f" novalidate>
 <h2 id="t">로그인</h2>
@@ -58,6 +60,16 @@ input[readonly]{background:var(--panel);border-color:var(--rule)}
 </form>
 </div>
 </main>
+<footer class="ft"><div class="ft-in">
+ <div>
+  <ul><li><a href="/apply/">입학 안내</a></li><li><a href="/notice/">공지사항</a></li><li><a href="/p/">샘플 리포트</a></li><li><a href="/apply/#privacy">개인정보 수집·이용 안내</a></li><li><a href="/login/">로그인</a></li></ul>
+  <p class="ft-name">리그아카데미 League Academy</p>
+  <p>교습과목 외국어(영어) · 서울 · 2027년 2월 개원</p>
+  <p>© League Academy</p>
+ </div>
+ <a class="ft-logo" href="/"><img src="/img/shield-royal.svg" alt="" width="30" height="32">LEAGUE ACADEMY</a>
+</div></footer>
+<nav class="tab" aria-label="하단 메뉴"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>홈</a><a href="/#levels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h11a2 2 0 012 2v16a1 1 0 01-1 1H6a3 3 0 01-3-3V5a3 3 0 013-3zm0 15a1 1 0 000 2h11v-2H6zM8 6v2h7V6H8z"/></svg>교육과정</a><a href="/p/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a1 1 0 011 1v16a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1zm3 13v2h2v-2H8zm0-4v2h2v-2H8zm0-4v2h2V8H8zm4 8v2h4v-2h-4zm0-4v2h4v-2h-4zm0-4v2h4V8h-4z"/></svg>리포트</a><a href="/apply/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>입학 안내</a><a href="/login/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>로그인</a></nav>
 <script src="/auth.js"></script>
 <script>
 (async()=>{const $=i=>document.getElementById(i),f=$('f'),b=$('b'),m=$('m');

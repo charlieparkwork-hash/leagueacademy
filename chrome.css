@@ -1,0 +1,47 @@
+/* League Academy: header, footer and phone tab bar shared by every page. */
+:root{--royal:#002366;--deep:#00194A;--mid:#0B2E73;--gold:#F0BE52;--goldt:#846018;--panel:#EEF1F7;--ink:#1E1A17;--text:#3A3F4B;--muted:#646B7A;--rule:#DDE2EC;
+--head:"Noto Serif KR",serif;--body:"Noto Sans KR",sans-serif;--logo:"Crimson Text","Noto Serif KR",serif}
+.hd{position:fixed;top:0;left:0;right:0;z-index:50;font-family:var(--body);color:#fff;border-bottom:1px solid rgba(255,255,255,.16);transition:background .25s,color .25s,border-color .25s}
+.hd.page{position:sticky}
+.hd.solid,.hd.page{background:#fff;color:var(--royal);border-bottom-color:var(--rule)}
+.hd-in{max-width:1280px;margin:0 auto;padding:0 max(4vw,18px);height:84px;display:flex;align-items:center;gap:36px}
+.hd a{color:inherit;text-decoration:none}
+.hd-logo{display:flex;align-items:center;gap:12px;flex:none;white-space:nowrap}
+.hd-logo img{width:40px;height:43px;display:block}
+.hd-logo .on-white{display:none}
+.hd.solid .hd-logo .on-white,.hd.page .hd-logo .on-white{display:block}
+.hd.solid .hd-logo .on-royal,.hd.page .hd-logo .on-royal{display:none}
+.hd-logo b{display:block;font:700 19px/1 var(--logo);letter-spacing:.14em}
+.hd-logo small{display:block;font:500 11px/1 var(--body);letter-spacing:.34em;margin-top:6px;opacity:.8}
+.hd-nav{display:flex;gap:clamp(18px,2.6vw,40px);margin-left:auto}
+.hd-nav a{font:500 16px/1 var(--body);padding:14px 0;white-space:nowrap;border-bottom:2px solid transparent}
+.hd-nav a:hover,.hd-nav a[aria-current]{border-bottom-color:var(--gold)}
+.hd-ut{display:flex;align-items:center;gap:20px;flex:none}
+.hd-cta{font:700 15px/1 var(--body);background:var(--gold);color:var(--royal)!important;padding:14px 22px;border-radius:999px;white-space:nowrap}
+.hd-cta:hover{background:#F5CC72}
+.hd-login{font:500 14px/1 var(--body);white-space:nowrap;opacity:.9}
+.hd-login:hover{opacity:1;text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.ft{background:#F4F6F9;color:var(--muted);font:400 14px/1.8 var(--body);border-top:1px solid var(--rule)}
+.ft-in{max-width:1280px;margin:0 auto;padding:44px max(4vw,18px) 48px;display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.ft a{color:var(--text);text-decoration:none}.ft a:hover{color:var(--royal);text-decoration:underline}
+.ft ul{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:500}
+.ft p{margin:0}
+.ft-name{color:var(--ink);font-weight:700}
+.ft-logo{display:flex;align-items:center;gap:10px;color:var(--royal);font:700 15px/1 var(--logo);letter-spacing:.14em;align-self:flex-start}
+.ft-logo img{width:30px;height:32px}
+
+.tab{display:none}
+@media(max-width:1000px){
+ .hd-in{height:64px}
+ .hd-nav,.hd-ut{display:none}
+ .hd-logo img{width:34px;height:37px}.hd-logo b{font-size:16px}.hd-logo small{font-size:10px}
+ .ft-in{padding-bottom:36px}
+ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+ .tab{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
+ .tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:62px;font:500 11.5px/1 var(--body);color:var(--muted);text-decoration:none;border-top:3px solid transparent;margin-top:-1px;white-space:nowrap}
+ .tab svg{width:22px;height:22px;fill:currentColor}
+ .tab a[aria-current]{color:var(--royal);font-weight:700;border-top-color:var(--gold)}
+}
+@media print{.hd,.ft,.tab{display:none}}
