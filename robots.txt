@@ -4,6 +4,7 @@ Disallow: /desk
 Disallow: /login
 Disallow: /p/
 Disallow: /practice/
+Disallow: /guide/
 Disallow: /thanks.html
 
 Sitemap: https://leagueacademy.kr/sitemap.xml

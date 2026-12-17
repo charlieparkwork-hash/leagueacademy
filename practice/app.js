@@ -39,7 +39,7 @@ function landing(){
   '<p class="sub small" style="margin-top:12px">'+list.length+'명</p><div class="pick">'+list.map(p=>'<a href="#/as/'+p.id+'"><b>'+esc(p.name)+'</b> '+pill(ROLE[p.role][0]+(p.rel?' · '+p.rel:''))+
     '<span>'+(p.children?p.children.map(c=>esc(ST(c).name)+' '+ST(c).grade).join(', ')+' · ':'')+(p.age?p.age+'세 · ':'')+{phone:'휴대폰',tablet:'태블릿',pc:'PC'}[p.device]+(p.note?' · '+esc(p.note):'')+'</span></a>').join('')+'</div>'+
   '<h2>연습 기록</h2><p class="muted">여기서 한 일(출석, 공지, 결제 등)은 이 브라우저에만 남습니다. '+S.state.log.length+'건</p>'+
-  '<p style="margin-top:12px" class="row"><a class="btn ghost sm" href="report.html">자동 시뮬레이션 결과 보기</a><button class="btn ghost sm" type="button" id="reset">처음부터 다시</button></p></main>';
+  '<p style="margin-top:12px" class="row"><a class="btn ghost sm" href="report.html">자동 시뮬레이션 결과 보기</a><a class="btn ghost sm" href="/guide/">운영 안내</a><button class="btn ghost sm" type="button" id="reset">처음부터 다시</button></p></main>';
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;landing()});
   $('q').oninput=e=>{q=e.target.value.trim();const pos=e.target.selectionStart;landing();$('q').focus();$('q').setSelectionRange(pos,pos)};
   $('reset').onclick=e=>{if(e.target.dataset.sure){S.reset();toast('처음 상태로 돌렸습니다');landing()}else{e.target.dataset.sure=1;e.target.textContent='정말 지울까요? 한 번 더 누르세요'}};
