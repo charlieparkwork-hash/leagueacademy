@@ -148,6 +148,19 @@ dialog.bk::backdrop{background:rgba(0,16,50,.6)}
 .pg section+section{margin-top:clamp(52px,6vw,84px)}
 .pg h2{font-size:clamp(24px,2.4vw,30px);padding-bottom:14px;border-bottom:2px solid var(--silver)}
 .pg.wide .in{max-width:1180px}
+/* the academy's introduction */
+.essay{max-width:800px;margin-top:clamp(28px,3.4vw,44px)}
+.essay .eh{font-size:clamp(25px,3vw,40px);line-height:1.4;letter-spacing:-.02em}
+.essay .en{margin-top:16px;font:700 clamp(15px,1.4vw,18px)/1.5 var(--body);color:var(--royal);display:flex;align-items:center;gap:12px}
+.essay .en::before{content:"";width:28px;height:3px;background:var(--gold);flex:none}
+.essay p{margin-top:20px;font-size:17px;line-height:1.95;color:var(--text)}
+.essay .en+p{margin-top:clamp(28px,3.4vw,44px)}
+.essay .em{margin-block:34px;padding-left:20px;border-left:3px solid var(--gold);font-weight:700;font-size:clamp(19px,1.9vw,23px);line-height:1.6;color:var(--royal)}
+.motto{margin-top:clamp(36px,4.4vw,60px);background:var(--royal);color:#fff;border-radius:28px;padding:clamp(34px,4.6vw,60px) 24px;text-align:center;display:grid;gap:14px;justify-items:center}
+.motto b{font:700 15px/1 var(--logo);letter-spacing:.3em;color:var(--dusty)}
+.motto strong{font:700 clamp(21px,2.7vw,36px)/1.35 var(--body)}
+.motto span{color:var(--onroyal);font-size:clamp(15px,1.4vw,18px)}
+.more{display:flex;gap:12px 28px;flex-wrap:wrap}
 .lead{margin-top:20px;font-size:clamp(17px,1.5vw,20px);color:var(--ink)}
 .pg h3.sub{margin-top:clamp(40px,5vw,64px);font-size:clamp(20px,2vw,24px)}
 .pg h3.sub.first{margin-top:28px}
