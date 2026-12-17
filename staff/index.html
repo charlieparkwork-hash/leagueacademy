@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#002366">
+<title>Staff | League Academy</title>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--royal:#002366;--deep:#00194A;--gold:#F0BE52;--goldt:#846018;--ink:#1E1A17;--text:#3A3430;--muted:#6B6760;--rule:#E3E6EC;--panel:#EEF1F7;--serif:"Crimson Text","Noto Serif KR",Georgia,serif;--kr:"Noto Sans KR",Inter,sans-serif;--sans:Inter,"Noto Sans KR",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#fff;color:var(--text);font:16px/1.65 var(--kr);word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}button,input,select{font:inherit}button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.util{background:var(--deep);color:#C9D3E6;font:500 13px/1 var(--kr)}.util div{max-width:1240px;margin:0 auto;padding:0 max(4.5vw,18px);height:36px;display:flex;align-items:center;justify-content:flex-end;gap:20px}.util b{color:var(--gold);margin-right:auto}.util a:hover,.util button:hover{color:#fff}.util button{background:none;border:0;color:inherit;padding:0}
+.hd{border-bottom:1px solid var(--rule)}.hd div{max-width:1240px;margin:0 auto;padding:0 max(4.5vw,18px);height:84px;display:flex;align-items:center}
+.logo{display:flex;align-items:center;gap:12px;color:var(--royal)}.logo img{width:38px}.logo b{display:block;font:700 19px/1 var(--serif);letter-spacing:.14em}.logo small{display:block;font:500 12px/1 var(--kr);color:var(--muted);margin-top:5px;letter-spacing:.2em}
+main{flex:1;max-width:1240px;width:100%;margin:0 auto;padding:clamp(32px,5vw,64px) max(4.5vw,18px) 80px}
+.k{font:600 14px/1 var(--serif);letter-spacing:.18em;color:var(--goldt);text-transform:uppercase}
+h1{font:700 clamp(30px,3.4vw,42px)/1.2 var(--sans);color:var(--royal);margin-top:12px}
+.acct{margin-top:12px;color:var(--muted);font:500 15.5px/1.5 var(--sans)}.acct b{color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:36px}
+.tile{display:flex;flex-direction:column;gap:8px;min-height:150px;padding:24px;border:1px solid var(--rule);border-top:4px solid var(--royal);background:#fff;transition:border-color .15s}
+.tile:hover{border-color:#9AA6BD;border-top-color:var(--gold)}
+.tile b{font:700 21px/1.2 var(--sans);color:var(--ink)}.tile span{font:400 14.5px/1.5 var(--sans);color:var(--muted)}
+.tile em{margin-top:auto;font:600 14px/1 var(--sans);font-style:normal;color:var(--royal)}
+.tile.main{grid-column:span 2;background:var(--royal);border-color:var(--royal);border-top-color:var(--gold)}
+.tile.main b{color:#fff;font-size:28px}.tile.main span{color:#C9D3E6}.tile.main em{color:var(--gold)}
+.tile.main:hover{background:var(--deep)}
+h2{font:700 24px/1.2 var(--sans);color:var(--royal);margin-top:64px;padding-top:28px;border-top:4px solid var(--royal)}
+.note{margin-top:8px;color:var(--muted);font:400 15px/1.5 var(--sans)}
+table{width:100%;border-collapse:collapse;margin-top:22px;font:400 15px/1.4 var(--sans)}
+th{text-align:left;font-weight:700;font-size:13px;letter-spacing:.04em;color:var(--muted);padding:10px 12px;border-bottom:1px solid #B9C0CE}
+td{padding:13px 12px;border-bottom:1px solid var(--rule);vertical-align:middle}td b{color:var(--ink)}
+.tw{overflow-x:auto}
+.st{display:inline-block;padding:4px 9px;font:600 12.5px/1 var(--sans);background:var(--panel);color:var(--royal)}.st.invited{background:#FCF6E6;color:var(--goldt)}.st.expired{background:#F3F3F4;color:var(--muted)}
+.sm{height:36px;padding:0 13px;border:1px solid #B9C0CE;background:#fff;color:var(--ink);font:600 13.5px/1 var(--sans);white-space:nowrap}.sm:hover{border-color:var(--royal);color:var(--royal)}.sm.warn{border-color:#9B2C2C;color:#9B2C2C}
+td.a{text-align:right;white-space:nowrap}td.a .sm{margin-left:6px}
+.add{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:26px;padding:22px;background:var(--panel)}
+.add label{display:block;font:700 13px/1 var(--sans);color:var(--ink)}
+.add input,.add select{display:block;width:100%;height:46px;margin-top:8px;padding:0 12px;border:1px solid #B9C0CE;border-radius:0;background:#fff;color:var(--ink);font:400 15.5px/1 var(--sans)}
+.pri{height:46px;padding:0 20px;border:0;background:var(--royal);color:#fff;font:700 15px/1 var(--sans);white-space:nowrap}.pri:hover{background:var(--deep)}.pri[disabled]{background:#8A93A8}
+.link{margin-top:18px;padding:18px 20px;border:1px solid var(--gold);border-left:4px solid var(--gold);background:#FCF6E6}
+.link p{font:500 15px/1.5 var(--sans);color:var(--ink)}.link div{display:flex;gap:10px;margin-top:12px}
+.link input{flex:1;height:42px;padding:0 12px;border:1px solid #D9C48A;background:#fff;font:400 14px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.err{margin-top:14px;color:#9B2C2C;font:500 15px/1.4 var(--sans)}
+[hidden]{display:none!important}
+@media(max-width:900px){.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add .pri{grid-column:1/-1}}
+@media(max-width:600px){.tile.main{grid-column:auto}.add{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="util"><div><b>Staff</b><a href="/">Website</a><button type="button" id="out">Sign out</button></div></div>
+<header class="hd"><div><a class="logo" href="/" aria-label="League Academy home"><img src="/img/shield-gold.svg" alt=""><span><b>LEAGUE ACADEMY</b><small>리그아카데미</small></span></a></div></header>
+<main id="main" hidden>
+<p class="k">League Academy staff</p>
+<h1 id="hi"></h1>
+<p class="acct">Everything here opens with <b id="g"></b>. If Google asks, choose that account.</p>
+<div class="tiles" id="tiles"></div>
+<section id="adm" hidden>
+<h2>Website logins</h2>
+<p class="note">Add a parent or teacher, then send them their link. They choose their own password when they open it.</p>
+<form class="add" id="add">
+<div><label for="ar">Who</label><select id="ar"><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select></div>
+<div><label for="ai">ID they will type</label><input id="ai" autocapitalize="none" spellcheck="false" placeholder="letters and numbers" required></div>
+<div><label for="an">Name shown</label><input id="an" required></div>
+<div id="acw"><label for="ac">Child</label><input id="ac"></div>
+<button class="pri" type="submit">Make link</button>
+</form>
+<p class="err" id="err" role="alert" hidden></p>
+<div class="link" id="lk" hidden><p id="lkt"></p><div><input id="lku" readonly aria-label="Sign-up link"><button class="pri" type="button" id="cp">Copy</button></div></div>
+<div class="tw"><table><thead><tr><th>ID</th><th>Name</th><th>Who</th><th>Status</th><th>Last sign-in</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<script src="/auth.js"></script>
+<script>
+(async()=>{const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let r=null;try{r=await League.me()}catch(_){}
+if(!r||r.me.role==='parent'){location.replace(r?'/my/':'/login/');return}
+const me=r.me;$('out').onclick=()=>League.out();
+$('hi').textContent='Hello, '+me.name.split(' ')[0]+'.';$('g').textContent=me.google;
+$('tiles').innerHTML=r.links.map(l=>'<a class="tile'+(l.k==='desk'?' main':'')+'" href="'+esc(l.u)+'" target="_blank" rel="noopener"><b>'+esc(l.t)+'</b><span>'+esc(l.d)+'</span><em>'+(l.admin?'Admins only · ':'')+'Open →</em></a>').join('');
+$('main').hidden=false;
+if(me.role!=='admin')return;
+$('adm').hidden=false;
+const WHO={parent:'Parent',teacher:'Teacher',admin:'Admin'},ST={active:'Active',invited:'Link not used yet',expired:'Link expired'};
+const err=t=>{$('err').textContent=t||'';$('err').hidden=!t};
+const E={id:'Use 2 to 30 letters, numbers, dots or dashes for the ID.',role:'Choose who this login is for.',self:'You cannot remove your own login.',signin:'Your session ended. Sign in again.'};
+const api=async o=>{const x=await League.call(Object.assign({token:League.token()},o));if(!x.ok){err(E[x.error]||'That did not work. Try again in a moment.');if(x.error==='signin')location.replace('/login/')}return x};
+const when=s=>s?new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+const show=(x,fresh)=>{$('lkt').textContent=(fresh?'Send this link to ':'New link for ')+x.id+'. It works once, for '+x.days+' days.';$('lku').value=location.origin+'/login/#invite='+x.id+'.'+x.code;$('lk').hidden=false;$('cp').textContent='Copy'};
+async function list(){const x=await api({action:'accounts'});if(!x.ok)return;
+  $('rows').innerHTML=x.accounts.map(a=>'<tr><td><b>'+esc(a.id)+'</b></td><td>'+esc(a.name)+(a.child&&a.child!=='sample'?' · '+esc(a.child):'')+'</td><td>'+WHO[a.role]+'</td><td><span class="st '+a.state+'">'+ST[a.state]+'</span></td><td>'+when(a.lastLogin)+'</td><td class="a"><button class="sm" data-new="'+esc(a.id)+'">New link</button>'+(a.id===me.id?'':'<button class="sm" data-rm="'+esc(a.id)+'">Remove</button>')+'</td></tr>').join('')}
+$('ar').onchange=()=>{$('acw').hidden=$('ar').value!=='parent'};
+$('add').addEventListener('submit',async e=>{e.preventDefault();err('');const b=e.target.querySelector('.pri');b.disabled=true;
+  const x=await api({action:'invite',role:$('ar').value,id:$('ai').value,name:$('an').value,child:$('ac').value});b.disabled=false;
+  if(x.ok){show(x,true);e.target.reset();$('acw').hidden=false;list()}});
+$('rows').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;err('');
+  if(b.dataset.new){if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent='Reset password?';return}const x=await api({action:'invite',id:b.dataset.new});if(x.ok){show(x,false);list()}}
+  if(b.dataset.rm){if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent='Really remove?';return}const x=await api({action:'remove',id:b.dataset.rm});if(x.ok)list()}});
+$('cp').onclick=async()=>{$('lku').select();try{await navigator.clipboard.writeText($('lku').value)}catch(_){document.execCommand('copy')}$('cp').textContent='Copied'};
+list()})();
+</script>
+</body>
+</html>

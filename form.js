@@ -1,5 +1,5 @@
 // Level-test form: sends the sign-up to the League system (a private Google Sheet + email to info@), then shows /thanks.html.
-// The address below only accepts new sign-ups; it never returns any data.
+// The address below takes new sign-ups and never hands them back. The same League system also checks website logins (see auth.js).
 (()=>{const URL='https://script.google.com/macros/s/AKfycbyCFccKyhMqy3imAqDTblyk3GAGq4ZfjJscbj63bU5svRXgvLJdhxXNrF6QrLVmbz-caw/exec';
 document.querySelectorAll('form[name="level-test"]').forEach(f=>f.addEventListener('submit',async e=>{
   e.preventDefault();const b=f.querySelector('[type=submit]');if(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='보내는 중…'}
