@@ -1,0 +1,362 @@
+{
+ "ran": "2026-12-17T06:26:21.144Z",
+ "days": 72,
+ "first": "2027-02-01",
+ "last": "2027-04-30",
+ "people": 100,
+ "tasks": [
+  {
+   "group": "Student",
+   "name": "Check in on the door tablet",
+   "tries": 72,
+   "ok": 72,
+   "medTaps": 100,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Student",
+   "name": "Check out on the door tablet",
+   "tries": 72,
+   "ok": 72,
+   "medTaps": 95,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Front desk",
+   "name": "Fix missed check-outs",
+   "tries": 72,
+   "ok": 72,
+   "medTaps": 1,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Teacher",
+   "name": "Take attendance",
+   "tries": 167,
+   "ok": 167,
+   "medTaps": 0,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Teacher",
+   "name": "Enter vocabulary test scores",
+   "tries": 167,
+   "ok": 167,
+   "medTaps": 7,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Teacher",
+   "name": "Check last week’s homework",
+   "tries": 167,
+   "ok": 167,
+   "medTaps": 9,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Teacher",
+   "name": "Post homework",
+   "tries": 55,
+   "ok": 55,
+   "medTaps": 2,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Teacher",
+   "name": "Enter essay scores",
+   "tries": 24,
+   "ok": 24,
+   "medTaps": 8,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Teacher",
+   "name": "Edit monthly comments",
+   "tries": 20,
+   "ok": 20,
+   "medTaps": 0,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "원장",
+   "name": "Morning overview",
+   "tries": 72,
+   "ok": 72,
+   "medTaps": 0,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "원장",
+   "name": "Approve monthly reports",
+   "tries": 9,
+   "ok": 9,
+   "medTaps": 0,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "원장",
+   "name": "Book consultation requests",
+   "tries": 72,
+   "ok": 72,
+   "medTaps": 1,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Admin",
+   "name": "Weekly look at who signs in",
+   "tries": 11,
+   "ok": 11,
+   "medTaps": 0,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Open the site and see today",
+   "tries": 2009,
+   "ok": 2009,
+   "medTaps": 0,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Read the monthly report",
+   "tries": 325,
+   "ok": 325,
+   "medTaps": 1,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Pay tuition",
+   "tries": 149,
+   "ok": 149,
+   "medTaps": 2,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Look at essay scores",
+   "tries": 664,
+   "ok": 664,
+   "medTaps": 2,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Check homework",
+   "tries": 236,
+   "ok": 236,
+   "medTaps": 1,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Ask for a consultation",
+   "tries": 48,
+   "ok": 48,
+   "medTaps": 2,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Read a new notice",
+   "tries": 621,
+   "ok": 621,
+   "medTaps": 2,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Read alerts",
+   "tries": 297,
+   "ok": 297,
+   "medTaps": 1,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "Parent",
+   "name": "Check schedule, retests and make-ups",
+   "tries": 196,
+   "ok": 196,
+   "medTaps": 1,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "원장",
+   "name": "Update level-test sign-ups",
+   "tries": 13,
+   "ok": 13,
+   "medTaps": 1,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "원장",
+   "name": "Post a notice",
+   "tries": 4,
+   "ok": 4,
+   "medTaps": 3,
+   "fails": [],
+   "failCount": 0
+  },
+  {
+   "group": "원장",
+   "name": "Send overdue reminders",
+   "tries": 2,
+   "ok": 2,
+   "medTaps": 1,
+   "fails": [],
+   "failCount": 0
+  }
+ ],
+ "issues": [
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Teacher · comments · pc",
+   "detail": "16 Korean lines",
+   "count": 1,
+   "people": 1,
+   "who": [
+    "t1"
+   ]
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Teacher · comments · phone",
+   "detail": "21 Korean lines",
+   "count": 1,
+   "people": 1,
+   "who": [
+    "t3"
+   ]
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Teacher · comments · tablet",
+   "detail": "16 Korean lines",
+   "count": 1,
+   "people": 1,
+   "who": [
+    "t4"
+   ]
+  },
+  {
+   "kind": "Korean-only text for an English reader",
+   "where": "Admin · people · pc",
+   "detail": "91 Korean lines",
+   "count": 1,
+   "people": 1,
+   "who": [
+    "rnd"
+   ]
+  }
+ ],
+ "errors": [],
+ "outcome": {
+  "bills": 216,
+  "paidOnTime": 209,
+  "unpaid": 0,
+  "notices": [
+   {
+    "t": "안내 2027-04-26",
+    "d": "2027-04-26",
+    "read": 65,
+    "of": 91
+   },
+   {
+    "t": "중간고사 기간 수업",
+    "d": "2027-04-19",
+    "read": 88,
+    "of": 91
+   },
+   {
+    "t": "안내 2027-04-09",
+    "d": "2027-04-09",
+    "read": 74,
+    "of": 91
+   },
+   {
+    "t": "4월 에세이 대회",
+    "d": "2027-04-05",
+    "read": 88,
+    "of": 91
+   },
+   {
+    "t": "학부모 상담 주간",
+    "d": "2027-03-22",
+    "read": 89,
+    "of": 91
+   },
+   {
+    "t": "안내 2027-03-12",
+    "d": "2027-03-12",
+    "read": 77,
+    "of": 91
+   },
+   {
+    "t": "정규반 B 교실 변경",
+    "d": "2027-03-08",
+    "read": 10,
+    "of": 10
+   },
+   {
+    "t": "안내 2027-02-26",
+    "d": "2027-02-26",
+    "read": 78,
+    "of": 91
+   },
+   {
+    "t": "삼일절 휴원 및 3월 3일 휴원",
+    "d": "2027-02-24",
+    "read": 89,
+    "of": 91
+   },
+   {
+    "t": "레벨테스트 일정",
+    "d": "2027-02-15",
+    "read": 90,
+    "of": 91
+   },
+   {
+    "t": "설 연휴 휴원",
+    "d": "2027-02-02",
+    "read": 88,
+    "of": 91
+   },
+   {
+    "t": "2월 개원 안내",
+    "d": "2027-01-26",
+    "read": 88,
+    "of": 91
+   }
+  ],
+  "never": [],
+  "attRecorded": 1492,
+  "consults": 60,
+  "consultsOpen": 3,
+  "log": 2000,
+  "parentsVisited": 91
+ }
+}

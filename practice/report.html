@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#002366">
+<title>3개월 연습 결과 | League Academy</title>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>td.n,th.n{text-align:right;white-space:nowrap}.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.cmp{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<header class="top"><div class="in"><img src="/img/shield-gold.svg" alt=""><div class="who"><b>3개월 연습 결과</b><span>2027년 2월 1일 ~ 4월 30일 · 100명</span></div><div class="tools"><a href="./" style="color:#fff;font-weight:700">연습 모드로</a></div></div></header>
+<main id="m"><p>불러오는 중…</p></main>
+<script>
+(async()=>{const m=document.getElementById('m');const get=async u=>{try{const r=await fetch(u,{cache:'no-store'});return r.ok?r.json():null}catch(_){return null}};
+const A=await get('run-before.json'),B=await get('run.json');if(!B){m.innerHTML='<p class="note">결과 파일이 없습니다.</p>';return}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+const tries=r=>r.tasks.reduce((a,t)=>a+t.tries,0),oks=r=>r.tasks.reduce((a,t)=>a+t.ok,0);
+const o=B.outcome;
+let h='<h1>스크립트로 움직인 100명이 3개월 동안 쓴 결과</h1><p class="sub">'+B.days+'일 수업일 · '+tries(B).toLocaleString()+'번의 작업 · 실행 '+B.ran.slice(0,10)+'. 사람이 아니라 각자의 기기, 글자 크기, 언어, 앱 익숙함에 맞춰 짠 스크립트가 화면을 눌러 본 결과입니다.</p>';
+h+='<div class="grid"><div class="card hl"><h3>작업 성공</h3><p class="big">'+pct(oks(B),tries(B))+'</p><p class="small muted">'+oks(B).toLocaleString()+' / '+tries(B).toLocaleString()+'</p></div>'+
+'<div class="card"><h3>화면에서 걸린 문제</h3><p class="big">'+B.issues.length+'<small>종류</small></p><p class="small muted">'+(A?'처음 실행 '+A.issues.length+'종류':'')+'</p></div>'+
+'<div class="card"><h3>기한 안에 낸 수강료</h3><p class="big">'+pct(o.paidOnTime,o.bills)+'</p><p class="small muted">'+o.bills+'건 중 미납 '+o.unpaid+'건</p></div>'+
+'<div class="card"><h3>한 번도 안 들어온 학부모</h3><p class="big">'+o.never.length+'<small>/ 91</small></p><p class="small muted">'+o.never.map(p=>esc(p.rel)+' '+(p.age||'')+'세').slice(0,6).join(', ')+'</p></div></div>';
+if(A){h+='<h2>고치기 전과 후</h2><div class="tw"><table><thead><tr><th>문제</th><th class="n">처음</th><th class="n">고친 뒤</th></tr></thead><tbody>';
+  const kinds=[...new Set([...A.issues,...B.issues].map(i=>i.kind))];kinds.forEach(k=>{const a=A.issues.filter(i=>i.kind===k),b=B.issues.filter(i=>i.kind===k);h+='<tr><td>'+esc(k)+'</td><td class="n">'+a.length+'곳 · '+(a.some(i=>i.who)?new Set(a.flatMap(i=>i.who||[])).size:Math.max(0,...a.map(i=>i.people)))+'명</td><td class="n">'+(b.length?b.length+'곳 · '+new Set(b.flatMap(i=>i.who||[])).size+'명':'<b style="color:var(--ok)">없음</b>')+'</td></tr>'});h+='</tbody></table></div>'}
+h+='<h2>작업별 결과</h2><div class="tw"><table><thead><tr><th>누가</th><th>작업</th><th class="n">횟수</th><th class="n">성공</th><th class="n">탭 수 (중간값)</th></tr></thead><tbody>'+B.tasks.map(t=>'<tr><td>'+esc(t.group)+'</td><td>'+esc(t.name)+(t.failCount?'<br><span class="small" style="color:var(--bad)">'+esc(t.fails[0]||'')+'</span>':'')+'</td><td class="n">'+t.tries+'</td><td class="n">'+pct(t.ok,t.tries)+'</td><td class="n">'+t.medTaps+'</td></tr>').join('')+'</tbody></table></div>';
+h+='<h2>남은 문제</h2>'+(B.issues.length?'<div class="tw"><table><thead><tr><th>문제</th><th>화면</th><th>예</th><th class="n">사람</th></tr></thead><tbody>'+B.issues.slice(0,40).map(i=>'<tr><td>'+esc(i.kind)+'</td><td>'+esc(i.where)+'</td><td class="small">'+esc(i.detail)+'</td><td class="n">'+i.people+'</td></tr>').join('')+'</tbody></table></div>':'<p class="note">없습니다.</p>');
+h+='<h2>공지 읽음</h2><div class="tw"><table><thead><tr><th>날짜</th><th>공지</th><th class="n">읽음</th></tr></thead><tbody>'+o.notices.map(n=>'<tr><td>'+n.d+'</td><td>'+esc(n.t)+'</td><td class="n">'+n.read+' / '+n.of+'</td></tr>').join('')+'</tbody></table></div>';
+if(B.errors.length)h+='<h2>오류</h2><ul>'+B.errors.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>';
+m.innerHTML=h})();
+</script>
+</body>
+</html>
