@@ -2,15 +2,15 @@
    Palette from the 원장님 (17 Dec 2026): royal blue, white, ice blue, dusty blue, silver blue. Gold is a thin accent only. */
 :root{--royal:#002366;--deep:#001A4D;--mid:#0B2E73;--ice:#EAF0F6;--silver:#D5DEE8;--dusty:#A5B9CD;--gold:#F0BE52;--panel:var(--ice);--rule:var(--silver);
 --ink:#111B33;--text:#333C4E;--muted:#5A667A;--onroyal:#DCE4F0;
---body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;--head:var(--body);--logo:"Crimson Text",Georgia,serif}
+--body:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;--head:var(--body);--logo:"Crimson Text",Georgia,serif}
 .hd{position:sticky;top:0;z-index:50;background:#fff;font-family:var(--body);color:var(--ink);border-bottom:1px solid var(--silver)}
-.hd-in{max-width:1280px;margin:0 auto;padding:0 max(4vw,18px);height:84px;display:flex;align-items:stretch;gap:clamp(16px,2.4vw,40px)}
+.hd-in{max-width:1280px;margin:0 auto;padding:0 max(4vw,18px);height:90px;display:flex;align-items:stretch;gap:clamp(16px,2.4vw,40px)}
 .hd a{color:inherit;text-decoration:none}
-.hd-logo,.ft-logo{display:flex;align-items:center;gap:11px;flex:none;white-space:nowrap;color:var(--royal)!important}
-.hd-logo img{width:46px;height:50px;display:block}
+.hd-logo,.ft-logo{display:flex;align-items:center;gap:13px;flex:none;white-space:nowrap;color:var(--royal)!important}
+.hd-logo img{width:58px;height:63px;display:block}
 .wm{display:block;font-family:var(--logo);font-weight:700;text-align:center}
-.wm b{display:block;font-size:24px;line-height:1;letter-spacing:.07em;margin-right:-.07em}
-.wm i{display:flex;align-items:center;gap:6px;margin-top:4px;font-style:normal;font-size:9.5px;line-height:1;letter-spacing:.26em}
+.wm b{display:block;font-size:30px;line-height:1;letter-spacing:.07em;margin-right:-.07em}
+.wm i{display:flex;align-items:center;gap:6px;margin-top:5px;font-style:normal;font-size:9.5px;line-height:1;letter-spacing:.26em}
 .wm i::before,.wm i::after{content:"";flex:1;height:1px;background:currentColor}
 .wm i::before{margin-right:.26em}
 
@@ -40,13 +40,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--royal);outline-offs
 .ft p{margin:0}
 .ft-name{color:var(--ink);font-weight:700}
 .ft-logo{align-self:flex-start;text-decoration:none!important}
-.ft-logo img{width:40px;height:43px}.ft-logo .wm b{font-size:20px}.ft-logo .wm i{font-size:8px}
+.ft-logo{gap:11px}.ft-logo img{width:40px;height:43px}.ft-logo .wm b{font-size:20px}.ft-logo .wm i{font-size:8px;margin-top:4px}
 
 .tab{display:none}
 @media(max-width:1000px){
- .hd-in{height:64px}
+ .hd-in{height:68px}
  .hd-nav,.hd-ut{display:none}
- .hd-logo img{width:40px;height:43px}.hd-logo .wm b{font-size:21px}.hd-logo .wm i{font-size:8.5px}
+ .hd-logo{gap:11px}.hd-logo img{width:48px;height:52px}.hd-logo .wm b{font-size:25px}.hd-logo .wm i{font-size:9.5px}
  .ft-in{padding-bottom:36px}
  body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
  .tab{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--silver);box-shadow:0 -6px 18px rgba(0,35,102,.08);padding-bottom:env(safe-area-inset-bottom);transition:transform .3s}
