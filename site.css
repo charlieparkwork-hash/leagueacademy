@@ -904,3 +904,8 @@ dialog.zoom .x{display:block;margin:0.875rem auto 0;min-height:2.75rem;padding:0
  .h8 .books{width:min(88%,20.625rem)}
 }
 @media(prefers-reduced-motion:reduce){dialog.bk{animation:none!important}}
+/* rubric points: the small 점 after each number; English rubric labels fit four across on a phone */
+.rub b small{font-size:.55em;font-weight:600;margin-left:.08em}
+@media (max-width:480px){.rub li,.h8 .rep .rub li{font-size:0.75rem;letter-spacing:-.01em;padding-inline:0.125rem}}
+/* English headline in the Writing section, set in the serif like the other English headings */
+.h8 .df h2.en{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
