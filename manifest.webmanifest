@@ -1,0 +1,28 @@
+{
+ "name": "League Academy 리그아카데미",
+ "short_name": "League",
+ "lang": "ko",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#001A4D",
+ "theme_color": "#002366",
+ "icons": [
+  {
+   "src": "/img/app-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/img/app-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/img/app-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -757,3 +757,132 @@ dialog.zoom .x{display:block;margin:0.875rem auto 0;min-height:2.75rem;padding:0
  .rf td{padding:0.875rem 1rem}.rf td:nth-child(2){width:auto}
  .rf td:first-of-type{color:var(--muted)}
 }
+
+/* ================= Round 9 (19 Dec 2026): phones and tablets, built like an app =================
+   Charlie, from the KakaoTalk in-app browser: "The phone experience doesn't feel as exciting, it doesn't feel like an app",
+   then "what about the different types of phones and tablets, they have different dimensions".
+   Up to 62.5rem wide the home page is no longer the desktop page stacked in a column:
+   - the first screen is one upright photograph filling whatever height the browser leaves (svh), swiped like stories;
+   - shortcut buttons like app icons; subjects, notebook photographs and the nine levels are rows of cards swiped sideways;
+   - the level pop-up is a bottom sheet. Cards are rounded here only; the desktop keeps the square corners.
+   Sizes are shares of the screen (vw, svh, min/clamp), never one device's numbers. Desktop rules are untouched. */
+.rdots,.dd{display:none}
+@media(min-width:1001px) and (max-width:1240px){.h8 .quick a{padding:0 0.75rem;font-size:0.90625rem;gap:0.4375rem}.h8 .quick svg{width:1.125rem;height:1.125rem;flex:none}.h8 .bar .when span{font-size:0.9375rem}.h8 .bar .when i{margin:0 0.4375rem}}
+@media(max-width:1000px){
+ :root{--tabh:3.6875rem;--strip:4.25rem;--pad:calc((100vw - var(--w))/2)}
+ html{scroll-padding-top:4.25rem}
+ .sec{padding-block:2.75rem}
+ .h8 .first{display:block;min-height:0}
+ .h8 .bar{background:none}
+ .h8 .bar .in{display:block;max-width:none;padding:0;min-height:0}
+ .h8 .bar .when{background:var(--gold);height:var(--strip);box-sizing:border-box;margin:0;padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;gap:0.25rem 0.75rem}
+ .h8 .bar .when b{grid-column:1;font-size:clamp(1.125rem,5vw,1.5rem)}
+ .h8 .bar .when span{grid-column:1;font-size:clamp(0.78125rem,3.5vw,0.9375rem);line-height:1.3;white-space:nowrap}
+ .h8 .bar .when i{margin:0 0.4375rem}
+ .h8 .bar .dd{display:block;grid-column:2;grid-row:1/3;font:700 1.0625rem/1 var(--serif);font-style:normal;letter-spacing:.02em;background:var(--deep);color:var(--gold);padding:0.625rem 0.875rem 0.6875rem;border-radius:62.4375rem;/*keep*/}
+ .h8 .bar .dd[hidden]{display:none}
+ /* shortcut buttons */
+ .h8 .quick{width:auto;max-width:40rem;margin:0 auto;padding:1.375rem var(--pad) 0.25rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0.25rem;overflow:visible;border:0;background:#fff}
+ .h8 .quick a,.h8 .quick a:first-child,.h8 .quick a:last-child{flex-direction:column;gap:0.5625rem;padding:0;border:0;min-width:0;font:600 0.75rem/1.3 var(--body);color:var(--ink);white-space:normal;text-align:center;background:none;transition:transform .15s}
+ .h8 .quick svg{width:1.625rem;height:1.625rem;padding:0.9375rem;box-sizing:content-box;border-radius:1.25rem;/*keep*/background:var(--ice);fill:var(--royal)}
+ .h8 .quick a:first-child svg{background:var(--royal);fill:var(--gold)}
+ .h8 .quick a:active,.tl:active,.h8 .lv:active,.end .list a:active{transform:scale(.96)}
+ /* statement card and the row of subject cards */
+ .h8 .sub{padding-block:1.5rem 2.75rem}
+ .h8 .sub .stmt{display:block;position:relative;overflow:hidden;background:var(--deep);border-radius:1.5rem;/*keep*/padding:1.75rem 1.5rem 1.625rem}
+ .h8 .sub .stmt::after{content:"";position:absolute;right:-16%;top:-22%;width:62%;aspect-ratio:2700/2920;background:#0B2E73;-webkit-mask:url(/img/shield-mask.svg) center/contain no-repeat;mask:url(/img/shield-mask.svg) center/contain no-repeat}
+ .h8 .sub .stmt>*{position:relative;z-index:1}
+ .h8 .sub .stmt .lab{color:var(--gold);font-size:0.9375rem}
+ .h8 .sub .stmt h2{color:#fff;font-size:clamp(1.8125rem,8.4vw,3.375rem);line-height:1.16;margin-top:1rem}
+ .h8 .sub .stmt mark{background:linear-gradient(transparent 62%,rgba(240,190,82,.5) 62%,rgba(240,190,82,.5) 94%,transparent 94%);color:#fff}
+ .h8 .sub .stmt .more{margin:1.375rem 0 0;display:flex;flex-wrap:wrap;gap:0.5rem}
+ .h8 .sub .stmt .more a{margin:0;padding:0.6875rem 1rem;border:1px solid rgba(255,255,255,.4);border-radius:62.4375rem;/*keep*/color:#fff;font:600 0.875rem/1 var(--body)}
+ .tiles,.h8 .stack,.h8 .shelf{display:flex;grid-template-columns:none;grid-template-rows:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ .tiles::-webkit-scrollbar,.h8 .stack::-webkit-scrollbar,.h8 .shelf::-webkit-scrollbar{display:none}
+ .tiles{gap:0.75rem;margin-top:0.875rem}
+ .tl,.tl.v,.tl.w,.tl.s,.tl.n,.tl.c{flex:0 0 min(74vw,20.625rem);aspect-ratio:4/5;min-height:0;grid-column:auto;grid-row:auto;scroll-snap-align:start;border-radius:1.5rem;/*keep*/padding:1.625rem 1.5rem;transition:transform .15s}
+ .tl.w{padding:0}.tl.w .tx{padding:1.625rem 1.5rem}
+ .tl h3,.tl.w h3{font-size:clamp(2rem,9vw,2.5rem)}
+ .tl h3::before,.tl.w h3::before{width:2.125rem;height:0.5625rem;border-block-width:2px;margin-bottom:0.875rem}
+ .tl p,.tl.w p{font-size:0.96875rem;max-width:13em}
+ .tl.w p{max-width:none}.tl.w p br{display:none}
+ .tl.v p,.tl.n p{max-width:13em}
+ .tl.v .bk,.tl.n .bk{width:58%;right:-4%;bottom:-12%}
+ .tl.w{background:#0A2B7C}
+ .tl.w .ph{inset:auto 0 0 0;height:68%;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%);mask-image:linear-gradient(180deg,transparent 0,#000 26%)}
+ .tl.w::after{display:none}
+ .tl.s{justify-content:flex-end}
+ .tl.s .big{font-size:clamp(6rem,30vw,8.25rem);right:1.375rem;top:0.875rem}
+ .tl.c{flex-direction:column;align-items:flex-start;justify-content:flex-end}
+ .tl.c b{font-size:clamp(2.125rem,9.6vw,2.625rem)}.tl.c b br{display:inline}
+ .rdots{display:block;width:3.5rem;height:0.25rem;margin:1.125rem auto 0;background:var(--silver);border-radius:6.1875rem;/*keep*/overflow:hidden}
+ .rdots i{display:block;height:100%;width:30%;background:var(--royal);border-radius:6.1875rem;/*keep*/}
+ /* writing: the two notebook photographs as a row to swipe, then the three steps on a card */
+ .h8 .dfg{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .h8 .dfg>div:first-child{display:contents}
+ .h8 .df .lab{order:1}
+ .h8 .df h2,.h8 .rep h2{order:2;font-size:clamp(1.75rem,7.8vw,2.875rem);margin-top:0.875rem}
+ .h8 .stack{order:3;gap:0.75rem;margin-top:1.375rem;padding-bottom:1.375rem;aspect-ratio:auto}
+ .h8 .stack figure,.h8 .stack figure:nth-child(1),.h8 .stack figure:nth-child(2){flex:0 0 min(84vw,35rem);grid-column:auto;margin:0;scroll-snap-align:start;position:relative}
+ .h8 .stack img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:1.125rem;/*keep*/box-shadow:0 0.75rem 1.375rem rgba(0,25,80,.2)}
+ .h8 .stack figcaption{left:0.75rem;top:0.75rem;padding:0.5625rem 0.875rem;font-size:0.84375rem;border-radius:62.4375rem;/*keep*/}
+ .h8 .df .rdots{order:4;margin-top:0}
+ .h8 .dst{order:5;margin-top:1.375rem;background:#fff;border-radius:1.375rem;/*keep*/padding:1.375rem 1.25rem 0.25rem}
+ .h8 .dst li{padding:0 0 1.25rem 3.5rem}
+ .h8 .dst li::before{width:2.375rem;height:2.375rem;font-size:1.3125rem;border-radius:0.75rem;/*keep*/}
+ .h8 .dst li:not(:last-child)::after{left:1.125rem;top:2.75rem}
+ .h8 .dst b{font-size:1.125rem}.h8 .dst span{font-size:0.9375rem}
+ /* report band */
+ .h8 .rep .pn{padding-block:3rem}
+ .h8 .rep .in{gap:2.125rem}
+ .h8 .rep p{font-size:1rem}
+ .h8 .rep .rub{border-radius:1.125rem;/*keep*/overflow:hidden;max-width:none}
+ .h8 .rep .rub b{font-size:clamp(1.875rem,8.6vw,2.5rem)}
+ .h8 .rep .btn,.end .cta .btn{width:100%;border-radius:1rem;/*keep*/}
+ .h8 .rep .shots{padding-left:0;justify-self:stretch}
+ .h8 .rep .phone div{width:min(17.5rem,66vw)}
+ .h8 .rep .sc{position:static;display:block;width:100%;max-width:32.5rem;margin:1.5rem auto 0;border-width:0.25rem;border-radius:0.75rem;/*keep*/}
+ /* levels: nine cards to swipe */
+ .h8 .lvs .stmt{flex-wrap:nowrap;align-items:flex-end}
+ .h8 .lvs h2{font-size:clamp(2.5rem,11vw,3.75rem);margin-top:0.875rem}
+ .h8 .shelf{gap:0.625rem;margin-top:1.5rem}
+ .h8 .shelf .it{flex:0 0 min(43vw,13.75rem);scroll-snap-align:start}
+ .h8 .lv,.h8 .lv:hover{display:flex;flex-direction:column;height:100%;text-align:left;transform:none;background:#0B2E73;border-radius:1.375rem;/*keep*/padding:1.125rem 1rem 1.125rem;transition:transform .15s}
+ .h8 .lv .pair{aspect-ratio:10/11;margin:0}
+ .h8 .lv b{border-top:0;margin:0.875rem 0 0;padding:0;font-size:2rem}
+ .h8 .lv::after{content:attr(data-k);margin-top:0.5625rem;font:500 0.78125rem/1 var(--body);color:var(--onroyal)}
+ .h8 .lvs .rdots{background:#27478A}.h8 .lvs .rdots i{background:var(--gold)}
+ .h8 .lvs .note{margin-top:1.375rem;font-size:0.90625rem}
+ /* notices and the call to apply */
+ .end{border-top:0}
+ .end .in{display:block}
+ .end .nt{padding:2.5rem 0 0}
+ .end .list{margin-top:1rem;border:1px solid var(--silver);border-radius:1.25rem;/*keep*/overflow:hidden}
+ .end .list a{padding:1.125rem 1rem;font-size:1rem;border-left:0;transition:transform .15s}
+ .end .list li:last-child{border-bottom:0}
+ .end .cta{margin:1.625rem 0 2.75rem;padding:1.875rem 1.5rem;border-radius:1.5rem;/*keep*/}
+ /* the level pop-up slides up from the bottom */
+ dialog.bk{margin:auto auto 0;width:100%;max-width:37.5rem;max-height:88svh;border-radius:1.625rem 1.625rem 0 0;/*keep*/padding-bottom:env(safe-area-inset-bottom);animation:sheet .34s cubic-bezier(.2,.9,.25,1);transition:transform .2s}
+ dialog.bk::before{content:"";position:absolute;left:calc(50% - 1.3125rem);top:0.625rem;width:2.625rem;height:0.3125rem;background:#B9C6D8;border-radius:6.1875rem;/*keep*/}
+ dialog.bk[open]::backdrop{animation:shade .3s ease}
+ .bk .top{padding:2.25rem 1.375rem 1.375rem}
+ .bk .bot{padding:1.25rem 1.375rem 1.375rem}
+ .bk .bot .x{flex:1 1 100%;min-height:3.25rem;background:var(--royal);color:#fff;border-radius:1rem;/*keep*/}
+}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes shade{from{opacity:0}to{opacity:1}}
+@keyframes seg{from{width:0}to{width:100%}}
+@keyframes kb{from{transform:scale(1.07)}to{transform:scale(1)}}
+/* phones and tablets: the banner pages swipe sideways */
+@media(max-width:1000px) and (orientation:portrait){
+ .h8 .track{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:none;overscroll-behavior-x:contain}
+ .h8 .track::-webkit-scrollbar{display:none}
+ .h8 .sl{scroll-snap-align:start;scroll-snap-stop:always}
+}
+
+@media(max-width:1000px) and (orientation:landscape){
+ .h8 .track{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:none;overscroll-behavior-x:contain}
+ .h8 .track::-webkit-scrollbar{display:none}
+ .h8 .sl{scroll-snap-align:start;scroll-snap-stop:always}
+}
+@media(prefers-reduced-motion:reduce){.h8 .dots button[aria-current=true]::after{animation:none!important;width:100%}.h8 .hero.js .sl.on .bg{animation:none!important}dialog.bk{animation:none!important}}

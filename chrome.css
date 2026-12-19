@@ -47,16 +47,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--royal);outline-offs
 .ft-logo{gap:0.8125rem}.ft-logo img{width:3.25rem;height:3.5rem}.ft-logo .wm b{font-size:1.625rem}.ft-logo .wm i{font-size:0.53125rem;margin-top:0.3125rem}
 
 .tab{display:none}
+/* Phones and tablets up to 62.5rem wide (round 9, 19 Dec: Charlie, "it doesn't feel like an app"):
+   a compact top bar with one action, a tab bar with a marked current tab, and everything tappable reacts to the press. */
 @media(max-width:1000px){
- .hd-in{height:4.25rem}
- .hd-nav,.hd-ut{display:none}
- .hd-logo{gap:0.6875rem}.hd-logo img{width:3rem;height:3.25rem}.hd-logo .wm b{font-size:1.5625rem}.hd-logo .wm i{font-size:0.59375rem}
- .ft-in{padding-bottom:2.25rem}
- body{padding-bottom:calc(3.875rem + env(safe-area-inset-bottom))}
- .tab{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--silver);box-shadow:0 -0.375rem 1.125rem rgba(0,35,102,.08);padding-bottom:env(safe-area-inset-bottom);transition:transform .3s}
+ a,button{-webkit-tap-highlight-color:transparent}
+ .hd-in{height:3.75rem;gap:0.625rem}
+ .hd-nav,.hd-login{display:none}
+ .hd-ut{display:flex;margin-left:auto}
+ .hd-cta,.hd-cta:hover{display:inline-flex;align-items:center;height:2.375rem;padding:0 0.9375rem;font-size:0.84375rem;background:var(--gold);color:var(--deep)!important;border-radius:62.4375rem;/*keep*/}
+ .hd-logo{gap:0.625rem}.hd-logo img{width:2.625rem;height:2.875rem}.hd-logo .wm b{font-size:1.375rem}.hd-logo .wm i{font-size:0.53125rem;margin-top:0.25rem}
+ .hd{transition:background-color .25s,border-color .25s}
+ .hd.clear{position:fixed;left:0;right:0;background:transparent;border-bottom-color:transparent}
+ .hd.clear .hd-logo{color:#fff!important}
+ .hd.clear.solid{background:rgba(255,255,255,.95);-webkit-backdrop-filter:saturate(1.6) blur(0.875rem);backdrop-filter:saturate(1.6) blur(0.875rem);border-bottom-color:var(--silver)}
+ .hd.clear.solid .hd-logo{color:var(--royal)!important}
+ .ft-in{padding-bottom:calc(5.875rem + env(safe-area-inset-bottom))}
+ main{animation:pgin .26s ease both}
+ .tab{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.95);-webkit-backdrop-filter:saturate(1.6) blur(0.875rem);backdrop-filter:saturate(1.6) blur(0.875rem);border-top:1px solid var(--silver);padding-bottom:env(safe-area-inset-bottom);transition:transform .3s}
  .tab.down{transform:translateY(calc(100% + 1.25rem))}
- .tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.3125rem;height:3.875rem;font:400 0.71875rem/1 var(--body);color:var(--muted);text-decoration:none;white-space:nowrap}
- .tab svg{width:1.375rem;height:1.375rem;fill:currentColor}
+ .tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.1875rem;height:3.625rem;font:500 0.6875rem/1 var(--body);color:var(--muted);text-decoration:none;white-space:nowrap;transition:transform .15s}
+ .tab svg{width:1.3125rem;height:1.3125rem;padding:0.25rem 1.0625rem;box-sizing:content-box;fill:currentColor;border-radius:62.4375rem;/*keep*/transition:background-color .2s}
  .tab a[aria-current]{color:var(--royal);font-weight:700}
+ .tab a[aria-current] svg{background:#E2E9F5}
+ .tab a:active,.hd-cta:active,.btn:active{transform:scale(.95)}
+ .btn,.hd-cta{transition:transform .15s}
 }
+@keyframes pgin{from{opacity:0;transform:translateY(0.625rem)}to{opacity:1;transform:none}}
+/* tablets held upright: the same app layout, with everything a fifth larger */
+@media(min-width:600px) and (max-width:1000px){html{font-size:clamp(112.5%,2.5vw,131.25%)}}
+@media(max-width:359px){.hd-cta,.hd-cta:hover{padding:0 0.75rem;font-size:0.78125rem}.hd-logo .wm b{font-size:1.25rem}.hd-logo img{width:2.375rem;height:2.625rem}}
+@media(prefers-reduced-motion:reduce){main{animation:none!important}}
 @media print{.hd,.ft,.tab{display:none}}
