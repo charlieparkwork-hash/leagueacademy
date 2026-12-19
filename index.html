@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/fonts/pretendard.css">
-<link rel="stylesheet" href="/chrome.css?v=d6c4d874">
-<link rel="stylesheet" href="/site.css?v=72a1c243">
+<link rel="stylesheet" href="/chrome.css?v=36c4ed7f">
+<link rel="stylesheet" href="/site.css?v=2db4b1eb">
 </head>
 <body>
 <header class="hd" id="hd"><div class="hd-in">
@@ -34,7 +34,7 @@
     <p class="say">Novel 리딩과 에세이 라이팅을 한 수업에서 배우는 정규반, 그리고 League Prep을 운영합니다.</p>
     <div class="go"><a class="btn white" href="/apply/#form">레벨테스트 신청</a><a class="btn linew" href="/curriculum/">교육 과정 보기</a></div>
    </div>
-   <div class="books"><img src="/img/hero/book-v7.webp" fetchpriority="high" alt="Vocabulary Builder Level 7" width="640" height="909"><img src="/img/hero/book-w6.webp" alt="Essay Writing Guideline Level 6" width="640" height="909"><img src="/img/hero/book-v6.webp" alt="Vocabulary Builder Level 6" width="640" height="909"></div>
+   <div class="books"><img src="/img/hero/book-v7.webp" alt="Vocabulary Builder Level 7" width="640" height="909" fetchpriority="high"><img src="/img/hero/book-w6.webp" alt="Essay Writing Guideline Level 6" width="640" height="909"><img src="/img/hero/book-v6.webp" alt="Vocabulary Builder Level 6" width="640" height="909"></div>
   </div></div>
   <div class="sl"><div class="in">
    <div>
@@ -43,7 +43,7 @@
     <p class="say">Novel Workbook으로 어휘를 익히고, 읽은 내용을 글로 정리합니다.</p>
     <div class="go"><a class="btn royal" href="/curriculum/">커리큘럼 보기</a></div>
    </div>
-   <div class="spread"><div class="open"><img src="/img/page-n-words.jpg" alt="Novel Workbook 단어 페이지" width="840" height="1100"><img src="/img/page-n-write.jpg" alt="Novel Workbook 글쓰기 페이지" width="840" height="1100"></div><img class="cv" src="/img/hero/book-n.webp" alt="Holes Novel Workbook Level 6" width="640" height="909"></div>
+   <div class="spread"><div class="open"><img src="/img/page-n-words.jpg" alt="Novel Workbook 단어 페이지" width="840" height="1100" loading="lazy"><img src="/img/page-n-write.jpg" alt="Novel Workbook 글쓰기 페이지" width="840" height="1100" loading="lazy"></div><img class="cv" src="/img/hero/book-n.webp" alt="Holes Novel Workbook Level 6" width="640" height="909" loading="lazy"></div>
   </div></div>
   <div class="sl dark"><div class="in">
    <div>
@@ -51,7 +51,7 @@
     <h2 class="t">영어 글쓰기,<br>첫 단추부터 제대로</h2>
     <div class="go"><a class="btn white" href="/apply/#form">입학 신청하기</a></div>
    </div>
-   <div class="duo"><img src="/img/hero/book-v1.webp" alt="Vocabulary Builder Level 1" width="640" height="909"><img src="/img/hero/book-w1.webp" alt="Essay Writing Guideline Level 1" width="640" height="909"></div>
+   <div class="duo"><img src="/img/hero/book-v1.webp" alt="Vocabulary Builder Level 1" width="640" height="909" loading="lazy"><img src="/img/hero/book-w1.webp" alt="Essay Writing Guideline Level 1" width="640" height="909" loading="lazy"></div>
   </div></div>
  </div>
  <button class="ar prev" type="button" aria-label="이전 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -143,8 +143,7 @@ const h=document.querySelector('.hero'),tr=h.querySelector('.track'),sl=[...h.qu
 h.classList.add('js');
 const mark=()=>{sl.forEach((s,k)=>{s.inert=!mq.matches&&k!==i;s.classList.toggle('on',k===i)});h.classList.toggle('dk',sl[i].classList.contains('dark'));dt.forEach((e,k)=>{e.setAttribute('aria-current',k===i);e.classList.toggle('done',k<i)})};
 const go=(n,jump)=>{i=(n+sl.length)%sl.length;if(mq.matches){const sm=!jump&&!rm.matches;tr.style.transform='';clearTimeout(tt);tgt=sm?i:null;if(sm)tt=setTimeout(()=>{tgt=null},900);tr.scrollTo({left:i*tr.clientWidth,behavior:sm?'smooth':'auto'})}else{tgt=null;tr.scrollLeft=0;tr.style.transform='translateX('+(-100*i)+'%)'}mark()};
-const stop=()=>{clearInterval(t);h.classList.add('hold')},play=()=>{clearInterval(t);h.classList.remove('hold');if(!rm.matches&&!mq.matches)t=setInterval(()=>go(i+1),6500)};
-dt.forEach(e=>e.addEventListener('animationend',()=>{if(mq.matches&&!h.classList.contains('hold'))go(i+1)}));
+const stop=()=>clearInterval(t),play=()=>{clearInterval(t);if(!rm.matches)t=setInterval(()=>go(i+1),6500)};
 tr.addEventListener('scroll',()=>{if(!mq.matches)return;const w=tr.clientWidth;if(tgt!==null){if(Math.abs(tr.scrollLeft-tgt*w)<3)tgt=null;return}const k=Math.round(tr.scrollLeft/w);if(k!==i&&k>=0&&k<sl.length){i=k;mark()}},{passive:true});
 h.querySelector('.prev').onclick=()=>{go(i-1);play()};h.querySelector('.next').onclick=()=>{go(i+1);play()};dt.forEach((e,k)=>e.onclick=()=>{go(k);play()});
 h.addEventListener('mouseenter',()=>{if(hov.matches)stop()});h.addEventListener('mouseleave',()=>{if(hov.matches)play()});

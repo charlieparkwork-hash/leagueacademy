@@ -57,10 +57,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--royal);outline-offs
  .hd-cta,.hd-cta:hover{display:inline-flex;align-items:center;height:2.375rem;padding:0 0.9375rem;font-size:0.84375rem;background:var(--gold);color:var(--deep)!important;border-radius:62.4375rem;/*keep*/}
  .hd-logo{gap:0.625rem}.hd-logo img{width:2.625rem;height:2.875rem}.hd-logo .wm b{font-size:1.375rem}.hd-logo .wm i{font-size:0.53125rem;margin-top:0.25rem}
  .hd{transition:background-color .25s,border-color .25s}
- .hd.clear{position:fixed;left:0;right:0;background:transparent;border-bottom-color:transparent}
- .hd.clear .hd-logo{color:#fff!important}
- .hd.clear.solid{background:rgba(255,255,255,.95);-webkit-backdrop-filter:saturate(1.6) blur(0.875rem);backdrop-filter:saturate(1.6) blur(0.875rem);border-bottom-color:var(--silver)}
- .hd.clear.solid .hd-logo{color:var(--royal)!important}
  .ft-in{padding-bottom:calc(5.875rem + env(safe-area-inset-bottom))}
  main{animation:pgin .26s ease both}
  .tab{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.95);-webkit-backdrop-filter:saturate(1.6) blur(0.875rem);backdrop-filter:saturate(1.6) blur(0.875rem);border-top:1px solid var(--silver);padding-bottom:env(safe-area-inset-bottom);transition:transform .3s}

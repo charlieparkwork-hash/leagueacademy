@@ -574,13 +574,20 @@ dialog.zoom .x{display:block;margin:0.875rem auto 0;min-height:2.75rem;padding:0
 .btn.gold{background:var(--gold);color:var(--deep)}.btn.gold:hover{background:#F6CF7A}
 .sec{padding-block:clamp(4rem,6.6vw,7.5rem)}
 
-/* home, first screen: the banner as it was before the 19 Dec design pass (원장님 asked for it back) */
-.hero .lab{font:700 0.9375rem/1 var(--body);letter-spacing:0;text-transform:none;gap:0.625rem}
-.hero .lab::before{width:1.75rem;height:0.1875rem;background:var(--gold);border:0}
-.hero .btn{min-height:3.375rem;padding:0 1.875rem;font-size:1rem;border-radius:999px}
-.hero .dots button::before{border-radius:99px}
-.hero .spread .open{border-radius:6px}
-.hero .spread .cv{border:0;padding:0;min-height:0;display:block}.hero .spread .cv::before,.hero .spread .cv::after{content:none}
+/* home, first screen: a photograph of the books fills it */
+.h8 .first{display:flex;flex-direction:column;min-height:calc(100svh - 5.625rem - 1px)}
+/* Banner (19 Dec, the 원장님 through Charlie: "i prefer the previous design better", "just the front page"): the 17-18 Dec banner is back,
+   royal ground, a short description, white rounded buttons, the flat covers fanned out, the open Novel workbook on the light page.
+   It keeps the first-screen fit and the larger scale of round 8. The base rules near the top of this file draw it. */
+.h8 .hero{--hh:clamp(27.5rem,calc(100svh - 12.875rem),58vw);flex:1 0 auto}
+.h8 .sl .in{max-width:var(--w);padding-inline:max(3.4vw,3.25rem);padding-block:2.75rem 5.25rem}
+.h8 .hero .lab{font:700 1rem/1 var(--body);letter-spacing:0;text-transform:none;gap:0.625rem}
+.h8 .hero .lab::before{width:1.75rem;height:0.1875rem;border:0;background:var(--gold)}
+.h8 .hero .t,.h8 .hero h2.t{font-size:clamp(2.25rem,4vw,4rem);line-height:1.24;letter-spacing:-.02em;margin-top:1.25rem}
+.h8 .hero .say{font-size:clamp(1.03125rem,1.35vw,1.25rem);max-width:25em}
+.h8 .hero .btn{min-height:3.375rem;padding:0 1.875rem;font-size:1rem;border-radius:62.4375rem;/*keep*/}
+.h8 .dots button::before{border-radius:6.1875rem;/*keep*/}
+.h8 .spread .open{border-radius:0.375rem;/*keep*/}
 .h8 .bar{background:var(--gold);color:var(--deep);border-top:0}
 .h8 .bar .in{padding-block:0;min-height:6rem}
 .h8 .bar .when{display:flex;align-items:baseline;gap:0.375rem 1.75rem;flex-wrap:wrap}
@@ -871,18 +878,29 @@ dialog.zoom .x{display:block;margin:0.875rem auto 0;min-height:2.75rem;padding:0
 }
 @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
 @keyframes shade{from{opacity:0}to{opacity:1}}
-@keyframes seg{from{width:0}to{width:100%}}
-@keyframes kb{from{transform:scale(1.07)}to{transform:scale(1)}}
-/* phones and tablets: the banner pages swipe sideways */
-@media(max-width:1000px) and (orientation:portrait){
- .h8 .track{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:none;overscroll-behavior-x:contain}
+/* phones and tablets: the banner as it was (words, buttons, then the covers), fitted to the height the browser leaves
+   and swiped sideways with the finger */
+@media(max-width:1000px){
+ .h8 .hero{--hh:0px;display:block;touch-action:auto;height:calc(100vh - 3.8125rem - var(--tabh));height:calc(100svh - 3.8125rem - var(--tabh));min-height:23.75rem;max-height:68.75rem;flex:none}
+ .h8 .track{height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:none;overscroll-behavior-x:contain}
  .h8 .track::-webkit-scrollbar{display:none}
- .h8 .sl{scroll-snap-align:start;scroll-snap-stop:always}
+ .h8 .sl{height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+ .h8 .sl .in{max-width:none;height:100%;padding:2.125rem var(--pad) 0;gap:1.75rem;grid-template-rows:auto minmax(0,1fr)}
+ .h8 .hero .lab{font-size:clamp(0.78125rem,3.9vw,0.9375rem);white-space:nowrap}
+ .h8 .hero .t,.h8 .hero h2.t{font-size:clamp(1.875rem,8.4vw,3.25rem);margin-top:1rem}
+ .h8 .hero .say{margin-top:1rem;font-size:clamp(0.96875rem,4.2vw,1.1875rem)}
+ .h8 .hero .go{margin-top:1.5rem;flex-wrap:nowrap;gap:0.625rem}
+ .h8 .hero .go .btn{flex:1 1 0;min-width:0;max-width:16.25rem;padding:0 0.625rem;min-height:3.25rem}
+ .h8 .books{width:min(92%,56svh,35rem)}
+ .h8 .duo{width:min(80%,48svh,28.75rem)}
+ .h8 .spread{align-self:start}
+ .h8 .dots{bottom:0.625rem}
 }
-
-@media(max-width:1000px) and (orientation:landscape){
- .h8 .track{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:none;overscroll-behavior-x:contain}
- .h8 .track::-webkit-scrollbar{display:none}
- .h8 .sl{scroll-snap-align:start;scroll-snap-stop:always}
+@media(max-width:1000px) and (max-height:600px){
+ .h8 .sl .in{padding-top:1.5rem;gap:1.25rem}
+ .h8 .hero .t,.h8 .hero h2.t{margin-top:0.75rem;font-size:clamp(1.75rem,7.8vw,2.5rem)}
+ .h8 .hero .say{margin-top:0.75rem}
+ .h8 .hero .go{margin-top:1.125rem}.h8 .hero .go .btn{min-height:3rem}
+ .h8 .books{width:min(88%,20.625rem)}
 }
-@media(prefers-reduced-motion:reduce){.h8 .dots button[aria-current=true]::after{animation:none!important;width:100%}.h8 .hero.js .sl.on .bg{animation:none!important}dialog.bk{animation:none!important}}
+@media(prefers-reduced-motion:reduce){dialog.bk{animation:none!important}}
