@@ -19,12 +19,12 @@ window.CHILD={
 {
 "id": "e01-draft",
 "page": 1,
-"label": "초안 · 채점"
+"label": "First Draft · Score"
 },
 {
 "id": "e01-final",
 "page": 2,
-"label": "완성본"
+"label": "Final Draft"
 }
 ],
 "scores": {

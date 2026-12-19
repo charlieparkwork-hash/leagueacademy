@@ -67,7 +67,7 @@ function monthEssays(m){
   const feat=e=>{const pg=pagesOf(e);
     return '<article class="es feat" id="e-'+esc(e.id)+'"><div class="fh"><p class="kick">'+(first&&e.id===first.id?'첫 에세이':esc(e.week||'에세이'))+(pg.length>1?' · 초안과 완성본':'')+'</p>'+
     '<h3 lang="en">'+esc(e.title)+'</h3><p class="meta"><span>'+dLong(e.date)+' ('+WD[D(e.date).getDay()]+')</span><span>'+esc(e.week||'')+'</span></p></div>'+
-    paper(e,true)+'<div class="fsc"><div><p class="kick">루브릭 점수</p><div class="tot"><b>'+esc(e.total)+'</b><span>/ 100</span></div>'+
+    paper(e,true)+'<div class="fsc"><div><p class="kick">Rubric Score</p><div class="tot"><b>'+esc(e.total)+'</b><span>/ 100</span></div>'+
     (e.note?'<p class="tnote" lang="en">“'+esc(e.note)+'”</p>':'')+'</div>'+partsTable(e)+'</div></article>'};
   return '<section class="rsec"><div class="wrap"><div class="sh"><h2>이달의 에세이<span class="en">Essays</span></h2><p><b>'+n+'편</b> · 평균 '+avg(m)+'점</p></div>'+
    ft.map(feat).join('')+
