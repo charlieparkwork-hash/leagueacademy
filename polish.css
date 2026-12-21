@@ -100,3 +100,5 @@
 .nt li a:hover,.end .list a:hover{background:linear-gradient(90deg,rgba(234,240,246,.9),rgba(234,240,246,0))}
 @media(prefers-reduced-motion:reduce){.lad-b,.steps li,.sys>li,.btn.royal,.hd-cta,.fm button,.pgb img{transition:none}}
 .ch.prep{background:linear-gradient(180deg,#E3EAF2 0%,#D5DEE8 100%)}
+@media(max-width:1000px){.lad{align-items:stretch}.lad-goal b br{display:none}.lad-goal b::after{content:""}.lad-goal b{white-space:nowrap}}
+@media(max-width:1000px){.lad-goal .sr{position:static;width:auto;height:auto;clip-path:none}}
