@@ -406,7 +406,40 @@
     });
     wear(g.querySelector('[data-nowline]'), all.m, all.mr);
   }
+  /* ---------- Week board: Colour by (class, teacher or seats) and the class running now ---------- */
+  // The choice lives only in this page (nothing is kept in storage): it stays through in-place swaps.
+  var colourBy = 'class';
+  function paint() {
+    [].forEach.call(root.querySelectorAll('.cs-by [data-by]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-by') === colourBy)); });
+    [].forEach.call(main.querySelectorAll('.bd-t .ev[data-ct]'), function (a) {
+      if (!a.hasAttribute('data-cc')) { var m = a.className.match(/(?:^|\s)(c-[a-z]+)(?=\s|$)/); a.setAttribute('data-cc', m ? m[1] : ''); }
+      var want = colourBy === 'teacher' ? a.getAttribute('data-ct') : colourBy === 'seats' ? a.getAttribute('data-cs') : a.getAttribute('data-cc');
+      a.className = a.className.replace(/(?:^|\s)c-[a-z]+(?=\s|$)/g, '') + (want ? ' ' + want : '');
+    });
+  }
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cs-by [data-by]');
+    if (!b) return;
+    colourBy = b.getAttribute('data-by'); paint();
+  });
+  function boardTick() {
+    var now = seoul();
+    if (now.day !== root.getAttribute('data-today')) return;
+    [].forEach.call(main.querySelectorAll('.bd-t .ev[data-s]'), function (a) {
+      var s = Number(a.getAttribute('data-s')), e = Number(a.getAttribute('data-e')), on = !a.classList.contains('is-off') && now.min >= s && now.min < e;
+      a.classList.toggle('now', on);
+      if (on) a.style.setProperty('--p', Math.round(((now.min - s) / (e - s)) * 100) + '%');
+      if (now.min >= e) a.classList.add('past');
+    });
+    [].forEach.call(main.querySelectorAll('.bd-tb[data-s]'), function (b) {
+      var s = Number(b.getAttribute('data-s')), e = Number(b.getAttribute('data-e')), on = now.min >= s && now.min < e;
+      b.classList.toggle('now', on);
+      b.classList.toggle('past', now.min >= e);
+      if (on) b.style.setProperty('--p', Math.round(((now.min - s) / (e - s)) * 100) + '%');
+    });
+  }
   function init() {
+    paint(); boardTick();
     var s = main.querySelector('[data-strip]');
     if (s && s.clientWidth) s.scrollLeft = s.clientWidth;
     var ag = main.querySelector('.cal-agenda'), td = ag && ag.querySelector('.ag-sec.today');
@@ -415,6 +448,6 @@
     tick();
   }
   init();
-  setInterval(tick, 30000);
+  setInterval(function () { tick(); boardTick(); }, 30000);
   if (phone.addEventListener) phone.addEventListener('change', function () { syncScrim(); init(); });
 })();

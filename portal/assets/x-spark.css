@@ -1,6 +1,6 @@
 /* Start pages: the sign-in role cards and the staff start page (three widgets). A copy of sparkportal.kr's entry page
    (Charlie, 21 Dec 2026): same layout, sizes and type; only the background is League's, and the cards are see-through
-   so they blend into it. Always the light look, whatever staff theme is picked. Colours come from tokens.css (--sp-*). */
+   so they blend into it. The background stays light whatever staff theme is picked. Colours: tokens.css (--sp-*). */
 html body:has(.sp-home){background:linear-gradient(160deg,var(--sp-bg-1) 0%,var(--sp-bg-2) 48%,var(--sp-bg-3) 100%) fixed;
   background-image:radial-gradient(900px 520px at 8% -10%,var(--sp-glow-1),transparent 70%),radial-gradient(760px 460px at 100% 110%,var(--sp-glow-2),transparent 70%),linear-gradient(160deg,var(--sp-bg-1) 0%,var(--sp-bg-2) 48%,var(--sp-bg-3) 100%)}
 body .start.sp-home{max-width:1320px;padding:32px 48px 24px;color:var(--sp-ink);font-family:var(--ui)}
@@ -50,9 +50,10 @@ body .start.sp-home .sp-logo.on-dark{display:none}
 .sp-appear>summary::-webkit-details-marker{display:none}
 .sp-appear>summary::before{content:"";width:13px;height:13px;flex:none;border:1px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 .sp-appear[open]>summary,.sp-appear>summary:hover{border-color:var(--sp-muted)}
-.sp-appear-panel{position:absolute;z-index:100;right:0;top:calc(100% + 8px);width:258px;max-width:calc(100vw - 32px);padding:16px;border:1px solid var(--sp-rule);border-radius:16px;background:var(--panel,var(--surface));color:var(--ink);box-shadow:var(--shadow);text-align:left}
+.sp-appear-panel{position:absolute;z-index:100;right:0;top:calc(100% + 8px);width:258px;max-width:calc(100vw - 32px);padding:16px;border:1px solid var(--sp-rule);border-radius:16px;background:var(--sp-panel);color:var(--ink);box-shadow:var(--shadow);text-align:left}
 .sp-appear-panel label{display:block;margin:0 0 8px;font:600 13px/1.4 var(--ui);color:var(--ink)}
 .sp-appear-panel select{width:100%;min-height:44px;margin:0;font:500 14px/1.2 var(--ui)}
 header.top .sp-appear>summary{min-height:36px;padding:6px 11px;background:none;color:var(--head-ink,var(--ink));border-color:var(--line-2)}
 .start .acts{align-items:center;gap:10px}
 @media(max-width:760px){header.top .sp-appear>summary{font-size:0;gap:0;padding:6px 9px}header.top .sp-appear>summary::before{width:15px;height:15px}}
+body .start.sp-home .sp-logo.on-light{display:block}

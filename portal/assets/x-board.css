@@ -1,0 +1,119 @@
+/* ============ Week board (src/views-calendar.js board(), src/board.js) ============
+   Charlie, 22 Dec 2026: slots down, days across; each slot of a day is one block that always looks full (one class
+   fills it, two or three share it as long rectangles, four make a 2 x 2). Each class: name, the teacher's initial,
+   the room and its seats as dots. The class running now fills up as it goes; those that are over go paler.
+   Colours come from the lesson widget's own variables (--bg, --bg-past, --ring, --bk, --c), so every theme
+   colours the board the way it colours its lessons. No colour is written here (tokens.css and x-theme-*.css). */
+
+.cal .bd{flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);--gut:70px}
+.cal .bd>.dh,.cal .bd>.bd-g{border-bottom:1px solid var(--line)}
+.cal .bd-p{grid-row:2;display:grid;grid-template-columns:subgrid;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;margin-top:-1px;padding-bottom:6px}
+.cal .bd-p::-webkit-scrollbar{display:none}
+.cal .bd-p+.bd-p{border-left:1px solid var(--line)}
+/* Time block: one per row, start and end; on today's part its bar fills as the slot runs (gold "Now"), then fades.
+   The row's height floor sits here: a League slot row is tall, a row for an odd time is short; a crowded cell can
+   still make either taller. */
+.cal .bd-p .bd-g{display:flex;min-height:84px;padding:6px 6px 6px 4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.cal .bd-p .bd-g.fx{min-height:150px}
+.cal .bd-tb{position:relative;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 13px 8px 9px;border-radius:min(var(--r),12px);
+  background:var(--tb-bg,transparent);box-shadow:var(--tb-ring,none);color:var(--ink-3);font-size:11px;line-height:1.3}
+.cal .bd-tb b{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.cal .bd-tb em{display:none;margin-top:6px;font-style:normal;font-weight:700;font-size:11.5px;color:var(--tb-now-ink,var(--ink))}
+.cal .bd-tb i{position:absolute;right:6px;top:10px;bottom:10px;width:3px;border-radius:2px;
+  background:linear-gradient(var(--tb-fill,var(--ink-3)) 0 var(--p,0%),var(--tb-track,var(--line)) 0)}
+.cal .bd-tb.now{background:var(--tb-now-bg,var(--tb-bg,transparent));box-shadow:var(--tb-now-ring,var(--tb-ring,none));--tb-fill:var(--tb-now-fill,var(--now))}
+.cal .bd-tb.now em{display:block}
+.cal .bd-tb.past{opacity:.55;--p:100%}
+.cal .bd-c{position:relative;min-width:0;min-height:0;border-top:1px solid var(--line);padding:6px 3px 6px;display:flex;flex-direction:column;gap:4px}
+.cal .bd-c.closed{opacity:.55}
+
+/* The block: always full. */
+.cal .bd-t{flex:1;min-height:0;display:grid;gap:4px}
+.cal .bd-t.n1{grid-template:1fr/1fr}
+.cal .bd-t.n2{grid-template:repeat(2,minmax(0,1fr))/1fr}
+.cal .bd-t.n3{grid-template:repeat(3,minmax(0,1fr))/1fr}
+.cal .bd-t.n4{grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr))}
+.cal .bd-t.n5{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+
+/* A class in the block (it is a lesson widget, .ev.wg, laid out here instead of on the hours). */
+.cal :is(.bd,.bd-cards) .bd-t .ev{position:relative;left:auto;top:auto;width:auto;height:auto;container-type:normal;z-index:auto;transform:none;
+  display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:8px 9px 7px 11px;min-width:0;overflow:hidden;
+  border-radius:min(var(--r,10px),10px);background:var(--bg);box-shadow:var(--ring);color:var(--bk);text-decoration:none;filter:none;transition:filter .12s}
+.cal :is(.bd,.bd-cards) .bd-t a.ev:hover{filter:brightness(.97);transform:none;box-shadow:var(--ring)}
+.cal :is(.bd,.bd-cards) .bd-t .ev.sel{box-shadow:var(--ring),0 0 0 2px var(--focus,var(--royal))}
+.cal :is(.bd,.bd-cards) .bd-t .ev>*{position:relative}
+.cal .bd-t .bt-n{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;min-width:0;white-space:nowrap}
+.cal .bd-t .bt-n .tt{max-width:100%;font-weight:650;font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;min-width:0;letter-spacing:-.005em}
+.cal .bd-t.n1 .bt-n .tt{font-size:14px}
+.cal .bd-t .bt-n .kb{flex:none}
+.cal .bd-t .bt-m{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;min-width:0;font-size:11.5px;line-height:1.25;white-space:nowrap;color:color-mix(in srgb,var(--bk) 74%,transparent)}
+.cal .bd-t .bt-t{font-weight:650;font-variant-numeric:tabular-nums}
+.cal .bd-t .bt-r{flex:none}
+.cal .bd-t .bt-av{width:17px;height:17px;flex:none;border-radius:50%;display:inline-grid;place-items:center;font:700 9.5px/1 var(--ui);font-style:normal;background:var(--c,var(--e));color:var(--g,var(--white))}
+.cal .bd-t .bt-st{margin-left:auto;display:flex;align-items:center;flex:none;padding-left:4px}
+.cal .bd-t .bt-st>span[aria-hidden]{display:flex;gap:3px;flex-wrap:wrap;max-width:96px}
+.cal .bd-t .bt-st i{width:6px;height:6px;border-radius:50%;background:var(--c,var(--e))}
+.cal .bd-t .bt-st i.o{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--e)) 50%,transparent)}
+/* A square (four in a block) puts the dots on their own line. */
+.cal .bd-t:is(.n4,.n5) .ev{padding:7px 7px 6px 10px}
+.cal .bd-t:is(.n4,.n5) .bt-m{flex-wrap:wrap;row-gap:5px;column-gap:5px}
+.cal .bd-t:is(.n4,.n5) .bt-st{margin-left:0;padding-left:0;flex-basis:100%;order:3}
+.cal .bd-t:is(.n4,.n5) .bt-n{flex-wrap:wrap;row-gap:3px}
+.cal .bd-t:is(.n4,.n5) .bt-n .tt{font-size:12.5px;flex:1 1 100%}
+
+/* Over: a paler fill (the words keep their colour). Now: the class fills up as it goes. */
+.cal :is(.bd,.bd-cards) .bd-t .ev.past{background:var(--bg-past,var(--bg))}
+.cal :is(.bd,.bd-cards) .bd-t .ev.past .bt-st,.cal :is(.bd,.bd-cards) .bd-t .ev.past .bt-av{opacity:.55}
+.cal .bd-t .bt-pg{display:none}
+.cal :is(.bd,.bd-cards) .bd-t .ev.now::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--p,0%);background:color-mix(in srgb,var(--c,var(--e)) 15%,transparent);pointer-events:none}
+.cal :is(.bd,.bd-cards) .bd-t .ev.now .bt-pg{display:block;position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:var(--c,var(--e))}
+/* Two lessons that clash (one teacher or one room twice). */
+.cal :is(.bd,.bd-cards) .bd-t .ev.clash{box-shadow:var(--ring),inset 0 0 0 1.5px var(--bad)}
+.cal :is(.bd,.bd-cards) .bd-t .ev.is-off .tt{text-decoration:line-through;text-decoration-thickness:1px}
+
+/* + books a room nobody uses in the block: shown on hover (and to the keyboard). */
+.cal .bd-add{position:absolute;top:5px;right:5px;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;z-index:3;
+  color:var(--ink-2);background:var(--surface);box-shadow:var(--shadow-s);opacity:0;transition:opacity .12s}
+.cal .bd-add .ci{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+.cal .bd-c:hover .bd-add,.cal .bd-add:focus-visible{opacity:1}
+.cal .bd-c.vacant .bd-add{top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:9px}
+@media(hover:none){.cal .bd-add{opacity:.6}}
+
+/* Sidebar: Colour by, this week's changes, each teacher's load. */
+.cal .cs-h{display:block;font-size:11.5px;font-weight:550;color:var(--ink-3);margin:0 0 6px 2px}
+.cal .cs-by{margin:14px 0 4px}
+.cal .cs-by .seg{display:flex;padding:2px;border-radius:8px;background:var(--wash-2)}
+.cal .cs-by .seg button{flex:1;border:0;background:none;box-shadow:none;padding:5px 0;border-radius:6px;font:500 12px/1.2 var(--ui);color:var(--ink-3);cursor:pointer;min-height:0;height:auto}
+.cal .cs-by .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-s)}
+.cal .cs-chg{margin:12px 0 2px}
+.cal .cs-chg ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.cal .cs-chg a.chg{display:flex;gap:9px;padding:5px 4px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.35}
+.cal .cs-chg a.chg:hover{background:var(--wash-2)}
+.cal .cs-chg a.chg>i{width:7px;height:7px;border-radius:50%;flex:none;margin-top:5px;background:var(--ink-4)}
+.cal .cs-chg .k-makeup>i,.cal .cs-chg .k-special>i{background:var(--gold)}
+.cal .cs-chg .k-test>i{background:var(--e-test)}
+.cal .cs-chg .k-clash>i{background:var(--bad)}
+.cal .cs-chg b{display:block;font-size:12.5px;font-weight:550}
+.cal .cs-chg small{display:block;font-size:11.5px;color:var(--ink-3)}
+.cal .cs-chg .chg-more{font-size:11.5px;color:var(--ink-3);margin:2px 0 0 20px}
+.cal .cal-row.tl{flex-wrap:wrap;row-gap:0}
+.cal .cal-row.tl .ld{flex:0 0 100%;height:3px;border-radius:2px;margin:-3px 0 4px 26px;max-width:calc(100% - 26px);background:linear-gradient(90deg,var(--ink-3) var(--w),var(--wash-2) var(--w));opacity:.55}
+
+/* Phone: the week (and a day) as slot cards; the board stays on wider screens. */
+.cal .bd-cards{display:none}
+.cal .bd-s{margin:0 12px 14px}
+.cal .bd-s h4{font-size:12.5px;font-weight:500;color:var(--ink-3);margin:2px 2px 6px;font-variant-numeric:tabular-nums}
+.cal .bd-s h4 b{color:var(--ink);font-size:13.5px;font-weight:650}
+.cal .bd-s .bd-t.n1{grid-template-rows:minmax(64px,auto)}
+.cal .bd-s .bd-t.n2{grid-template-rows:repeat(2,minmax(58px,auto))}
+.cal .bd-s .bd-t.n3{grid-template-rows:repeat(3,minmax(56px,auto))}
+.cal .bd-s .bd-t.n4{grid-template-rows:repeat(2,minmax(74px,auto))}
+.cal .bd-s .bd-t.n5{grid-auto-rows:minmax(74px,auto)}
+.cal .bd-cards .ev{padding:9px 11px 8px 13px}
+.cal .bd-cards .bt-n .tt{font-size:14px}
+.cal .bd-cards .bt-m{font-size:12.5px}
+@media(max-width:760px){
+  .cal.v-week .bd{display:none}
+  .cal.v-week .bd-cards,.cal.v-day .bd-cards{display:block;overflow-y:auto;flex:1;min-height:0;padding:0 0 90px;position:relative}
+  .cal.v-day .tg{display:none}
+}
