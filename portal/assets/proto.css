@@ -1,0 +1,68 @@
+/* Prototype bar and start page buttons. Neutral: white, thin royal line, square corners.
+   Phones and tablets: a small folded tab at the bottom left that opens a panel. Wide screens: one slim row at the bottom. */
+.proto-bar{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;font:13px/1.25 Inter,"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;color:#002366}
+.proto-bar *{box-sizing:border-box}
+.proto-bar .pb-tab{display:none;min-height:36px;padding:6px 12px;background:#fff;color:#002366;border:1px solid #002366;border-radius:0;font-weight:600;font-size:13px;line-height:1;font-family:inherit;box-shadow:0 6px 18px -8px rgba(0,35,102,.35);cursor:pointer;align-items:center;gap:7px}
+.proto-bar .pb-tab i{display:inline-block;width:8px;height:8px;background:#F0BE52;border:1px solid #846018}
+.proto-bar .pb-panel{position:relative;width:min(300px,calc(100vw - 20px));background:#fff;border:1px solid #002366;padding:9px 10px 10px;box-shadow:0 10px 30px -12px rgba(0,35,102,.35)}
+.proto-bar[data-open="0"] .pb-panel{display:none}
+.proto-bar[data-open="0"] .pb-tab{display:inline-flex}
+.proto-bar .pb-title{display:block;font-size:13px;font-weight:700;padding-right:40px;line-height:28px}
+.proto-bar .pb-title span{font-weight:500;color:#5b6472;margin-left:2px}
+.proto-bar .pb-x{position:absolute;top:8px;right:8px;min-height:30px;min-width:34px;padding:0 6px;background:#fff;color:#002366;border:1px solid #c9d1e0;border-radius:0;font-weight:600;font-size:16px;line-height:1;font-family:inherit;cursor:pointer}
+.proto-bar .pb-label{font-size:11px;color:#5b6472;margin:8px 0 4px}
+.proto-bar .pb-seg{display:flex}
+.proto-bar .pb-seg>*{flex:1 1 0;min-width:0;min-height:36px;margin-left:-1px;padding:4px 3px;background:#fff;color:#002366;border:1px solid #c9d1e0;border-radius:0;font-weight:500;font-size:12px;line-height:1.15;font-family:inherit;text-align:center;text-decoration:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap}
+.proto-bar .pb-seg>*:first-child{margin-left:0}
+.proto-bar small{display:block;font-size:10px;color:#5b6472;font-weight:500}
+.proto-bar .pb-label small{display:inline;font-size:11px}.proto-bar .pb-label small::before{content:" · "}
+.proto-bar .pb-seg>.on{border-color:#002366;background:#eef2fa;font-weight:700;position:relative;z-index:1}
+.proto-bar .pb-seg>[disabled]{opacity:.4;cursor:default}
+.proto-bar .pb-row{display:flex;gap:6px;margin-top:10px}
+.proto-bar .pb-row a{flex:1 1 auto;min-height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 10px;border:1px solid #002366;color:#002366;background:#fff;text-decoration:none;font-weight:600;font-size:12px;text-align:center;white-space:nowrap}
+.proto-bar .pb-row a.pb-lang{flex:0 0 auto}
+.proto-bar button:focus-visible,.proto-bar a:focus-visible{outline:2px solid #846018;outline-offset:1px}
+body.has-proto-bar{padding-bottom:60px}
+body.has-proto-bar .toast{bottom:62px;z-index:46}
+/* Out of the way while a page's own side sheet or dialog is open. */
+body.sheet-open .proto-bar,body.modal-open .proto-bar,body.dialog-open .proto-bar,body:has(.cal.peek-open) .proto-bar{display:none}
+/* Phones: staff pages have a menu bar fixed at the bottom; the prototype tab sits in its own strip just above it. */
+@media (max-width:760px){
+  html body.has-proto-bar:has(header.top nav a){padding-bottom:calc(56px + 52px + env(safe-area-inset-bottom,0px))}
+  body.has-proto-bar:has(header.top nav a) .proto-bar{bottom:calc(56px + 8px + env(safe-area-inset-bottom,0px))}
+  body.has-proto-bar:has(header.top nav a) .toast{bottom:calc(56px + 58px + env(safe-area-inset-bottom,0px))}
+  /* The staff themes float their menu bar a little higher than the light look does. */
+  html body.has-proto-bar:not(.t-pop):has(header.top nav a){padding-bottom:calc(76px + 52px + env(safe-area-inset-bottom,0px))}
+  body.has-proto-bar:not(.t-pop):has(header.top nav a) .proto-bar{bottom:calc(76px + 6px + env(safe-area-inset-bottom,0px))}
+  body.has-proto-bar:not(.t-pop):has(header.top nav a) .toast{bottom:calc(76px + 56px + env(safe-area-inset-bottom,0px))}
+}
+@media (min-width:1000px){
+  .proto-bar{left:12px;bottom:12px}
+  .proto-bar .pb-panel{width:auto;display:flex;align-items:center;gap:10px;padding:5px 5px 5px 10px;white-space:nowrap}
+  .proto-bar .pb-title{padding:0;line-height:1.2}
+  .proto-bar .pb-title span{display:block;font-size:10px;margin:0}
+  .proto-bar .pb-group{display:flex;align-items:center;gap:6px}
+  .proto-bar .pb-label{display:none}
+  .proto-bar .pb-seg>*{flex:0 0 auto;min-width:50px;min-height:34px;padding:3px 7px}
+  .proto-bar .pb-row{margin:0}
+  .proto-bar .pb-row a{min-height:34px}
+  .proto-bar .pb-x{position:static;min-height:34px}
+}
+/* Start page: three ways in, inside the sign-in card. */
+.proto-enters{display:flex;flex-direction:column;gap:10px;margin:18px 0 6px}
+.proto-enters .proto-enter{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:58px;padding:9px 14px;text-align:center}
+.proto-enters .proto-enter b{font-size:17px;font-weight:600}
+.proto-enters .proto-enter span{font-size:12px;opacity:.85;margin-top:2px}
+/* Soft blend, royal words: no white-on-royal blocks on the landing card. */
+.proto-enters .proto-enter{background:linear-gradient(180deg,#f3f6fc 0%,#e4ebf7 100%);color:#002366;border:1px solid rgba(0,35,102,.22);box-shadow:none}
+.proto-enters .proto-enter:hover,.proto-enters .proto-enter:focus-visible{background:linear-gradient(180deg,#eaf0fa 0%,#d9e3f4 100%);border-color:rgba(0,35,102,.4)}
+.proto-enters .proto-enter span{color:#4a5873;opacity:1}
+.proto-made-up{font-size:13px;color:#5b6472;margin:10px 0 0;text-align:center}
+.proto-made-up span{font-size:12px}
+.proto-sub{display:block;font-size:14px;font-family:Inter,system-ui,sans-serif;color:#5b6472;margin-top:4px;font-weight:500}
+@media (prefers-reduced-motion:reduce){.proto-bar *{transition:none!important}}
+.proto-frag-off{padding:18px 4px;color:#5b6472}
+.proto-apply{text-align:center;margin:12px 0 0;font-size:14px}
+.proto-apply span{display:block;font-size:12px;color:#5b6472}
+/* Links to pages left out of the prototype look quieter, so a click that only shows "not in this prototype" is expected. */
+a[data-proto-off]:not([data-panel]){cursor:default;opacity:.6}

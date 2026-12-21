@@ -1,0 +1,55 @@
+/* ============ Theme switcher (views.themeSwitcher / themeForm, src/themes.js) ============
+   A small button in the header's account area (three dots of the current theme + "테마") that opens a card with one
+   tile per staff theme. Each tile is a tiny picture of the theme made from its swatches: the canvas (--s0), a tray
+   (--s1) and candy dots. On a phone the tiles sit at the top of the ⋯ menu; on "My account" they are laid out flat.
+   The card's own colours come from a few variables a theme may set on body.t-<key>:
+     --thm-bg  --thm-ink  --thm-ink-2  --thm-line  --thm-on (ring of the chosen tile)  --thm-on-bg  --thm-r  --thm-shadow
+   This file is linked after every x-theme-*.css; the page script adds a newly picked theme's files just before it. */
+.thm{position:relative;display:flex;align-items:center}
+html:not(.hjs) header.top .thm,html:not(.hjs) .start .thm{display:none}
+.thm .thm-btn{display:inline-flex;align-items:center;gap:7px}
+.thm-dots{display:inline-flex;padding-left:4px}
+.thm-dots i{width:11px;height:11px;border-radius:50%;margin-left:-4px;box-shadow:0 0 0 1.5px var(--thm-ring,color-mix(in srgb,var(--white) 90%,transparent)),0 0 0 2.5px color-mix(in srgb,var(--tone-ring) 18%,transparent)}
+.thm>.thm-pop{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:80;width:max-content;max-width:calc(100vw - 24px);margin:0;padding:12px;
+  background:var(--thm-bg,var(--surface));border:1px solid var(--thm-line,var(--line-2));border-radius:var(--thm-r,0);box-shadow:var(--thm-shadow,var(--shadow));color:var(--thm-ink,var(--ink))}
+.thm>.thm-btn[aria-expanded=true]+.thm-pop{display:block;animation:thm-in .14s ease-out}
+@keyframes thm-in{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.thm>.thm-btn[aria-expanded=true]+.thm-pop{animation:none}}
+.thm>.thm-pop::before{display:none!important}
+.thm-pop .thm-h{display:block;margin:0 2px 9px;font:700 11.5px/1 var(--ui);letter-spacing:.05em;color:var(--thm-ink-2,var(--ink-3))}
+.thm-pop .thm-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.thm-pop .thm-o.thm-o{-webkit-appearance:none;appearance:none;display:flex;flex-direction:column;align-items:stretch;gap:7px;width:112px;min-width:0;height:auto;min-height:0;margin:0;padding:6px 6px 8px;
+  border:0;border-radius:calc(var(--thm-r,0px) * .75);background:none;box-shadow:inset 0 0 0 1.5px var(--thm-line,var(--line-2));color:var(--thm-ink,var(--ink));font:600 12.5px/1.2 var(--ui);text-align:left;text-shadow:none;cursor:pointer;
+  transform:none;filter:none;transition:box-shadow .12s,background-color .12s,transform .08s}
+.thm-pop .thm-o.thm-o:hover{background:var(--thm-on-bg,var(--hover));transform:translateY(-1px)}
+.thm-pop .thm-o.thm-o:active{transform:translateY(1px)}
+.thm-pop .thm-o.thm-o[aria-pressed=true]{background:var(--thm-on-bg,var(--hover));box-shadow:inset 0 0 0 2.5px var(--thm-on,var(--royal))}
+.thm-pop .thm-o.thm-o:focus-visible{outline:2px solid var(--thm-on,var(--gold));outline-offset:2px}
+.thm-sw{position:relative;display:flex;align-items:flex-end;justify-content:flex-end;gap:3px;height:48px;padding:0 6px 6px 0;overflow:hidden;border-radius:calc(var(--thm-r,0px) * .5);background:var(--s0);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone-ring-2) 14%,transparent)}
+.thm-sw::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:30%;border-radius:calc(var(--thm-r,0px) * .28);background:var(--s1);box-shadow:0 2px 0 color-mix(in srgb,var(--black) 18%,transparent)}
+.thm-sw::after{content:"";position:absolute;right:6px;top:7px;width:38%;height:5px;border-radius:99px;background:var(--s1);opacity:.55}
+.thm-sw i{position:relative;width:13px;height:13px;border-radius:50%;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--black) 14%,transparent),0 0 0 1.5px color-mix(in srgb,var(--white) 55%,transparent)}
+.thm-n{display:flex;align-items:center;gap:6px;padding:0 2px;white-space:nowrap}
+.thm-o[aria-pressed=true] .thm-n{font-weight:750}
+.thm-o[aria-pressed=true] .thm-n::after{content:"";width:5px;height:9px;margin:-3px 3px 0 auto;border:solid var(--thm-on,var(--royal));border-width:0 2.2px 2.2px 0;transform:rotate(42deg)}
+
+/* My account: the tiles flat on the page, a little bigger. */
+.thm-acct{max-width:520px}
+.thm-acct .thm-pop{margin:0 0 8px}
+.thm-acct .thm-pop .thm-h{display:none}
+.thm-acct .thm-pop .thm-g{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.thm-acct .thm-pop .thm-o.thm-o{width:auto;padding:8px 8px 10px;font-size:13.5px}
+.thm-acct .thm-sw{height:66px}
+.thm-acct .thm-sw i{width:16px;height:16px}
+
+/* Inside the account menu (every width) the tiles sit flat at its top: no second pop-up. */
+.hjs :is(header.top,.start .topbar) .util .thm{display:block}
+.hjs :is(header.top,.start .topbar) .util .thm .thm-btn{display:none}
+.hjs :is(header.top,.start .topbar) .util .thm>.thm-pop{display:block;position:static;width:auto;max-width:none;padding:8px 8px 10px;border:0;border-bottom:1px solid var(--thm-line,var(--line));border-radius:0;background:none;box-shadow:none;animation:none}
+.hjs :is(header.top,.start .topbar) .util .thm .thm-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hjs :is(header.top,.start .topbar) .util .thm .thm-o.thm-o{width:auto;min-width:0}
+@media(max-width:760px){
+  /* No script: the start page keeps its links in a row (the theme tiles are hidden above). */
+  html:not(.hjs) .start .acts button.link{padding-left:7px;padding-right:7px}
+}
+@media print{.thm{display:none!important}}
