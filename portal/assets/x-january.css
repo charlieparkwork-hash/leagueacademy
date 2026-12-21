@@ -1,0 +1,212 @@
+/* January: money, R&D books, and the public level test form. Calm lists, one line per person, details open on tap.
+   Same language as app.css: white, hairlines, square corners; each money figure and section has its colour; gold still means "to do now". */
+
+/* Page head: title, month, one quiet link */
+.mj-head{display:flex;align-items:flex-end;gap:10px 12px;flex-wrap:wrap;margin:0 0 18px}
+.mj-head h1{margin:0}
+.mj-month{display:flex;align-items:stretch;gap:0;margin-left:auto}
+.mj-month .btn{min-width:var(--h);padding:0;font-size:16px;font-weight:400;line-height:1}
+.mj-month b{display:flex;align-items:center;justify-content:center;min-width:120px;padding:0 12px;white-space:nowrap;color:var(--royal);font-weight:600;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.mj-link{display:inline-flex;align-items:center;min-height:var(--h);padding:0 12px;font-weight:550;color:var(--royal);white-space:nowrap;text-decoration:none;border:1px solid var(--line-2);background:linear-gradient(180deg,var(--surface),var(--wash));transition:border-color .12s}
+.mj-link:hover{border-color:var(--line-3);background:linear-gradient(180deg,var(--surface),var(--wash-2))}
+
+/* Month figures: five small tiles, one colour each (to collect coral, received teal, books violet, spent gold, left blue). */
+.mj-sum{display:grid;grid-template-columns:1.25fr repeat(4,minmax(0,1fr));gap:8px;margin:0 0 20px}
+.mj-sum div{min-width:0;padding:11px 14px 12px;border:1px solid color-mix(in srgb,var(--c) var(--tile-mix),transparent);background:linear-gradient(135deg,var(--ct2) -30%,var(--ct) 42%,var(--surface) 170%);box-shadow:inset 0 var(--edge) 0 var(--c)}
+.mj-sum div:nth-child(1){--c:var(--test);--ci:var(--test-ink);--ct:var(--test-tint);--ct2:var(--test-t2)}
+.mj-sum div:nth-child(2){--c:var(--regular);--ci:var(--regular-ink);--ct:var(--regular-tint);--ct2:var(--regular-t2)}
+.mj-sum div:nth-child(3){--c:var(--speech);--ci:var(--speech-ink);--ct:var(--speech-tint);--ct2:var(--speech-t2)}
+.mj-sum div:nth-child(4){--c:var(--abroad);--ci:var(--abroad-ink);--ct:var(--abroad-tint);--ct2:var(--abroad-t2)}
+.mj-sum div:nth-child(5){--c:var(--prep);--ci:var(--prep-ink);--ct:var(--prep-tint);--ct2:var(--prep-t2)}
+.mj-sum div.neg{--c:var(--bad);--ci:var(--bad-ink);--ct:var(--bad-tint);--ct2:var(--bad-t2)}
+.mj-sum span{display:block;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--ci)}
+.mj-sum b{display:block;font-size:17px;color:var(--ci);font-weight:650;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mj-sum .due b{font:600 24px/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.mj-sum .neg b{color:var(--neg-ink)}
+
+/* Section titles carry a count and a total */
+.mj-n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;font-size:11px;font-weight:650;color:var(--ci,var(--grey-ink));background:linear-gradient(180deg,var(--ct,var(--grey-tint)),var(--ct2,var(--grey-t2)));margin-left:6px;font-family:var(--ui);vertical-align:1px}
+/* 미납 coral, 완납 teal, 월말 전에 확인 red, 지출 gold: the count chip beside each section title. */
+#unpaid{--c:var(--test);--ci:var(--test-ink);--ct:var(--test-tint);--ct2:var(--test-t2)}
+#paid{--c:var(--regular);--ci:var(--regular-ink);--ct:var(--regular-tint);--ct2:var(--regular-t2)}
+#check{--c:var(--bad);--ci:var(--bad-ink);--ct:var(--bad-tint);--ct2:var(--bad-t2)}
+#expenses{--c:var(--abroad);--ci:var(--abroad-ink);--ct:var(--abroad-tint);--ct2:var(--abroad-t2)}
+.mj-who small .pill{height:18px;font-size:10.5px;vertical-align:1px}
+.mj-h2r{float:right;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* Lists */
+.mj-list{border-top:2px solid color-mix(in srgb,var(--c,var(--royal)) 55%,transparent)}
+.mj-item,.mj-row{border-bottom:1px solid var(--line)}
+.mj-item>summary,.mj-row{display:flex;align-items:center;gap:12px;padding:8px 10px;min-height:50px;transition:background-color .1s}
+.mj-item>summary{cursor:pointer;list-style:none}
+.mj-item>summary::-webkit-details-marker{display:none}
+.mj-item>summary::after{content:"";flex:0 0 auto;width:6px;height:6px;border-right:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3);transform:rotate(-45deg);margin:0 4px 0 2px;transition:transform .2s}
+.mj-item[open]>summary::after{transform:rotate(45deg)}
+.mj-item>summary:hover,.mj-row:hover{background:linear-gradient(90deg,var(--ct,var(--wash)),transparent 70%);box-shadow:inset 3px 0 0 var(--c,var(--gold))}
+.mj-item[open]>summary{background:linear-gradient(90deg,var(--ct2,var(--wash-2)),transparent 80%);box-shadow:inset 3px 0 0 var(--c,var(--gold))}
+.mj-who{flex:1;min-width:0}
+.mj-who b{display:block;font-weight:650;font-size:14px;color:var(--royal);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mj-who small{display:block;color:var(--ink-3);font-size:12px}
+.mj-amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.mj-amt small{display:block;font-weight:400;color:var(--ink-3);font-size:11.5px}
+.mj-item.done .mj-amt{color:var(--ok-ink)}
+.mj-prompt{color:var(--gold-ink);font-weight:600;border-bottom:1px dashed var(--gold-ink)}
+.mj-warn{color:var(--bad-ink)}
+.mj-calm{color:var(--ink-3);margin:10px 0}
+.mj-body{padding:10px 10px 16px;display:grid;gap:10px}
+.mj-body p{margin:0}
+
+/* Forms inside a row */
+.mj-pay,.mj-amtform,.mj-exp{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;padding:14px 16px 16px;background:linear-gradient(180deg,var(--surface),var(--wash));border:1px solid var(--line-2);margin:0}
+.mj-f{flex:1 1 140px;min-width:0}.mj-f.wide{flex:2 1 240px}.mj-f.fit{flex:0 0 auto}
+.mj-f label{margin:0 0 5px}
+.mj-f.fit button{min-height:var(--fh)}
+/* Paid how / receipt: a segmented control (soft track, the chosen part white with a royal frame). */
+.mj-seg{border:0;padding:0;margin:0;flex:1 1 230px;min-width:0}
+.mj-seg legend{font-size:11.5px;font-weight:600;letter-spacing:.01em;color:var(--ink-2);margin:0 0 5px;padding:0}
+.mj-seg div{display:flex;gap:2px;padding:2px;border:1px solid var(--line-2);background:var(--wash);min-height:var(--fh)}
+.mj-seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;margin:0}
+.mj-seg label{flex:1;display:flex;align-items:center;justify-content:center;margin:0;padding:0 8px;background:transparent;color:var(--ink-2);font-size:13px;font-weight:500;letter-spacing:0;cursor:pointer;white-space:nowrap;transition:background-color .12s,color .12s}
+.mj-seg label:hover{color:var(--royal)}
+.mj-seg input:checked+label{background:var(--surface);color:var(--royal);font-weight:650;box-shadow:0 0 0 1px var(--line-3),0 1px 2px color-mix(in srgb,var(--tone-ink) 10%,transparent),inset 0 -2px 0 var(--accent-line,var(--gold))}
+.mj-seg input:focus-visible+label{outline:2px solid var(--focus,var(--gold));outline-offset:1px;position:relative;z-index:1}
+@supports selector(:has(*)){.mj-rc{display:none}.mj-pay:has(input[value=transfer]:checked) .mj-rc,.mj-pay:has(input[value=cash]:checked) .mj-rc{display:block}}
+.mj-tick{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:400;color:var(--ink);cursor:pointer}
+.mj-amtform .mj-tick{flex:1 1 220px;min-height:var(--fh)}
+.mj-inline{display:flex;gap:6px;align-items:center;margin:0;flex:0 0 auto}
+.mj-inline select{width:auto;min-width:120px;min-height:30px;padding:0 28px 0 8px}
+.mj-inline button,.mj-row button,.mj-missing button,.bj-book button{min-height:30px;padding:0 10px;float:none;margin:0}
+.mj-del button{width:30px;padding:0;font-size:16px;font-weight:400;line-height:1;color:var(--ink-2)}
+.mj-del button:hover{color:var(--bad-ink);border-color:var(--bad)}
+.mj-del{margin:0}
+
+/* Make bills, empty month */
+.mj-empty{padding:28px 18px;text-align:center;border:1px dashed color-mix(in srgb,var(--acc) 38%,var(--line-2));background:linear-gradient(180deg,color-mix(in srgb,var(--acc-tint) 60%,var(--white)),var(--surface) 85%);margin:4px 0 10px}
+.mj-empty p{margin:0 0 12px;color:var(--royal);font:600 17px/1.4 var(--serif)}
+.mj-empty .mj-inline{justify-content:center}
+.mj-missing{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:linear-gradient(90deg,var(--warn-tint),var(--surface) 130%);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-left:3px solid var(--warn);margin:0 0 8px;color:var(--warn-ink);font-weight:550}
+.mj-fill{margin:8px 0 0;text-align:right}
+.mj-fill button.link{font-size:12.5px}
+
+/* Paid list folds away; expenses add form */
+.mj-fold{margin-top:16px}
+.mj-fold>summary{list-style:none;cursor:pointer}
+.mj-fold>summary::-webkit-details-marker{display:none}
+.mj-fold>summary h2::before{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid var(--royal);border-bottom:1.5px solid var(--royal);transform:rotate(-45deg);margin:0 10px 2px 2px;transition:transform .2s}
+.mj-fold[open]>summary h2::before{transform:rotate(45deg)}
+.mj-add{margin:4px 0 12px}
+.mj-add>summary{list-style:none;display:inline-flex}
+.mj-add>summary::-webkit-details-marker{display:none}
+.mj-add[open]>summary{margin-bottom:10px}
+/* Sections after the first get room above their title (h2:first-child is tight by default). */
+.mj-check+section>h2:first-child,#expenses>h2:first-child{margin-top:30px}
+/* The rest of a long unpaid list folds behind one quiet "more" line. */
+.mj-more>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:38px;padding:0 10px;cursor:pointer;color:var(--ink-2);font-size:12.5px;font-weight:500;border-bottom:1px solid var(--line)}
+.mj-more>summary::-webkit-details-marker{display:none}
+.mj-more>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:-3px 0 0 2px;transition:transform .2s}
+.mj-more[open]>summary::after{transform:rotate(225deg);margin-top:3px}
+.mj-more>summary:hover{background:var(--hover);color:var(--royal)}
+.mj-more>.mj-list{border-top:0}
+.mj-note{margin:28px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);line-height:1.8}
+
+@media(max-width:760px){
+  .mj-head h1{flex:1 1 auto}
+  .mj-month{margin-left:0;order:3;flex:1 1 100%}
+  .mj-month b{flex:1}
+  .mj-link{order:2}
+  .mj-sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .mj-sum div.due{grid-column:1/-1}
+  .mj-sum div{padding:9px 12px 10px}
+  .mj-sum b{font-size:15px}
+  .mj-item>summary,.mj-row{padding-left:2px;padding-right:2px}
+  .mj-who b{font-size:15px}
+  .mj-seg label{font-size:14px}
+  .mj-row{flex-wrap:wrap}
+  .mj-row .mj-inline{flex:1 1 100%;justify-content:flex-end}
+  .mj-row .mj-del{flex:0 0 auto}
+  .mj-missing{flex-wrap:wrap}
+  .mj-pay,.mj-amtform,.mj-exp{padding:12px}
+  .mj-body{padding:10px 0 14px}
+  .mj-inline select,.mj-inline button,.mj-row button,.mj-missing button,.bj-book button{min-height:36px}
+  .mj-del button{width:36px}
+}
+
+/* ============ R&D: monthly hand-out ============ */
+.bj-wrap{display:grid;grid-template-columns:248px minmax(0,1fr);gap:28px;align-items:start}
+.bj-classes{display:flex;flex-direction:column;border:1px solid var(--line);background:linear-gradient(180deg,var(--side-1),var(--side-2));padding:6px}
+.bj-classes a{display:block;position:relative;padding:8px 10px 12px;text-decoration:none;color:var(--ink-2);transition:background-color .1s}
+.bj-classes a b{display:block;font-weight:600;font-size:13px;color:var(--ink)}
+.bj-classes a small{color:var(--ink-2);font-size:11.5px}
+.bj-classes a i{position:absolute;left:10px;right:10px;bottom:5px;height:3px;background:var(--wash-3)}
+.bj-classes a i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:linear-gradient(90deg,color-mix(in srgb,var(--regular) 55%,var(--white)),var(--regular))}
+.bj-classes a:hover{background:var(--press)}
+.bj-classes a.on{background:linear-gradient(90deg,var(--acc-tint),var(--surface) 85%);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 35%,var(--line-2)),inset 3px 0 0 var(--acc)}
+.bj-classes a.on b{color:var(--royal);font-weight:650}
+.bj-sheet h2{margin-top:0;font:600 22px/1.2 var(--serif)}
+.bj-table th,.bj-table td{padding:7px 6px}
+.bj-table thead th{vertical-align:bottom}
+.bj-table thead th span{display:block;color:var(--royal);font-size:12px}
+.bj-table thead th small{display:block;font-weight:400;font-size:11px;color:var(--ink-2);max-width:140px;margin:0 auto;line-height:1.3;white-space:normal}
+.bj-table tbody th{font-weight:400;background:none;color:var(--ink);font-size:13px;letter-spacing:0;border-bottom-color:var(--line);white-space:nowrap}
+.bj-table tbody th b{display:block;font-weight:650;font-size:14px}
+.bj-table tbody th small{color:var(--ink-3);font-size:11.5px}
+.bj-tick{width:34px;height:34px;min-height:34px;padding:0;background:var(--surface);border:1px solid var(--line-3);box-shadow:none;color:transparent;font-size:16px;line-height:1;transition:background .12s,border-color .12s}
+.bj-tick:hover{background:var(--surface);border-color:var(--royal)}
+.bj-tick.on{background:linear-gradient(180deg,var(--ok-tint),var(--ok-t2));border-color:var(--ok);color:var(--ok-ink)}
+.bj-tick.on:hover{border-color:var(--ok-ink)}
+.bj-book .bj-price{display:flex;align-items:center;gap:6px;flex:0 0 150px}
+.bj-book .bj-price input{text-align:right;min-height:30px;padding:0 8px}
+.bj-book .bj-price span{color:var(--ink-3)}
+.bj-book.off .mj-who{opacity:.55}
+@media(max-width:760px){
+  .bj-wrap{grid-template-columns:1fr;gap:14px}
+  .bj-classes{flex-direction:row;overflow-x:auto;gap:4px;margin:0 -14px;padding:6px 14px;border-left:0;border-right:0;scrollbar-width:none}
+  .bj-classes::-webkit-scrollbar{display:none}
+  .bj-classes a{flex:0 0 auto;min-width:142px}
+  .bj-classes a.on{box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 35%,var(--line-2)),inset 0 -3px 0 var(--acc)}
+  .bj-tick{width:40px;height:40px;min-height:40px}
+  .bj-book{flex-wrap:wrap}
+  .bj-book .mj-who{flex:1 1 100%}
+  .bj-book .bj-price{flex:1 1 110px}
+  .bj-book .bj-price input{min-height:36px}
+  .bj-book .mj-tick{flex:0 0 auto}
+  .bj-table thead th small{font-size:10px;max-width:96px}
+}
+/* Small phones: the kind alone heads each column (the full title is in the cell's tooltip and each box's label). */
+@media(max-width:600px){.bj-table thead th small{display:none}}
+
+/* ============ Public level test form (bare page, like sign-in) ============ */
+.aj .signin.aj-card{max-width:520px;text-align:left}
+.aj-card h1{text-align:center}
+.aj-lead{text-align:center;margin:0 auto 8px!important;max-width:none!important}
+.aj-two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.aj-opt{font-size:11px;font-weight:400;color:var(--ink-3)}
+.aj-hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.aj-consent{border:1px solid var(--line-2);background:linear-gradient(180deg,var(--surface),var(--wash));margin:22px 0 4px;padding:10px 14px 14px;min-width:0}
+.aj-consent legend{font-weight:650;color:var(--royal);padding:0 6px;font-size:13px}
+.aj-consent legend span{color:var(--gold-ink);font-size:11.5px;font-weight:500}
+.aj-consent dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:4px 0 8px;font-size:13px}
+.aj-consent dt{color:var(--ink-2)}.aj-consent dd{margin:0}
+.aj-consent p{font-size:12px;color:var(--ink-3);margin:0 0 10px}
+.aj-consent[aria-invalid=true]{border-color:var(--bad)}
+.aj-check{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:14px;font-weight:500;margin:8px 0 0;cursor:pointer}
+.aj-check input{width:20px;height:20px;min-height:20px;margin:0;background-size:12px 10px}
+.aj-err{color:var(--bad-ink);font-size:12px;margin:4px 0 0}
+.aj-consent .aj-err{margin:6px 0 0}
+.aj-go{width:100%;font-size:15px!important;min-height:46px!important;text-align:center}
+.aj-home{display:inline-flex;text-decoration:none}
+.aj .signin.aj-done{text-align:center}
+.aj-done h1{font-size:25px;line-height:1.3;margin:0 0 8px}
+.aj-done p{margin:0 0 18px;font-size:15px;color:var(--ink-2)}
+.aj-card .motto{text-align:center}
+.nw{white-space:nowrap}
+.aj,.mj-head,.mj-note,.mj-empty{word-break:keep-all}
+@media(max-width:760px){.aj-done h1{font-size:22px}}
+.mj-zero{color:var(--ink-3)}
+.mj-amt small.mj-prompt{display:block;border:0;text-decoration:underline dashed;text-underline-offset:3px;color:var(--gold-ink);font-weight:600;font-size:12px;margin-top:1px}
+.rubric .sum{grid-template-columns:1fr auto}
+
+/* Money before it goes live (R.moneyFrom): a plain "테스트" note above the page and a tag beside the title. */
+.mj-trial{margin:0 0 14px;padding:10px 14px;font-size:13px;line-height:1.5;color:var(--warn-ink);background:var(--warn-tint);border-left:3px solid var(--warn);border-radius:var(--rad-box)}
+.mj-trial b{margin-right:4px}
+.mj-head h1 .mj-trial-tag{vertical-align:middle;font-family:var(--ui);font-size:12px;font-weight:650;color:var(--warn-ink);background:var(--warn-tint);border-color:var(--warn)}

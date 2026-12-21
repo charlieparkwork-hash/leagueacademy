@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="assets/proto.css"><script>window.__P={"role":"public","lang":"en","look":"pop","looks":null,"other":null}</script><script src="assets/proto.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="format-detection" content="telephone=no">
+<title>Level test sign-up · League Academy</title><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/app.css"><link rel="stylesheet" href="assets/x-calendar.css"><link rel="stylesheet" href="assets/x-classday.css"><link rel="stylesheet" href="assets/x-fonts.css"><link rel="stylesheet" href="assets/x-import.css"><link rel="stylesheet" href="assets/x-january.css"><link rel="stylesheet" href="assets/x-parent.css"><link rel="stylesheet" href="assets/x-quickday.css"><link rel="stylesheet" href="assets/x-signin.css"><link rel="stylesheet" href="assets/x-theme-midnight.css"><link rel="stylesheet" href="assets/x-theme-toybox.css"><link rel="stylesheet" href="assets/x-theme-notion.css"><link rel="stylesheet" href="assets/x-themes.css"><link rel="stylesheet" href="assets/x-widgets.css"></head>
+<body class="bare t-pop sec-apply"><script>window.PROTO&&PROTO.early()</script><script>document.documentElement.classList.add('hjs')</script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><main><div class="start aj"><div class="topbar"><a href="https://leagueacademy.kr" class="aj-home" aria-label="League Academy website"><span class="lockup" aria-label="League Academy" role="img"><img class="on-light" src="assets/crest-royal.png" alt=""><img class="on-dark" src="assets/crest-gold.png" alt="">
+  <img class="wm on-light" src="assets/wordmark-royal.png" alt=""><img class="wm on-dark" src="assets/wordmark-gold.png" alt=""></span></a></div>
+  <div class="center"><div class="signin aj-card">
+  <h1>Level test sign-up</h1><p class="mute aj-lead">Leave your details and the academy will call to set a day and time.</p>
+  
+  <form method="post" action="#" data-proto-action="/apply" autocomplete="on">
+    <label for="a_name">Student&#39;s name</label><input id="a_name" name="child_name" maxlength="40" required autocomplete="off" value="">
+    <div class="aj-two"><div><label for="a_grade">Grade</label><select id="a_grade" name="grade" required><option value="" selected>Choose one</option><option value="PRE">Pre-elementary</option><option value="G1">G1</option><option value="G2">G2</option><option value="G3">G3</option><option value="G4">G4</option><option value="PREP">Prep</option></select></div>
+    <div><label for="a_school">School <span class="aj-opt">(optional)</span></label><input id="a_school" name="school" maxlength="60" autocomplete="off" value=""></div></div>
+    <label for="a_phone">Parent&#39;s mobile</label><input id="a_phone" name="parent_phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="010-0000-0000" value="">
+    <label for="a_wish">Good days and times</label><input id="a_wish" name="wish" maxlength="200" placeholder="e.g. weekdays after 4 PM, Saturday morning" value="">
+    <div class="aj-hp" aria-hidden="true"><label for="a_web">Leave this empty</label><input id="a_web" name="website" tabindex="-1" autocomplete="off"></div>
+    <fieldset class="aj-consent"><legend>Consent to collect and use personal information <span>(required)</span></legend>
+      <dl><dt>Why</dt><dd>Booking the level test and calling you</dd><dt>What</dt><dd>Student&#39;s name, grade, school, parent&#39;s mobile number</dd><dt>How long</dt><dd>Deleted after 1 year if you do not enrol</dd></dl>
+      <p>You may say no, but then the level test cannot be booked.</p>
+      <label class="aj-check"><input type="checkbox" name="agree" value="1" required> <span>I agree to the above</span></label>
+    </fieldset>
+    <p><button class="aj-go">Send sign-up</button></p>
+  </form><p class="motto">Scribendo discimus</p></div></div></div></main><div class="going" id="going"></div>
+<script>(function(){var g=document.getElementById('going');function on(){g.className='going on'}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&!e.defaultPrevented&&a.target!=='_blank'&&!e.metaKey&&!e.ctrlKey)on()});
+document.addEventListener('submit',function(e){var m=e.target.getAttribute&&e.target.getAttribute('data-confirm');if(m&&!window.confirm(m)){e.preventDefault();return}on()},true);
+document.addEventListener('submit',function(e){var f=e.target;if(e.defaultPrevented||!f.getAttribute||(f.getAttribute('method')||'').toLowerCase()!=='post'||f.getAttribute('target'))return;
+setTimeout(function(){if(e.defaultPrevented)return;[].forEach.call(f.elements,function(b){if(b.type==='submit'&&!b.disabled){b.disabled=true;b.setAttribute('data-sent','')}})},0)});
+window.addEventListener('pageshow',function(){g.className='going';[].forEach.call(document.querySelectorAll('[data-sent]'),function(b){b.disabled=false;b.removeAttribute('data-sent')})});
+function hash(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true}hash();
+var kb=document.getElementById('kbar');if(kb){if(location.hash==='#jump'){if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);
+window.addEventListener('load',function(){if(document.getElementById('cal-pal'))kb.click()})}
+document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.code==='KeyK'&&!document.getElementById('cal-pal')&&!document.getElementById('xj-pal')){e.preventDefault();on();location.href=kb.href}})}window.addEventListener('hashchange',hash);
+var n=document.querySelector('header nav'),a=n&&n.querySelector('a.on');if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;
+var ub=document.getElementById('umenu-btn'),nm=document.querySelector('.nav-more');if(ub){var set=function(v){ub.setAttribute('aria-expanded',v);if(nm)nm.setAttribute('aria-expanded',v)},shut=function(){set('false')};
+var flip=function(e){e.stopPropagation();set(ub.getAttribute('aria-expanded')==='true'?'false':'true')};ub.addEventListener('click',flip);if(nm)nm.addEventListener('click',flip);
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#umenu'))shut()});document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()})}
+var tb=document.querySelector('.thm-btn');if(tb){var tshut=function(){tb.setAttribute('aria-expanded','false')};
+tb.addEventListener('click',function(e){e.stopPropagation();tb.setAttribute('aria-expanded',tb.getAttribute('aria-expanded')==='true'?'false':'true')});
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.thm'))tshut()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tb.getAttribute('aria-expanded')==='true'){tshut();tb.focus()}})}
+function wear(o){var k=o.value,slot=document.querySelector('link[href="assets/x-themes.css"]'),need=(o.getAttribute('data-css')||'').split(',').filter(function(n){return n&&!document.querySelector('link[href="assets/'+n+'"]')}),left=need.length;
+function put(){document.body.className=document.body.className.replace(/(^|\s)t-[a-z]+/,'$1t-'+k);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',o.getAttribute('data-bar'));
+[].forEach.call(document.querySelectorAll('.thm-o'),function(x){x.setAttribute('aria-pressed',x.value===k?'true':'false')});
+var d=document.querySelector('.thm-dots'),sw=o.querySelector('.thm-sw');if(d&&sw){var c=[sw.style.getPropertyValue('--s0'),sw.style.getPropertyValue('--s1')].concat([].map.call(sw.children,function(i){return i.style.background}));[].forEach.call(d.children,function(i,n){i.style.background=c[n]})}
+window.dispatchEvent(new Event('resize'))}
+if(!left||!slot)return put();need.forEach(function(n){var l=document.createElement('link');l.rel='stylesheet';l.href='assets/'+n;l.onload=l.onerror=function(){if(!--left)put()};slot.parentNode.insertBefore(l,slot)})}
+function note(f,bad){var t=document.getElementById('toast');if(!t)return;t.textContent=f.getAttribute(bad?'data-failed':'data-saved');t.className='toast'+(bad?' bad':'');t.style.display='block';clearTimeout(note.t);note.t=setTimeout(function(){t.style.display='none'},bad?4000:1400)}
+document.addEventListener('submit',function(e){var f=e.target,o=e.submitter;if(!f.classList||!(f.classList.contains('thm-pop')||f.classList.contains('thm-seg'))||!o||!window.fetch||!/(^|\s)t-[a-z]+/.test(document.body.className))return;e.preventDefault();g.className='going';
+if(o.getAttribute('aria-pressed')==='true')return;
+fetch(f.action,{method:'POST',credentials:'same-origin',headers:{'content-type':'application/x-www-form-urlencoded','x-requested-with':'fetch','x-csrf':f.elements._csrf.value},body:'theme='+encodeURIComponent(o.value)})
+.then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||j.theme!==o.value)throw 0;wear(o);note(f)}).catch(function(){note(f,1)})});
+[].forEach.call(document.querySelectorAll('.tabs'),function(t){var c=t.querySelector('[aria-current],.btn:not(.ghost),a.on');
+if(c&&c.offsetLeft+c.offsetWidth>t.clientWidth)t.scrollLeft=c.offsetLeft-24;
+function edge(){t.classList.toggle('more',t.scrollLeft+t.clientWidth<t.scrollWidth-2)}edge();t.addEventListener('scroll',edge,{passive:true});window.addEventListener('resize',edge)})})();</script></body></html>

@@ -1,0 +1,41 @@
+/* Sign-in: pick a door (선생님, 관리자, 학부모) like the start page, then sign in.
+   Signed-out pages always wear League's light look, so this file only uses the base tokens. */
+.signin-start .sign-wrap{width:100%;max-width:1040px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.signin-start .who-h{margin:0;font-family:var(--serif);font-size:36px;font-weight:600;letter-spacing:-.01em;color:var(--royal);text-align:center;line-height:1.15}
+.doors.pick .door{min-height:340px;color:var(--ink);text-decoration:none;cursor:pointer}
+.doors.pick .door small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.doors.pick .door.on{border-color:color-mix(in srgb,var(--c) 70%,var(--line-2));box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 70%,var(--line-2)),0 24px 50px -30px color-mix(in srgb,var(--c) 70%,transparent)}
+.doors.pick .door.on .edge{transform:scaleX(1)}
+
+/* After a pick: the doors shrink to a row of small tiles and the form opens under them. */
+.signin-start.picked .who-h{font-size:24px}
+.signin-start.picked .doors.pick{max-width:600px;gap:12px}
+.signin-start.picked .doors.pick .door{min-height:0;padding:12px 10px 16px}
+.signin-start.picked .doors.pick .door img{height:92px;max-width:140px}
+.signin-start.picked .doors.pick .door strong{font-size:20px;margin:4px 0 0}
+.signin-start.picked .doors.pick .door small{display:none}
+.signin-start.picked .doors.pick .door:not(.on){opacity:.6}
+.signin-start.picked .doors.pick .door:not(.on):hover,.signin-start.picked .doors.pick .door:not(.on):focus-visible{opacity:1}
+.signin-start .signin[hidden]{display:none}
+.signin-start .signin .sg-h{margin:0 0 6px;font-family:var(--serif);font-size:26px;font-weight:600;color:var(--royal)}
+.signin-start .signin .pin-hint{font-size:12px;margin:6px 0 0}
+.signin-start .signin .pin-hint[hidden]{display:none}
+
+@media(max-width:760px){
+  .signin-start .sign-wrap{gap:16px}
+  .signin-start .who-h{font-size:27px}
+  .doors.pick .door{grid-template-columns:96px 1fr;grid-template-rows:auto auto;min-height:124px;row-gap:2px}
+  .doors.pick .door img{grid-row:1 / 3;width:96px;height:92px}
+  .doors.pick .door strong{align-self:end}
+  .doors.pick .door small{align-self:start}
+  .signin-start.picked .who-h{font-size:21px}
+  .signin-start.picked .doors.pick{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .signin-start.picked .doors.pick .door{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:10px 4px 12px}
+  .signin-start.picked .doors.pick .door img{width:64px;height:54px;align-self:center}
+  .signin-start.picked .doors.pick .door strong{font-size:16px;align-self:center}
+}
+
+/* League colours only on the sign-in page: a soft royal and gold wash on white (no purple), and the parent door in gold. */
+body.bare.sec-login{background:var(--surface) no-repeat;background-image:radial-gradient(760px 420px at 12% -10%,color-mix(in srgb,var(--royal) 7%,transparent),transparent 70%),radial-gradient(700px 400px at 92% -8%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 70%)}
+.doors.pick .door[data-as="teacher"]{--c:var(--royal)}
+.doors.pick .door[data-as="parent"]{--c:var(--gold)}

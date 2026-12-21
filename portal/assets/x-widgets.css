@@ -1,0 +1,296 @@
+/* ============ Lesson widgets (src/widgets.js, src/views-calendar.js) ============
+   Every lesson on the calendar is a small bubble: the class's own colour, a round icon badge, the class name, time,
+   teacher, room and a friendly head count with avatar dots. One look, Midnight: a glowing, slightly see-through candy
+   bubble on the night-sky calendar (the page, sidebar, grid and panel around it: x-theme-midnight.css; another theme restyles the bubble under body.t-<key>).
+   Words are always the colour's deep ink (--bk) on its own candy fill (WCAG AA; checked in test/widgets.test.js).
+   This file holds the colours, the bubble and how it shrinks in a narrow column; every rule is scoped under
+   .cal, .cal-page or .cal-pal. */
+
+/* ---------- The palette (the same values as PALETTE in src/widgets.js) ---------- */
+/* The palette values are in tokens.css. */
+
+/* ---------- The bubble: the few variables every widget draws with ---------- */
+:is(.cal,.cal-page) .wg{--r:var(--rad-m,16px);--gl:color-mix(in srgb,var(--c) 60%,transparent);
+  --bg:radial-gradient(120% 70% at 12% 0%,color-mix(in srgb,var(--white) 55%,transparent),transparent 60%),linear-gradient(165deg,color-mix(in srgb,var(--d) 96%,transparent),color-mix(in srgb,var(--c) 90%,transparent));
+  --bg-past:linear-gradient(165deg,color-mix(in srgb,var(--d) 92%,transparent),color-mix(in srgb,var(--c) 88%,transparent));
+  --bg-solid:radial-gradient(120% 80% at 10% 0%,color-mix(in srgb,var(--white) 60%,transparent),transparent 60%),linear-gradient(150deg,var(--d),var(--c));
+  --ring:inset 0 0 0 1px color-mix(in srgb,var(--white) 32%,transparent),inset 0 1.5px 0 color-mix(in srgb,var(--white) 75%,transparent),inset 0 -10px 16px -10px color-mix(in srgb,var(--bk) 20%,transparent);
+  --glow:0 0 24px -3px var(--gl),0 12px 28px -8px var(--gl);--glow-h:0 0 30px -2px var(--gl),0 16px 34px -8px var(--gl);
+  --ic-bg:color-mix(in srgb,var(--white) 62%,transparent);--ic-fg:var(--bk);
+  --ic-sh:0 0 0 1.5px color-mix(in srgb,var(--white) 75%,transparent),0 2px 6px -1px color-mix(in srgb,var(--bk) 45%,transparent);
+  --chip-bg:linear-gradient(90deg,var(--d),var(--c));
+  --pill:color-mix(in srgb,var(--white) 72%,transparent);--a1:var(--bk);--a2:color-mix(in srgb,var(--bk) 55%,var(--white));--a3:color-mix(in srgb,var(--white) 92%,transparent)}
+/* A browser without color-mix() still gets a tidy, readable bubble in the class colour. */
+@supports not (color:color-mix(in srgb,currentColor,transparent)){
+  :is(.cal,.cal-page) .wg{--gl:color-mix(in srgb,var(--wg-c0) 50%,transparent);--bg:linear-gradient(165deg,var(--d),var(--c));--bg-past:linear-gradient(165deg,var(--d),var(--c));--ring:inset 0 0 0 1px color-mix(in srgb,var(--white) 40%,transparent);
+    --ic-sh:0 0 0 1.5px color-mix(in srgb,var(--white) 75%,transparent);--a2:var(--bk)}
+}
+
+/* ---------- Parts every widget shares ---------- */
+:is(.cal,.cal-page) .wg{color:var(--bk)}
+:is(.cal,.cal-page) .wi{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+:is(.cal,.cal-page) .wg-ic{width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--ic-bg);color:var(--ic-fg);box-shadow:var(--ic-sh)}
+:is(.cal,.cal-page) .wg-ic .wi{width:13px;height:13px;stroke-width:1.8}
+:is(.cal,.cal-page) .wg-h{display:flex;align-items:flex-start;gap:7px;min-width:0}
+:is(.cal,.cal-page) .wg-n{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-weight:700}
+:is(.cal,.cal-page) .wg-n .av{display:inline-flex;flex:none;padding-left:5px}
+:is(.cal,.cal-page) .wg-n .av i{width:13px;height:13px;border-radius:50%;background:var(--a1);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--d) 70%,var(--white));margin-left:-5px}
+:is(.cal,.cal-page) .wg-n .av i:nth-child(2){background:var(--a2)}
+:is(.cal,.cal-page) .wg-n .av i:nth-child(3){background:var(--a3)}
+:is(.cal,.cal-page) .wg-n .av i:nth-child(4){display:none}
+:is(.cal,.cal-page) .wg-n .ic-p{display:none}
+:is(.cal,.cal-page) .wg-f{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:4px 6px;min-width:0;font-size:11px;line-height:1.2;padding-top:2px}
+
+/* ---------- Tags (보강 · 특강 · 휴강 · 레벨테스트): small pills ---------- */
+:is(.cal,.cal-page) .kb{font-size:10px;font-weight:800;line-height:1;padding:3px 6px;border:0;border-radius:var(--rad-round,99px);background:color-mix(in srgb,var(--white) 72%,transparent);color:var(--bk);white-space:nowrap;flex:none;letter-spacing:-.01em}
+/* 보강 · 특강: a small gold tag, gold words on the night's own ink. */
+:is(.cal,.cal-page) .kb.gold{background:var(--kb-gold-bg);color:var(--kb-gold-ink);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--kb-gold-ink) 90%,transparent),0 0 10px color-mix(in srgb,var(--kb-gold-ink) 55%,transparent)}
+:is(.cal,.cal-page) .kb.off{background:var(--kb-off-bg);color:var(--kb-off-ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone-rose) 55%,transparent)}
+.cal .k-test .kb{background:var(--wg-test);color:var(--wg-test-ink)}
+.cal .ev .kb{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- The bubble in the time grid ---------- */
+.cal .ev,:is(.cal,.cal-page) .lk-ev{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:7px 9px 7px 8px;border-radius:var(--r);background:var(--bg);box-shadow:var(--glow),var(--ring);
+  transition:box-shadow .16s,transform .16s cubic-bezier(.2,.8,.2,1)}
+:is(.cal,.cal-page) .ev-t{font-weight:750;font-size:13px;line-height:1.25;display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;min-width:0;flex:1;padding-top:2px;letter-spacing:-.008em}
+:is(.cal,.cal-page) .ev-t .tt{word-break:keep-all;overflow-wrap:break-word;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+:is(.cal,.cal-page) .ev-s{font-size:11.5px;line-height:1.3;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-weight:550;flex:none;padding-left:1px}
+:is(.cal,.cal-page) .ev-s.tm{font-weight:650;font-variant-numeric:tabular-nums;margin-top:1px}
+.cal .ev-s .t-s{display:none}
+:is(.cal,.cal-page) .ev-m{font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;margin-left:auto;padding:2.5px 8px 2.5px 6px;border-radius:var(--rad-round,99px);background:var(--pill);color:var(--bk)}
+.cal .ev-m .dot{width:7px;height:7px;background:var(--mark-part);box-shadow:0 0 0 2px color-mix(in srgb,var(--mark-part) 25%,transparent)}
+.cal .ev-m.done .dot{background:var(--mark-done);box-shadow:0 0 0 2px color-mix(in srgb,var(--mark-done) 22%,transparent)}
+.cal .ev-m.none{color:var(--mark-none-ink);background:color-mix(in srgb,var(--white) 86%,transparent)}.cal .ev-m.none .dot{background:var(--mark-none);box-shadow:0 0 0 2px color-mix(in srgb,var(--mark-none) 22%,transparent)}
+.cal a.ev:hover{transform:translateY(-2px) scale(1.012);box-shadow:var(--glow-h),inset 0 0 0 1px color-mix(in srgb,var(--white) 50%,transparent),inset 0 1.5px 0 color-mix(in srgb,var(--white) 80%,transparent)}
+.cal .ev.sel,.cal .ag-row.sel{box-shadow:0 0 0 2.5px var(--wg-sel),0 0 0 5px color-mix(in srgb,var(--tone-gold) 55%,transparent),0 14px 40px -4px var(--gl)!important}
+/* Lessons that are over keep every word at full strength; the sheen and the glow go out. */
+.cal .ev.past{background:var(--bg-past);box-shadow:0 8px 18px -12px var(--gl),inset 0 0 0 1px color-mix(in srgb,var(--white) 25%,transparent)}
+:is(.cal,.cal-page) :is(.pk-w,.lk-ev,.ag-row){position:relative;isolation:isolate}
+
+/* 레벨테스트: a dashed coral bubble, see-through to the night, its words light. */
+.cal .ev.k-test,.cal .ev.k-test.past{background:linear-gradient(165deg,color-mix(in srgb,var(--tone-test) 26%,transparent),color-mix(in srgb,var(--tone-test) 13%,transparent));border:1.6px dashed var(--wg-test);box-shadow:0 8px 24px -10px color-mix(in srgb,var(--tone-test) 60%,transparent);padding:6px 8px}
+.cal a.ev.k-test:hover{box-shadow:0 12px 30px -8px color-mix(in srgb,var(--tone-test) 75%,transparent)}
+:is(.cal,.cal-page) .k-test .wg-ic{--ic-bg:var(--wg-test);--ic-fg:var(--wg-test-ink);--ic-sh:0 0 12px color-mix(in srgb,var(--tone-test) 70%,transparent)}
+.cal .k-test .ev-s{color:var(--wg-test-sub)}
+/* 휴강: dim, hatched, struck through, the badge emptied to a ring of the class colour. */
+.cal .ev.is-off,.cal .ev.is-off.past,.cal .ag-row.is-off,:is(.cal,.cal-page) .pk-w.is-off{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--tone-lav-2) 13%,transparent) 0 1.5px,transparent 1.5px 7px),color-mix(in srgb,var(--tone-deep) 55%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone-lav) 30%,transparent)}
+.cal a.ev.is-off:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone-lav) 60%,transparent)}
+:is(.cal,.cal-page) .is-off .wg-ic{background:none;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c);opacity:.8}
+.cal .ev.is-off .ev-s,.cal .ag-row.is-off .ss{color:var(--off-sub);text-decoration:line-through;text-decoration-thickness:1px}
+.cal .is-off .tt{text-decoration-thickness:1.5px;text-decoration-color:var(--off-strike)}
+:is(.cal,.cal-page) .is-off .wg-n .av i{background:color-mix(in srgb,var(--tone-lav) 40%,transparent);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--tone-deep) 90%,transparent)}
+
+/* Small bubbles degrade in steps: the avatars go first, then the icon; the name wraps to two lines instead of being
+   cut mid-word; the time stays. (A container query measures the room inside the padding; the padding itself is
+   trimmed by n2 / n3, which the server adds when two or three lessons sit side by side.) */
+.cal .ev.n2{padding:5px 6px 5px 7px;gap:1px}.cal .ev.n3{padding:5px 1px 5px 4px;gap:1px;border-radius:var(--rad-m,14px)}
+@media(min-width:761px){.cal .ev.r2{padding:5px 6px 5px 7px;gap:1px}.cal .ev.r3{padding:5px 1px 5px 4px;gap:1px;border-radius:var(--rad-m,14px)}}
+@container (max-width:150px){.cal .ev .wg-f:has(.ev-m) .av{display:none}.cal .ev .ev-m.none .dot{display:none}}
+@container (max-width:118px){.cal .ev .wg-ic{width:19px;height:19px}.cal .ev .wg-ic .wi{width:11.5px;height:11.5px}.cal .ev .wg-h{gap:5px}.cal .ev-t{padding-top:1px}
+  .cal .ev-s.who{display:none}.cal .ev .wg-f:has(.ev-m) .wg-n{display:none}.cal .ev .wg-f .ev-m{margin-left:0;max-width:100%;overflow:hidden}.cal .ev .wg-n .av i:nth-child(n+4){display:none}}
+@container (max-width:96px){.cal .ev-t{font-size:12.5px}.cal .ev .ev-t .tt{-webkit-line-clamp:2}.cal .ev .wg-n .av{display:none}.cal .ev .lt-l{display:none}.cal .ev .lt-s{display:inline}
+  .cal .ev .ev-m{font-size:10px;padding:2px 5px 2px 4px}}
+@container (max-width:80px){.cal .ev .wg-h{flex-direction:column;gap:3px}.cal .ev-s .t-l{display:none}.cal .ev-s .t-s{display:inline}.cal .ev .ev-m:not(.none){display:none}.cal .ev .wg-f:has(.ev-m:not(.none)) .wg-n{display:inline-flex}}
+@container (max-width:44px){.cal .ev .wg-ic{display:none}}
+@container (max-width:62px){.cal .ev .wg-ic{width:17px;height:17px}.cal .ev .wg-ic .wi{width:10.5px;height:10.5px}.cal .ev-t{font-size:11.5px;letter-spacing:-.02em;line-height:1.2}.cal .ev .ev-m{display:none}.cal .ev .wg-f .wg-n{display:inline-flex}.cal .ev .kb{font-size:9px;padding:2px 4px}}
+@container (max-width:38px){.cal .ev-t{font-size:10px;letter-spacing:-.045em}.cal .ev .ev-t .tt{overflow-wrap:anywhere;-webkit-line-clamp:3}.cal .ev .kb{letter-spacing:-.04em;padding:2px 3px}.cal .ev-s,.cal .ev .wg-f{font-size:10px;letter-spacing:-.03em}}
+@container (max-height:70px){.cal .ev .ev-s.who{display:none}}
+@container (max-height:54px){.cal .ev .wg-f{display:none}.cal .ev .ev-t .tt{-webkit-line-clamp:2}.cal .ev-t{line-height:1.15;flex:0 1 auto;padding-top:0;gap:2px 5px}.cal .ev-s.tm{margin-top:0}}
+@container (max-height:54px) and (max-width:150px){.cal .ev .lt-l{display:none}.cal .ev .lt-s{display:inline}.cal .ev .ev-t:has(.kb) .tt{-webkit-line-clamp:1}}
+@container (max-height:46px) and (max-width:118px){.cal .ev .wg-ic{display:none}}
+@container (max-height:46px) and (max-width:62px){.cal .ev .kb{display:none}}
+@container (max-height:84px) and (max-width:80px){.cal .ev .wg-ic{display:none}.cal .ev .ev-t .tt{-webkit-line-clamp:2}}
+@container (max-height:40px){.cal .ev .ev-t .tt{-webkit-line-clamp:1}.cal .ev-t{flex:0 1 auto}}
+@container (max-height:26px){.cal .ev .ev-s{display:none}.cal .ev .wg-ic{width:17px;height:17px}.cal .ev .wg-ic .wi{width:10.5px;height:10.5px}.cal .ev-t{padding-top:0}}
+@container (max-height:40px) and (max-width:80px){.cal .ev .ev-s{display:none}}
+
+/* A laptop with the panel open: the sidebar slims down, so the six day columns keep room for their bubbles. */
+@media(min-width:1181px) and (max-width:1500px){.cal.peek-open{grid-template-columns:212px minmax(0,1fr) 348px}}
+
+/* ---------- The gold now line never runs under a lesson: it stops at each bubble (--m / --mr are its gaps) ---------- */
+.cal .tg{--lr:8px}
+.cal .col .now,.cal .nowline{-webkit-mask-image:var(--m,none);mask-image:var(--m,none)}
+.cal .col .now{height:2.5px;border-radius:2px}
+.cal .col .nd{width:10px;height:10px;left:-10px}
+@media(min-width:761px){.cal .by-room{--lr:0px}.cal .by-room .col .now,.cal .by-room .nowline{-webkit-mask-image:var(--mr,none);mask-image:var(--mr,none)}}
+.cal .tg-inner .hr.nowlab{right:13px}
+
+/* ---------- Month: each lesson a mini bubble with its icon ---------- */
+.cal .mc{gap:3px}
+.cal .chip{height:20px;padding:0 7px 0 3px;gap:5px;border-radius:var(--rad-round,99px);background:var(--chip-bg);color:var(--bk);font-size:11.5px;box-shadow:0 3px 10px -4px var(--gl),inset 0 1px 0 color-mix(in srgb,var(--white) 60%,transparent)}
+.cal .chip::before{display:none}
+.cal .chip .wi{width:14px;height:14px;padding:2.5px;border-radius:50%;background:color-mix(in srgb,var(--white) 60%,transparent);color:var(--bk);stroke-width:2;box-sizing:border-box}
+.cal .chip .tm{color:var(--bk);font-weight:600;font-size:10.5px}
+.cal .chip .tt{font-weight:700}
+.cal a.chip:hover,.cal .chip.sel{background:var(--chip-bg);filter:brightness(1.08);box-shadow:0 0 0 2px var(--wg-sel),0 4px 14px -3px var(--gl)}
+.cal .chip.past{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--white) 25%,transparent)}
+.cal .chip.k-test,.cal a.chip.k-test:hover,.cal .chip.k-test.sel{background:color-mix(in srgb,var(--tone-test) 20%,transparent);box-shadow:inset 0 0 0 1.2px var(--wg-test);filter:none}
+.cal a.chip.k-test:hover,.cal .chip.k-test.sel{background:color-mix(in srgb,var(--tone-test) 34%,transparent)}
+.cal .chip.k-test .wi{background:var(--wg-test);color:var(--wg-test-ink)}
+.cal .chip.is-off,.cal a.chip.is-off:hover{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--tone-lav-2) 14%,transparent) 0 1.5px,transparent 1.5px 6px),color-mix(in srgb,var(--tone-deep) 50%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone-lav) 28%,transparent);filter:none}
+.cal .chip.is-off.sel{box-shadow:0 0 0 2px var(--wg-sel)}
+.cal .chip.is-off .wi{background:none;color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.cal .chip .kb{font-size:9px;padding:2px 5px;margin-left:auto}
+.cal .chip .dot{background:var(--mark-none);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--white) 80%,transparent)}
+.cal .mc.out .chip{filter:saturate(.8)}
+.cal .mc-n,.cal .mc.today .mc-n{border-radius:var(--rad-round,99px)}
+.cal .more{border-radius:var(--rad-round,99px)}
+
+/* ---------- The panel's heading is the bubble itself ---------- */
+:is(.cal,.cal-page) .pk-w{flex:none;align-items:center;gap:13px;padding:16px 16px 16px 14px;border-radius:var(--rad-l,22px);overflow:hidden;background:var(--bg-solid);box-shadow:0 16px 40px -12px var(--gl),inset 0 0 0 1px color-mix(in srgb,var(--white) 35%,transparent),inset 0 1.5px 0 color-mix(in srgb,var(--white) 80%,transparent)}
+:is(.cal,.cal-page) .pk-w .wg-ic{width:46px;height:46px}
+:is(.cal,.cal-page) .pk-w .wg-ic .wi{width:24px;height:24px;stroke-width:1.5}
+:is(.cal,.cal-page) .pk-w h2,:is(.cal,.cal-page) .sh.is-off .pk-w h2{font-size:25px;color:var(--bk)}
+:is(.cal,.cal-page) .pk-w .when{color:var(--bk);margin-top:4px;font-weight:550}
+:is(.cal,.cal-page) .pk-w.k-test{background:color-mix(in srgb,var(--tone-test) 20%,transparent);border:1.6px dashed var(--wg-test);box-shadow:0 12px 34px -14px color-mix(in srgb,var(--tone-test) 70%,transparent)}
+:is(.cal,.cal-page) .sh.is-off .pk-w h2{text-decoration-color:var(--off-strike);text-decoration-thickness:2px}
+:is(.cal,.cal-page) .sh-saved{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:var(--rad-s,12px);font-size:12.5px;font-weight:600;color:var(--ok-ink);background:var(--ok-tint);animation:wg-in .25s ease-out}
+:is(.cal,.cal-page) .sh-saved .ci{width:14px;height:14px}
+@keyframes wg-in{from{opacity:0;transform:translateY(-3px)}}
+
+/* ---------- 꾸미기 and edit: two fold-out sections of the panel ---------- */
+:is(.cal,.cal-page) .sh-secs{display:flex;flex-direction:column;gap:6px}
+:is(.cal,.cal-page) .sh-sec{border:1px solid var(--line-2);background:var(--surface);border-radius:var(--rad-m,14px);overflow:hidden}
+:is(.cal,.cal-page) .sh-sec[open]{border-color:var(--line-3);box-shadow:var(--shadow-s)}
+:is(.cal,.cal-page) .sh-sec>summary{display:flex;align-items:center;gap:8px;height:38px;padding:0 8px 0 10px;color:var(--royal);font-weight:650;cursor:pointer;list-style:none;user-select:none}
+.cal-page .sh-sec>summary::-webkit-details-marker{display:none}
+:is(.cal,.cal-page) .sh-sec>summary:hover{background:var(--wash)}
+:is(.cal,.cal-page) .sh-sec>summary small{flex:1;min-width:0;font-size:11.5px;font-weight:450;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(.cal,.cal-page) .sh-sec>summary .ci:last-child{width:14px;height:14px;color:var(--ink-3);transition:transform .16s}
+:is(.cal,.cal-page) .sh-sec[open]>summary .ci:last-child{transform:rotate(90deg)}
+:is(.cal,.cal-page) .sh-sec[open]>summary{border-bottom:1px solid var(--line);box-shadow:inset 0 -2px 0 -1px var(--gold)}
+:is(.cal,.cal-page) .sh-sec>form{display:flex;flex-direction:column;gap:12px;padding:12px 12px 12px}
+:is(.cal,.cal-page) .sh-sec .hint{margin-top:-4px}
+:is(.cal,.cal-page) .sec-act{display:flex;gap:6px;align-items:center}
+:is(.cal,.cal-page) .sec-act .cb.pri{flex:1}
+:is(.cal,.cal-page) .sh .ed-form .r3{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,.75fr)}
+:is(.cal,.cal-page) .lk-set{display:block}
+:is(.cal,.cal-page) .lk-set legend{font-size:11.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px;padding:0}
+:is(.cal,.cal-page) .sw-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+:is(.cal,.cal-page) .sw-o{position:relative;aspect-ratio:1;max-height:40px;cursor:pointer;display:block;justify-self:center;width:100%;max-width:40px}
+:is(.cal,.cal-page) :is(.sw-o,.ic-o) input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+/* A swatch is a little bubble of its colour. */
+:is(.cal,.cal-page) .sw-o i{position:absolute;inset:1px;border-radius:var(--rad-round,99px);background:linear-gradient(150deg,var(--d),var(--c));box-shadow:0 0 12px -2px color-mix(in srgb,var(--c) 70%,transparent),inset 0 1.5px 0 color-mix(in srgb,var(--white) 70%,transparent);transition:transform .14s cubic-bezier(.3,1.5,.5,1),box-shadow .12s}
+:is(.cal,.cal-page) .sw-o:hover i{transform:translateY(-1px) scale(1.04)}
+:is(.cal,.cal-page) .sw-o i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:6px;margin:-5px 0 0 -6px;border-left:2.5px solid var(--bk);border-bottom:2.5px solid var(--bk);border-radius:1px;transform:rotate(-45deg);opacity:0}
+:is(.cal,.cal-page) .sw-o input:checked+i{box-shadow:inset 0 1.5px 0 color-mix(in srgb,var(--white) 70%,transparent),0 0 0 2.5px var(--wg-ring),0 0 0 4.5px var(--wg-sel),0 0 16px color-mix(in srgb,var(--c) 70%,transparent)}
+:is(.cal,.cal-page) .sw-o input:checked+i::after{opacity:1}
+:is(.cal,.cal-page) .sw-o input:focus-visible+i,:is(.cal,.cal-page) .ic-o input:focus-visible+.g{outline:2px solid var(--focus,var(--gold));outline-offset:4px}
+:is(.cal,.cal-page) .df{position:absolute;right:3px;top:3px;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1.5px var(--wg-ring);pointer-events:none}
+:is(.cal,.cal-page) .ic-g{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+:is(.cal,.cal-page) .ic-o{position:relative;aspect-ratio:1;cursor:pointer;display:block}
+:is(.cal,.cal-page) .ic-o .g{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;color:var(--ink-2);background:color-mix(in srgb,var(--white) 7%,transparent);transition:background .12s,color .12s}
+:is(.cal,.cal-page) .ic-o .wi{width:18px;height:18px}
+:is(.cal,.cal-page) .ic-o:hover .g{color:var(--ink);background:color-mix(in srgb,var(--white) 16%,transparent)}
+:is(.cal,.cal-page) .ic-o input:checked+.g{background:linear-gradient(150deg,var(--d,var(--wg-d0)),var(--c,var(--wg-c0)));color:var(--bk,var(--wg-bk0));box-shadow:0 0 12px -2px var(--c,var(--wg-c0))}
+:is(.cal,.cal-page) .sh .lk-all{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:12.5px;font-weight:500;text-align:left;color:var(--ink-2);cursor:pointer}
+:is(.cal,.cal-page) .sh .lk-all input[type=checkbox]:not([type=radio]):not([type=hidden]){width:16px;height:16px;margin:0;padding:0;border:0;accent-color:var(--royal);flex:none}
+:is(.cal,.cal-page) .lk-prev{position:relative;display:grid;place-items:center;padding:22px 12px 16px;border-radius:var(--rad-m,16px);box-shadow:inset 0 0 0 1px var(--line)}
+:is(.cal,.cal-page) .lk-cap{position:absolute;left:10px;top:8px;font:600 9.5px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+:is(.cal,.cal-page) .lk-ev{left:auto;width:min(190px,100%);height:108px;overflow:hidden;z-index:auto}
+.cal-page .lk-ev{container-type:size}
+
+.cal .cs>*{flex-shrink:0}.cal .cs>.grow{flex-shrink:1}
+
+/* ---------- The calendar's own chrome, rounded to sit with the bubbles ---------- */
+:is(.cal,.cal-page) .cb{border-radius:var(--rad-s,10px)}
+.cal .cal-bar .pv{border-radius:var(--rad-s,10px) 0 0 var(--rad-s,10px)}.cal .cal-bar .pv+.nx{border-radius:0 var(--rad-s,10px) var(--rad-s,10px) 0}
+.cal .cal-views,:is(.cal,.cal-page) .seg2{border-radius:var(--rad-s,11px)}.cal .cal-views a,:is(.cal,.cal-page) .seg2 span{border-radius:var(--rad-s,8px)}
+.cal kbd,.cal-pal kbd{border-radius:var(--rad-xs,5px)}
+.cal .cs-search{border-radius:var(--rad-s,10px)}
+.cal .mini-h .mb{border-radius:var(--rad-s,8px)}
+.cal .mini-g a.in:nth-child(7n+1){border-radius:var(--rad-round,99px) 0 0 var(--rad-round,99px)}.cal .mini-g a.in:nth-child(7n){border-radius:0 var(--rad-round,99px) var(--rad-round,99px) 0}
+.cal .todo-row{border-radius:var(--rad-s,12px);background:var(--surface)}.cal .todo-row b{border-radius:var(--rad-round,99px)}
+.cal .cal-pop .pop,.cal .cal-empty{border-radius:var(--rad-m,14px)}
+.cal .cal-row{border-radius:var(--rad-s,8px)}
+.cal .cal-row .sq{width:15px;height:15px;border-radius:var(--rad-xs,5px);border-color:var(--e,var(--royal))}
+.cal .cal-row input:checked+.sq{background:var(--e,var(--royal));box-shadow:0 2px 5px -2px var(--e,transparent)}
+.cal .cal-row .sq::after{margin-top:-1px}
+.cal .cal-row.p-abroad .sq::after{border-color:var(--abroad-tick)}
+.cal .cal-row.k-test .sq{border-style:dashed}.cal .cal-row.k-test input:checked+.sq{border-style:solid}
+/* Filters: the count of each program wears the program's colour; teachers and rooms stay royal. */
+.cal .cal-row .cnt{min-width:24px;padding:2px 7px;border-radius:var(--rad-round,99px);text-align:center;font-size:11px;font-weight:650;line-height:1.2;color:var(--k,var(--ink-2));background:var(--t1,color-mix(in srgb,var(--tone-ink) 7%,transparent))}
+.cal .cal-row input:not(:checked)~.cnt{background:none;color:var(--ink-3);font-weight:500}
+.cal .fg legend,.cal .mini-g>span{color:var(--ink-2)}
+/* Toolbar: what is on this week, as small coloured counts. */
+.cal .cal-bar .sub{gap:6px}
+.cal .cal-bar .sub .wk{margin-right:2px;border-radius:var(--rad-round,99px);padding:3px 7px}
+.cal .cal-bar .sub .stat{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px 0 7px;border-radius:var(--rad-round,99px);font-size:11.5px;font-weight:500;line-height:1;flex:none}
+.cal .cal-bar .sub .stat::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.cal .cal-bar .sub .stat b{font-weight:700;color:inherit}
+.cal .cal-bar .sub .s-class{background:var(--sub-class);color:var(--royal)}
+.cal .cal-bar .sub .s-off{background:var(--sub-off);color:var(--bad-ink)}
+.cal .cal-bar .sub .s-makeup,.cal .cal-bar .sub .s-special{background:var(--sub-makeup);color:var(--gold-ink)}
+.cal .cal-bar .sub .s-makeup::before,.cal .cal-bar .sub .s-special::before{background:var(--gold)}
+.cal .cal-bar .sub .s-test{background:var(--p-test);color:var(--k-test)}
+.cal .cal-bar .sub .s-test::before{background:var(--e-test)}
+.cal .cal-bar .sub .s-off::before{background:var(--bad)}
+@media(max-width:1700px){.cal.peek-open .cal-bar .sub .stat:not(.s-class):not(.s-off){display:none}}
+/* Day heads: the count is a small pill; today is gold. */
+.cal .dh .ct span{display:inline-block;padding:2px 8px;border-radius:var(--rad-round,99px);font-size:11px;font-weight:600;line-height:1.2;color:var(--ink-2);background:color-mix(in srgb,var(--white) 78%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.cal .dh.today .ct span{background:var(--now,var(--gold));color:var(--on-now,var(--royal));box-shadow:none}
+.cal .todo-row.has b{background:var(--gold);color:var(--royal);border-color:var(--gold)}
+.cal .cs-link .ci,.cal .todo-row .ci{color:var(--royal)}
+/* The panel and what is in it. */
+.cal .cal-sheet{border-radius:var(--rad-l,22px) 0 0 var(--rad-l,22px);border-left:0;box-shadow:-18px 0 40px -24px color-mix(in srgb,var(--tone-ink) 38%,transparent)}
+.cal-page .sh{border-radius:var(--rad-l,20px);overflow:hidden}
+:is(.cal,.cal-page) .sh-x{border-radius:50%}
+:is(.cal,.cal-page) .sh .pt,:is(.cal,.cal-page) .ch{border-radius:var(--rad-round,99px);padding:0 8px;height:21px}
+:is(.cal,.cal-page) .sh .pt[class*=" p-"]::before{border-radius:50%}
+:is(.cal,.cal-page) .sh .pt.gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--royal);border-color:transparent}
+:is(.cal,.cal-page) .ch.h-yes,:is(.cal,.cal-page) .ch.h-no{padding:0 2px}
+:is(.cal,.cal-page) .sh-note{border-left:0;border-radius:var(--rad-s,12px);padding:9px 12px;background:color-mix(in srgb,var(--tone-gold) 18%,transparent)}
+:is(.cal,.cal-page) .sh-note.off{background:color-mix(in srgb,var(--tone-bad) 9%,transparent)}
+:is(.cal,.cal-page) .sh .err{border-left:0;border-radius:var(--rad-s,12px);padding:9px 12px}
+:is(.cal,.cal-page) .sh-none,:is(.cal,.cal-page) .sh-cancel[open]{border-radius:var(--rad-m,14px)}
+:is(.cal,.cal-page) .meter{height:6px;gap:3px;margin-bottom:8px}:is(.cal,.cal-page) .meter i{border-radius:var(--rad-round,99px)}
+:is(.cal,.cal-page) .sh input:not([type=radio]):not([type=hidden]):not([type=checkbox]),:is(.cal,.cal-page) .sh select{border-radius:var(--rad-s,10px)}
+.cal .cal-jump input[type=date]{border-radius:var(--rad-s,8px)}
+.cal .sh-load{border-radius:var(--rad-round,99px)}
+.cal-pal{border-radius:var(--rad-m,18px);overflow:hidden}.cal-pal .pal-i{border-radius:var(--rad-s,10px)}.cal-pal .pal-i .sq{border-radius:50%;width:10px;height:10px}
+.cal-pal .pal-i.act{box-shadow:inset 0 0 0 1px var(--gold)}
+
+/* ---------- Phone: the same bubbles, a little larger ---------- */
+@media(max-width:760px){
+  .cal .tg{--lr:12px}
+  .cal .ev{padding:9px 11px 8px 10px;gap:2px;border-radius:var(--rad-l,20px)}
+  .cal .ev-t{font-size:14.5px;padding-top:3px}.cal .ev-s{font-size:12.5px}.cal .wg-f{font-size:12px}.cal .ev-m{font-size:11.5px;padding:3px 8px 3px 6px}
+  .cal .ev .wg-ic{width:26px;height:26px}.cal .ev .wg-ic .wi{width:15px;height:15px}
+  .cal .ev .wg-h{gap:9px}
+  .cal .wg-n .av i{width:14px;height:14px;margin-left:-5px}.cal .wg-n .av{padding-left:5px}
+  .cal .kb{font-size:10.5px;padding:3px 7px}
+  .cal .ev.m2{padding:8px 7px 7px 8px}.cal .ev.m3{padding:7px 4px 6px 6px;border-radius:var(--rad-m,16px)}
+  @container (max-width:118px){.cal .ev .wg-ic{width:22px;height:22px}.cal .ev .wg-ic .wi{width:13px;height:13px}.cal .ev-t{font-size:13.5px}.cal .ev .wg-h{flex-direction:column;gap:4px}}
+  @container (max-width:118px) and (max-height:84px){.cal .ev .wg-ic{display:none}}
+  @container (max-width:80px){.cal .ev-t{font-size:13px}.cal .ev-s{font-size:11.5px}}
+  @container (max-width:62px){.cal .ev-t{font-size:12px}}
+  /* week: an agenda of bubbles */
+  .cal .ag-row{display:grid;grid-template-columns:42px 32px minmax(0,1fr) auto;align-items:center;gap:10px;margin:0 14px 8px;padding:10px 12px 10px 12px;min-height:58px;
+    border-radius:var(--rad-m,18px);background:var(--bg);box-shadow:0 8px 22px -8px var(--gl),var(--ring);color:var(--bk)}
+  .cal .ag-row.past{background:var(--bg-past);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--white) 25%,transparent)}
+  .cal .ag-row .wg-ic{width:32px;height:32px}.cal .ag-row .wg-ic .wi{width:18px;height:18px}
+  .cal .ag-row .tm{font-size:13px}
+  .cal .ag-row .tm small{opacity:1;font-weight:500}
+  .cal .ag-row .tt{font-size:14.5px;font-weight:700}
+  .cal .ag-row .ss{font-weight:500}
+  .cal .ag-st{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12px}
+  .cal .ag-row .sm{padding:2px 7px;border-radius:var(--rad-round,99px);background:var(--pill)}
+  .cal .ag-row .sm{color:var(--bk)}
+  .cal .ag-row .sm.done{color:var(--mark-done-ink);padding:2px 4px}.cal .ag-row .sm.none{color:var(--mark-none-ink)}.cal .ag-row .sm.part{color:var(--mark-part-ink)}.cal .ag-row .sm.done .ci{width:13px;height:13px}
+  .cal .ag-row.k-test{background:color-mix(in srgb,var(--tone-test) 18%,transparent);border:1.6px dashed var(--wg-test);box-shadow:none}
+  .cal .ag-row.k-test .ss{color:var(--wg-test-sub)}
+  .cal .ag-row.is-off .ss,.cal .ag-row.is-off .tm{text-decoration:line-through;text-decoration-thickness:1px}
+  .cal .ag-day{background:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .cal .ag-none{border-left:0;border-radius:var(--rad-m,14px);background:color-mix(in srgb,var(--white) 5%,transparent);padding:9px 14px;margin-bottom:8px}
+  .cal .cal-bar .sub .stat{height:22px}
+  .cal .tg-inner .hr.nowlab{right:11px;font-size:10px;letter-spacing:-.02em}
+  .cal .col .nd{left:-8px;width:9px;height:9px}
+  .cal .cal-strip .ds i,.cal .mdots i{border-radius:50%;width:5px;height:5px;background:var(--c,var(--e))}
+  .cal .cal-strip .ds i.k-test,.cal .mdots i.k-test{background:none;box-shadow:inset 0 0 0 1.2px var(--c)}
+  .cal .cal-sheet{border-radius:var(--rad-l,24px) var(--rad-l,24px) 0 0;border-top:0}
+  .cal .grab{border-radius:var(--rad-round,99px);height:4px}
+  .cal .cal-fab{border-radius:50%;width:52px;height:52px}
+  .cal .cs{border-radius:0 var(--rad-l,22px) var(--rad-l,22px) 0}
+  .cal-page .sh{border-radius:var(--rad-m,18px)}
+}
+@media(prefers-reduced-motion:reduce){:is(.cal,.cal-page) .sh-saved{animation:none}.cal a.ev:hover,:is(.cal,.cal-page) .sw-o:hover i{transform:none}}

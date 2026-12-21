@@ -1,0 +1,116 @@
+/* List import (/students/import). Calm, one column, the table does the talking. */
+.x-imp-link{float:right;font-size:12.5px;font-weight:550;text-decoration:none;padding:2px 0;color:var(--royal)}
+.x-imp-link::after{content:" →"}
+.x-imp-link:hover{text-decoration:underline}
+.x-imp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.x-imp-head h1{margin:0}
+.x-imp-head{margin:0 0 6px;align-items:flex-end}
+.x-imp-lead{margin:6px 0 16px;max-width:680px;font-size:13px;color:var(--ink-2)}
+.x-imp-kind{font-family:var(--ui);font-size:13px;font-weight:400;margin-left:8px}
+.x-imp-form textarea{font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,"D2Coding",var(--ko),monospace;min-height:240px;resize:vertical;tab-size:16;
+  white-space:pre;overflow:auto;background:linear-gradient(180deg,var(--surface) 0%,var(--wash) 100%)}
+.x-imp-form textarea:focus{border-color:var(--royal)}
+.x-imp-file{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 4px}
+.x-imp-file .btn{cursor:pointer}
+.x-imp-file input:focus-visible+span,.x-imp-file:focus-within .btn{outline:2px solid var(--focus,var(--gold));outline-offset:1px}
+.x-imp-details{margin:14px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2px 0}
+.x-imp-details summary{cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 2px;font-size:13px;color:var(--royal);font-weight:600}
+.x-imp-details summary::before{content:"";width:6px;height:6px;border-right:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3);transform:rotate(-45deg);transition:transform .2s;margin:0 4px 0 2px}
+.x-imp-details[open] summary::before{transform:rotate(45deg)}
+.x-imp-details summary .mute{font-weight:400;margin-left:6px}
+.x-imp-details[open] summary .mute{display:none}
+.x-imp-defs{padding:0 0 12px}.x-imp-defs>*{min-width:120px}
+.x-imp-check{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:13px;font-weight:400;margin:14px 0 4px;cursor:pointer}
+.x-imp-check input{margin:2px 0 0}
+.x-imp-go{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 0}
+.x-imp-go button{min-width:150px}
+
+/* Preview */
+.x-imp-tally{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.x-imp-t{display:flex;align-items:baseline;gap:7px;padding:9px 14px 8px 13px;font-size:12.5px;font-weight:600;color:var(--ci);--c:var(--grey);--ci:var(--grey-ink);--ct:var(--grey-tint);--ct2:var(--grey-t2);
+  border:1px solid color-mix(in srgb,var(--c) var(--tile-mix),transparent);background:linear-gradient(135deg,var(--ct2) -30%,var(--ct) 42%,var(--surface) 170%);box-shadow:inset 0 var(--edge) 0 var(--c)}
+.x-imp-t b{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--ci);line-height:1}
+.x-imp-t.ready,.pill.x-imp-ready{--c:var(--regular);--ci:var(--regular-ink);--ct:var(--regular-tint);--ct2:var(--regular-t2)}
+.x-imp-t.join,.pill.x-imp-join{--c:var(--prep);--ci:var(--prep-ink);--ct:var(--prep-tint);--ct2:var(--prep-t2)}
+.x-imp-t.new,.pill.x-imp-new{--c:var(--abroad);--ci:var(--abroad-ink);--ct:var(--abroad-tint);--ct2:var(--abroad-t2)}
+.x-imp-t.problem,.pill.x-imp-problem{--c:var(--bad);--ci:var(--bad-ink);--ct:var(--bad-tint);--ct2:var(--bad-t2)}
+.x-imp-meta{margin:0 0 10px}
+.x-imp-table{font-size:13px}
+.x-imp-table th{white-space:nowrap}
+.x-imp-table td{padding:8px 7px;vertical-align:top}
+.x-imp-table td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.x-imp-name b{font-weight:600;white-space:nowrap}
+.x-imp-r.problem td{background:color-mix(in srgb,var(--bad-tint) 45%,var(--white))}
+.x-imp-r.problem td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
+.x-imp-r.skip td{color:var(--mute)}
+.x-imp-r.join td:first-child{box-shadow:inset 3px 0 0 var(--prep)}
+.x-imp-r.off td{color:var(--mute)}.x-imp-r.off b{font-weight:500}
+.pill:is(.x-imp-ready,.x-imp-join,.x-imp-new,.x-imp-problem){background:linear-gradient(180deg,var(--ct),var(--ct2));color:var(--ci);border-color:color-mix(in srgb,var(--c) var(--chip-mix),transparent)}
+.pill:is(.x-imp-ready,.x-imp-join,.x-imp-new,.x-imp-problem)::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);flex:none}
+.pill.x-imp-skip{color:var(--ink-3);border-style:dashed}
+.x-imp-why{font-size:12px;margin-top:3px;color:var(--ink);line-height:1.35}
+.x-imp-r.problem .x-imp-why{color:var(--red)}
+.x-imp-r.skip .x-imp-why{color:var(--mute)}
+.x-imp-note{font-size:12px;color:var(--warn-ink);margin-top:2px;line-height:1.35}
+.x-imp-dflt{color:var(--mute);font-style:italic}
+.x-imp-bad{color:var(--red);text-decoration:underline wavy color-mix(in srgb,var(--tone-err) 50%,transparent);text-underline-offset:3px}
+.x-imp-chip{display:inline-block;white-space:nowrap;font-size:12.5px;margin:0 6px 3px 0}
+.x-imp-chip small{color:var(--mute);font-size:12px}
+.x-imp-chip.c-ok{color:var(--green)}
+.x-imp-chip.c-miss{color:var(--red)}
+.x-imp-chip.c-new{color:var(--gold-ink)}
+.x-imp-ph{min-height:30px;padding:0 8px;width:150px}
+.x-imp-r.problem .x-imp-ph{border-color:var(--red)}
+.x-imp-tick{width:34px}
+.x-imp-cls label{display:inline;margin:0;color:inherit;font-size:inherit;cursor:pointer}
+.x-imp-who{font-size:12px;margin-top:2px;max-width:340px}
+.x-imp-gone{color:var(--ink-3);font-style:italic}
+.x-imp-tc{display:inline-block;font-size:11px;color:var(--gold-ink);border:1px solid color-mix(in srgb,var(--tone-goldink) 35%,transparent);padding:0 4px;margin-left:2px;white-space:nowrap;font-style:normal}
+.x-imp-hint{margin:12px 0;padding:10px 14px;background:linear-gradient(90deg,color-mix(in srgb,var(--tone-gold) 14%,transparent),color-mix(in srgb,var(--tone-gold) 2%,transparent));border:1px solid var(--line-2);border-left:3px solid var(--gold)}
+.x-imp-hint p{margin:0 0 4px}
+.x-imp-hint details summary{cursor:pointer;font-size:12.5px;color:var(--royal);padding:6px 0}
+.x-imp-hint textarea{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans KR",monospace;white-space:pre;margin-top:4px}
+.x-imp-bar{position:sticky;bottom:0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px -4px 0;padding:12px 4px;
+  background:linear-gradient(180deg,transparent,var(--surface) 30%);z-index:2}
+.x-imp-bar button:disabled{opacity:.45;cursor:not-allowed}
+.x-imp-bar #impck:not(.ghost){box-shadow:inset 0 -2px 0 var(--accent-line,var(--gold)),0 0 0 2px color-mix(in srgb,var(--tone-gold) 45%,transparent)}
+
+.x-imp-table td.n:first-child{width:1%}
+.x-imp-done td.n:first-child{width:90px}
+
+/* Phone: each row becomes a small card; labels sit in a left column, the five small values share one line. */
+@media(max-width:760px){
+  .x-imp-head .btn{order:2}
+  .x-imp-form textarea{min-height:200px;font-size:13px}
+  .x-imp-go{flex-direction:column;align-items:stretch}.x-imp-go button{width:100%}
+  .x-imp-table thead{display:none}
+  .x-imp-table,.x-imp-table tbody,.x-imp-table tr{display:block;width:100%}
+  .x-imp-table tr{position:relative;border:1px solid var(--line-2);margin:0 0 8px;padding:8px 10px 6px;background:var(--surface)}
+  .x-imp-table tr:hover td{background:transparent}
+  .x-imp-table td{display:block;position:relative;width:auto!important;border:0;padding:3px 0 3px 96px;min-height:24px;background:transparent!important;box-shadow:none!important}
+  .x-imp-table td:empty{display:none}
+  .x-imp-table td[data-l]::before{content:attr(data-l);position:absolute;left:0;top:5px;width:90px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .x-imp-table td.n:first-child{position:absolute;right:10px;top:8px;padding:0;min-height:0;font-size:12px;color:var(--mute)}
+  .x-imp-table td.n:first-child::before{position:static;display:inline;margin-right:4px}
+  .x-imp-table td.x-imp-name{padding:0 60px 4px 0;font-size:16px}
+  .x-imp-table td.x-imp-name::before{display:none}
+  .x-imp-stu td.x-imp-mini{display:inline-block;padding:2px 12px 2px 0;min-height:0;font-size:14px}
+  .x-imp-stu td.x-imp-mini::before{position:static;display:inline;width:auto;margin-right:4px}
+  .x-imp-stu td.x-imp-mini:empty{display:none}
+  .x-imp-r.problem{border-left:3px solid var(--bad)!important}
+  .x-imp-r.join{border-left:3px solid var(--royal)!important}
+  .x-imp-cls td.x-imp-tick{position:absolute;left:auto;right:10px;top:8px;padding:0}
+  .x-imp-cls td.x-imp-name{padding-right:40px}
+  .x-imp-who{max-width:none}
+  .x-imp-ph{width:100%}
+  .x-imp-bar{position:static;flex-direction:column;align-items:stretch;background:none}.x-imp-bar>*{width:100%;text-align:center}
+}
+/* Notion: one button that reads the schedule straight from Notion (fills the paste box below). */
+.x-imp-notion{margin:14px 0 4px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--royal);border-radius:var(--rad-box);background:transparent}
+.x-imp-notion-go{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.x-imp-notion-go button{min-height:44px}
+.x-imp-notion-go .mute{font-size:13px;max-width:460px}
+.x-imp-notion details{margin-top:8px}
+.x-imp-notion summary{cursor:pointer;font-size:12.5px;color:var(--ink-3);min-height:32px;display:inline-flex;align-items:center}
+.x-imp-notion label{display:block;font-size:12.5px;margin:6px 0 4px}
+.x-imp-notion input{width:100%;max-width:520px}

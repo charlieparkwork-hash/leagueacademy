@@ -1,0 +1,92 @@
+/* =====================================================================
+   Teacher class day (/classes/N?day=...): the class as a card in its program colour (icon, name, time, teacher,
+   room, the date stepper), a row of count tiles, one header row that names the columns, then one row per student.
+   Every selector lives under .xcd.
+   Computers: name | attendance | homework | score on one line.
+   Phones: name and score on the first line, attendance and homework on the second.
+   ===================================================================== */
+.xcd{--c:var(--prep);--ci:var(--prep-ink);--ct:var(--prep-tint);--ct2:var(--prep-t2)}
+.xcd.pg-regular{--c:var(--regular);--ci:var(--regular-ink);--ct:var(--regular-tint);--ct2:var(--regular-t2)}
+.xcd.pg-speech{--c:var(--speech);--ci:var(--speech-ink);--ct:var(--speech-tint);--ct2:var(--speech-t2)}
+.xcd.pg-abroad{--c:var(--abroad);--ci:var(--abroad-ink);--ct:var(--abroad-tint);--ct2:var(--abroad-t2)}
+.xcd>.back{margin-bottom:8px}
+.xcd-card{display:flex;align-items:center;gap:14px 16px;flex-wrap:wrap;margin:0 0 10px;padding:16px 18px 16px 20px;
+  border:1px solid color-mix(in srgb,var(--c) 26%,transparent);box-shadow:inset 4px 0 0 var(--c),0 14px 30px -24px var(--c);
+  background:linear-gradient(120deg,var(--ct2) 0%,var(--ct) 38%,var(--surface) 110%)}
+.xcd-ic{flex:0 0 auto;display:grid;place-items:center;width:52px;height:52px;color:var(--ci);
+  background:linear-gradient(135deg,var(--surface) 0%,color-mix(in srgb,var(--c) 34%,var(--white)) 100%);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent),0 6px 14px -8px var(--c)}
+.xcd-ic svg{width:28px;height:28px;stroke-width:1.3}
+.xcd-main{flex:1 1 300px;min-width:0}
+.xcd-t{display:flex;align-items:center;gap:12px}
+.xcd-t h1{flex:0 1 auto;min-width:0;margin:0;color:var(--ci)}
+.xcd-t .btn{flex:0 0 auto}
+.xcd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:7px 0 0;color:var(--ink-2)}
+.xcd-meta>span{display:inline-flex;align-items:center;gap:5px}
+.xcd-meta>.pill{background:var(--surface);border-color:color-mix(in srgb,var(--c) 40%,transparent)}
+.xcd-meta svg{color:var(--c)}
+.xcd .daynav{margin:0;flex:0 0 auto}
+.xcd .daynav b{background:var(--surface);border-color:color-mix(in srgb,var(--c) 30%,var(--line-2));color:var(--ci)}
+.xcd .daynav .btn{border-color:color-mix(in srgb,var(--c) 30%,var(--line-2))}
+
+/* Count tiles: 출석 teal, 지각 gold, 결석 red, 숙제 blue; one thin mark per student between them. */
+.xcd-sum{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.xcd-sum>span{display:inline-flex;align-items:baseline;gap:7px;padding:7px 14px 8px 13px;font-size:12px;font-weight:600;color:var(--ci);white-space:nowrap;
+  border:1px solid color-mix(in srgb,var(--c) var(--tile-mix),transparent);background:linear-gradient(135deg,var(--ct2) -30%,var(--ct) 50%,var(--surface) 190%);box-shadow:inset 0 var(--edge) 0 var(--c)}
+.xcd-sum b{font:600 20px/1 var(--serif);color:var(--ci);font-variant-numeric:lining-nums tabular-nums}
+.xcd-sum small{color:var(--ci);font-size:12px;margin-left:-5px}
+.xcd-meter{flex:1 1 140px;min-width:100px;display:flex;align-items:center;gap:3px;padding:0 6px}
+.xcd-meter i{flex:1;height:8px;background:var(--wash-3)}
+.xcd-meter i.here{background:linear-gradient(180deg,color-mix(in srgb,var(--ok) 70%,var(--white)),var(--ok))}.xcd-meter i.late{background:linear-gradient(180deg,color-mix(in srgb,var(--warn) 70%,var(--white)),var(--warn))}.xcd-meter i.absent{background:linear-gradient(180deg,color-mix(in srgb,var(--bad) 70%,var(--white)),var(--bad))}
+
+.day-note{margin:0 0 6px}
+
+.xcd-hd,.xcd .stu{display:grid;grid-template-columns:minmax(140px,1fr) 198px 132px 78px;gap:6px 18px;align-items:center;padding-left:10px;padding-right:10px}
+.xcd-hd{min-height:36px;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--ink-3);border-bottom:1px solid var(--line-2)}
+.xcd-hd span:last-child{text-align:right}
+.xcd .stu{min-height:50px;padding-top:9px;padding-bottom:9px;border-bottom:1px solid var(--line);transition:background-color .1s}
+.xcd .stu:hover{background:linear-gradient(90deg,var(--ct),transparent 60%)}
+.xcd-who{display:flex;align-items:baseline;gap:7px;min-width:0}
+.xcd-who b{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xcd-who .mute{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* Attendance and homework: three (or two) square buttons, the chosen one tinted in its state colour (see .seg in app.css). */
+.xcd .seg button:focus-visible{outline-offset:1px}
+
+/* Score link: quiet until there is a total, then the number in the display face. */
+.xcd .btn.xcd-sc{justify-self:end;gap:0;min-height:30px;padding:0 9px;font-size:12.5px;font-weight:500;white-space:nowrap;color:var(--ink-2);border-style:dashed}
+.xcd .btn.xcd-sc:hover{color:var(--royal);border-style:solid}
+.xcd .btn.xcd-sc.has{border:0;background:none;box-shadow:none;padding:0 2px;font:600 20px/1 var(--serif);color:var(--royal);font-variant-numeric:lining-nums tabular-nums;align-items:baseline}
+.xcd .btn.xcd-sc.has:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+.xcd-sc small{font:400 11px var(--ui);color:var(--ink-3);margin-left:2px}
+
+@media(max-width:760px){
+  .xcd-card{padding:14px 14px 14px 16px;gap:12px}
+  .xcd-ic{width:44px;height:44px}.xcd-ic svg{width:24px;height:24px}
+  .xcd-main{flex:1 1 0}
+  .xcd-t h1{font-size:22px}
+  .xcd .daynav{width:100%}
+  .xcd-hd,.xcd .stu{grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-areas:"who sc" "att hw";gap:8px 8px;padding-left:0;padding-right:0}
+  .xcd-hd{grid-template-areas:"att hw";min-height:30px}
+  .xcd-hd span:first-child{display:none}
+  .xcd-hd span:nth-child(2){grid-area:att}
+  .xcd-hd span:nth-child(3){grid-area:hw}
+  .xcd-hd span:nth-child(4){grid-area:hw;justify-self:end}
+  .xcd .stu{padding:12px 0 14px}
+  .xcd .stu:hover{background:none}
+  .xcd-who{grid-area:who;align-self:center}
+  .xcd-who b{font-size:16px}
+  .xcd .xcd-att{grid-area:att}
+  .xcd .xcd-hw{grid-area:hw}
+  .xcd-sc{grid-area:sc}
+  .xcd .seg button{min-height:38px;padding:0 2px;font-size:14px}
+  .xcd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .xcd-sum>span{display:block;padding:8px 8px 8px 10px}
+  .xcd-sum b::before{content:"\A";white-space:pre}
+  .xcd-sum small{margin-left:1px}
+  .xcd-meter{order:9;grid-column:1/-1;padding:2px 0}
+}
+/* One-date notes from the calendar (휴강 / 보강 / 특강) on this page: the same quiet message strip as .ok / .err. */
+.xcd .day-note{margin:0 0 8px;padding:9px 12px;font-size:13px;color:var(--ink);border:1px solid var(--line-2);border-left:3px solid var(--warn);background:linear-gradient(90deg,var(--warn-tint),var(--surface) 130%)}
+.xcd .day-note b{margin-right:6px;color:var(--gold-ink)}
+.xcd .day-note.off{color:var(--bad-ink);border-color:color-mix(in srgb,var(--bad) 32%,transparent);border-left-color:var(--bad);background:linear-gradient(90deg,var(--bad-tint),var(--surface) 130%)}
+.xcd .day-note.off b{color:var(--bad-ink)}
