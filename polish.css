@@ -1,0 +1,102 @@
+/* polish.css: refinements on top of site.css (21 Dec 2026). Same palette, type and square corners;
+   adds soft blended shades, depth and tidier rhythm. Loaded after site.css on every page. */
+
+/* ---------- Roadmap staircase (리그 소개) ---------- */
+.lad{--gap:0.5rem;margin-top:clamp(2rem,4vw,3rem);display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1.05fr);column-gap:var(--gap);row-gap:0;align-items:end;
+ padding:clamp(1.75rem,3.4vw,3rem) clamp(1.25rem,3vw,2.75rem) clamp(1.25rem,2.4vw,2rem);
+ background:radial-gradient(120% 90% at 8% 0%,#F4F7FB 0%,rgba(244,247,251,0) 60%),linear-gradient(180deg,#FFFFFF 0%,#F6F8FB 100%);
+ border:1px solid var(--silver);position:relative;overflow:hidden}
+.lad::after{content:"";position:absolute;right:-2.5rem;top:-2.5rem;width:clamp(12rem,22vw,18rem);aspect-ratio:2700/2920;background:var(--royal);opacity:.035;-webkit-mask:url(/img/shield-mask.svg) center/contain no-repeat;mask:url(/img/shield-mask.svg) center/contain no-repeat;pointer-events:none}
+.lad>*{position:relative;z-index:1}
+.lad-k{grid-column:1/8;grid-row:1;display:flex;align-items:center;gap:0.875rem;margin:0 0 1.5rem;font:700 0.8125rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lad-k i{flex:1;height:1px;background:linear-gradient(90deg,var(--silver),var(--dusty));position:relative}
+.lad-k i::after{content:"";position:absolute;right:-1px;top:-3.5px;border:4px solid transparent;border-left:7px solid var(--dusty);border-right:0}
+.lad-k span:last-child{color:var(--royal)}
+.lad-s{grid-row:2;grid-column:span var(--span,1);display:flex;flex-direction:column;justify-content:flex-end}
+.lad-s.s1{grid-column:1/span 2}.lad-s.s2{grid-column:3}.lad-s.s3{grid-column:4}.lad-s.s4{grid-column:5}.lad-s.s5{grid-column:6/span 2}
+.lad-b{display:flex;flex-direction:column;gap:0.625rem;padding:1rem 1rem 1.125rem;border-top:3px solid var(--gold);color:var(--royal);
+ box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 14px 30px -18px rgba(0,35,102,.35);transition:transform .25s ease,box-shadow .25s ease}
+.lad-s:hover .lad-b{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 22px 36px -20px rgba(0,35,102,.45)}
+.s1 .lad-b{min-height:8.5rem;background:linear-gradient(180deg,#FAFCFE 0%,#EEF3F8 100%)}
+.s2 .lad-b{min-height:11.5rem;background:linear-gradient(180deg,#F1F5FA 0%,#E0E8F1 100%)}
+.s3 .lad-b{min-height:14.5rem;background:linear-gradient(180deg,#E6EDF5 0%,#CFDBE8 100%)}
+.s4 .lad-b{min-height:17.5rem;background:linear-gradient(180deg,#D9E3EE 0%,#B9CADC 100%)}
+.s5 .lad-b{min-height:20.5rem;background:repeating-linear-gradient(135deg,rgba(165,185,205,.10) 0 10px,rgba(165,185,205,0) 10px 20px),#fff;border:1px dashed var(--dusty);border-top:3px solid var(--dusty);box-shadow:none}
+.lad-c{display:flex;align-items:baseline;gap:0.5rem;flex-wrap:wrap;margin:0}
+.lad-c b{font:700 clamp(1.25rem,2vw,1.625rem)/1 var(--body);letter-spacing:-.01em}
+.lad-c small{font:600 0.8125rem/1 var(--body);color:var(--muted)}
+.lad-l{display:flex;flex-direction:column;gap:0.3125rem;margin:0}
+.lad-l span{display:inline-flex;align-items:center;gap:0.4375rem;font:600 0.8125rem/1.2 var(--body);color:var(--text)}
+.lad-l span::before{content:"";width:0.5625rem;height:0.5625rem;background:var(--lv);box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+.lad-t{margin:auto 0 0;font:500 0.875rem/1.35 var(--body);color:var(--text)}
+.lad-t b{font-weight:800;color:var(--royal);font-size:1.0625rem}
+.more .lad-t{font-weight:700;color:var(--royal)}
+.lad-goal{grid-column:8;grid-row:2;min-height:23.5rem;display:flex;flex-direction:column;justify-content:flex-start;gap:0.5rem;padding:1.125rem 1rem;
+ background:linear-gradient(180deg,#F6D27E 0%,#F0BE52 55%,#E3AC3C 100%);color:var(--royal);box-shadow:0 18px 34px -18px rgba(132,96,24,.55)}
+.lad-goal small{font:700 0.75rem/1 var(--body);letter-spacing:.08em}
+.lad-goal b{font:700 clamp(1.0625rem,1.6vw,1.3125rem)/1.15 var(--body)}
+.lad-ax{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:subgrid;margin:0;padding:0.875rem 0 0;list-style:none;border-top:2px solid var(--royal)}
+.lad-ax li{position:relative;text-align:center;font:700 0.875rem/1.2 var(--body);color:var(--royal);white-space:nowrap}
+.lad-ax li::before{content:"";position:absolute;left:50%;top:calc(-0.875rem - 6px);width:0.625rem;height:0.625rem;margin-left:-0.3125rem;background:#fff;border:2px solid var(--royal)}
+.lad-ax li.g::before{display:none}
+.lad-ax small{display:block;margin-top:0.25rem;font:500 0.75rem/1 var(--body);color:var(--muted)}
+@media(max-width:1000px){
+ .lad{display:flex;flex-direction:column;gap:0.625rem;padding:1.25rem 1rem}
+ .lad-k,.lad-ax{display:none}
+ .lad-s{width:auto}
+ .lad-s.s1{margin-right:24%}.lad-s.s2{margin-left:6%;margin-right:18%}.lad-s.s3{margin-left:12%;margin-right:12%}.lad-s.s4{margin-left:18%;margin-right:6%}.lad-s.s5{margin-left:24%}
+ .lad-b,.s1 .lad-b,.s2 .lad-b,.s3 .lad-b,.s4 .lad-b,.s5 .lad-b{min-height:0;padding:0.875rem 0.875rem 0.9375rem;gap:0.5rem}
+ .lad-l{flex-direction:row;gap:0.75rem}
+ .lad-t{margin-top:0.125rem}
+ .lad-goal{min-height:0;flex-direction:row;align-items:baseline;justify-content:space-between;margin-left:24%;padding:0.9375rem 0.875rem}
+}
+.lad-t small{display:block;font:600 0.75rem/1.2 var(--body);color:var(--muted);margin-bottom:0.1875rem}
+.lad-t b{display:block;white-space:nowrap;font-size:clamp(1rem,1.5vw,1.1875rem)}
+@media(max-width:1000px){.lad-t{display:flex;align-items:baseline;gap:0.5rem}.lad-t small{margin:0}}
+
+/* ---------- Site-wide refinements ---------- */
+:root{--royal-blend:linear-gradient(155deg,#0B2E73 0%,#002366 46%,#001A4D 100%);--ice-blend:linear-gradient(180deg,#F3F6FA 0%,#EAF0F6 100%);
+ --lift:0 1px 0 rgba(255,255,255,.8) inset,0 12px 28px -18px rgba(0,35,102,.30);--lift-h:0 1px 0 rgba(255,255,255,.8) inset,0 20px 36px -20px rgba(0,35,102,.42)}
+/* royal surfaces: a blend of shades instead of one flat fill, with a soft light from the top left */
+.ph,.cta,.prog .pt,.h8 .rep,.ft{background:radial-gradient(90% 120% at 0% 0%,rgba(63,94,150,.38) 0%,rgba(63,94,150,0) 55%),var(--royal-blend)}
+.h8 .lvs{background:radial-gradient(70% 90% at 15% 0%,rgba(63,94,150,.30) 0%,rgba(63,94,150,0) 60%),linear-gradient(180deg,#001A4D 0%,#00143D 100%)}
+.tl.v,.tl.n{background:radial-gradient(120% 100% at 0% 0%,#163C85 0%,#002366 60%,#001C55 100%)}
+.tl.s{background:linear-gradient(160deg,#F6D27E 0%,#F0BE52 60%,#E8B243 100%)}
+/* ice surfaces: lighter at the top, never a flat block */
+.steps li,.bkrow,.cn,.one,.fm .after,.nt{background:var(--ice-blend)}
+.subj li,.sysfig{background:var(--ice-blend)}
+/* cards and panels get the same quiet depth and a small lift on hover */
+.steps li,.bkrow,.sys>li,.one{box-shadow:var(--lift);transition:transform .25s ease,box-shadow .25s ease}
+.steps li:hover,.sys>li:hover{transform:translateY(-3px);box-shadow:var(--lift-h)}
+.steps li{border-top:3px solid var(--gold)}
+.steps li::before{background:var(--royal-blend);box-shadow:0 6px 14px -6px rgba(0,35,102,.6)}
+.sys>li{border-top:3px solid var(--gold)}
+/* rubric chips: keep English labels on one line */
+.rub li{white-space:nowrap;font-size:0.71875rem;letter-spacing:-.015em}
+.sys .rub li{padding-inline:0.25rem}
+/* Speech 1:1 line reads as a proper panel */
+.one{padding:1.125rem 1.375rem;border-left:3px solid var(--gold)}
+/* buttons: a touch of depth */
+.btn.royal,.hd-cta,.fm button{background:var(--royal-blend);box-shadow:0 10px 20px -12px rgba(0,35,102,.7);transition:transform .2s ease,box-shadow .2s ease}
+.btn.royal:hover,.hd-cta:hover,.fm button:hover{transform:translateY(-1px);box-shadow:0 14px 26px -12px rgba(0,35,102,.75)}
+/* timetable: softer grid, blended header, time chips with depth */
+.chart{box-shadow:var(--lift)}
+.chart thead tr{background:var(--royal-blend)}.chart thead th{background:transparent}
+.chart tbody th{background:var(--ice-blend)}
+.chart tbody tr:hover td,.chart tbody tr:hover th{background-color:#F7F9FC}
+.ch.reg{background:linear-gradient(180deg,#123A86 0%,#002366 100%);box-shadow:0 6px 12px -8px rgba(0,35,102,.8)}
+/* form fields: calmer borders, clear focus ring */
+.fm input[type=text],.fm input[type=tel],.fm select{border-color:var(--silver);background:linear-gradient(180deg,#FFFFFF 0%,#FBFCFE 100%);transition:border-color .2s ease,box-shadow .2s ease}
+.fm input:hover,.fm select:hover{border-color:var(--dusty)}
+.fm input:focus,.fm select:focus{outline:0;border-color:var(--royal);box-shadow:0 0 0 3px rgba(0,35,102,.14)}
+/* inside-page header: gold double rule a little finer, crest watermark softer */
+.ph h1{text-shadow:0 2px 18px rgba(0,8,36,.35)}
+/* section headings get a little more air */
+.pg section+section{margin-top:clamp(4rem,7vw,6rem)}
+/* book rows on the curriculum page: pages lift on hover */
+.bkrow li img,.pgb img{transition:transform .25s ease,box-shadow .25s ease}
+.pgb:hover img{transform:translateY(-4px);box-shadow:0 18px 30px -18px rgba(0,35,102,.5)}
+/* notices list: row hover */
+.nt li a:hover,.end .list a:hover{background:linear-gradient(90deg,rgba(234,240,246,.9),rgba(234,240,246,0))}
+@media(prefers-reduced-motion:reduce){.lad-b,.steps li,.sys>li,.btn.royal,.hd-cta,.fm button,.pgb img{transition:none}}
+.ch.prep{background:linear-gradient(180deg,#E3EAF2 0%,#D5DEE8 100%)}
