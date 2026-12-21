@@ -1,0 +1,255 @@
+/* =====================================================================
+   League portal · "Glass" theme (body.t-glass; a staff theme from src/themes.js)
+   Charlie, 22 Dec 2026, on the week board: "this is better". The clean Notion layout (PART 1 and 2 are the Notion
+   theme's rules under body.t-glass) on League's light blue blend, the same as the start page: frosted see-through
+   panels and lessons, navy words, gold for today and now, royal buttons with gold words. One colour per kind of
+   class (blue Prep, teal Age 7, orange Middle, pink Speech, grey-blue 1:1); gold only means now or changed this
+   week, red only a clash; no purple. PART 3 holds what Glass changes.
+   ===================================================================== */
+
+/* ================= PART 1 · TOKENS ================= */
+body.t-glass{
+  color-scheme:light;
+  --ink:#37352F;--ink-2:#55534E;--ink-3:#62615C;--ink-4:#62615C;--mute:#62615C;
+  --royal:#37352F;--royal-2:#37352F;--sky:#62615C;
+  --line:rgba(55,53,47,.09);--line-2:rgba(55,53,47,.16);--line-3:rgba(55,53,47,.32);
+  --surface:#FFFFFF;--surface-2:#FFFFFF;--panel:#FFFFFF;--panel-line:transparent;--panel-shadow:none;
+  --wash:#F7F7F5;--wash-2:#F1F1EF;--wash-3:#E9E9E7;--tint:#F7F7F5;--tint-2:#F1F1EF;--side-1:#F7F7F5;--side-2:#F7F7F5;
+  --hover:rgba(55,53,47,.06);--press:rgba(55,53,47,.11);--row-hover:rgba(55,53,47,.03);
+  /* accent: blue for focus / selection / the main button; the quiet "current" underline is ink */
+  --blue:#2383E2;--blue-fill:#0075DE;--blue-fill-h:#0064BF;--focus:#2383E2;--accent-line:transparent;
+  --gold:#37352F;--gold-ink:#7A4E0B;--gold-hi:#FDECC8;
+  --btn-1:var(--blue-fill);--btn-2:var(--blue-fill);--btn-1h:var(--blue-fill-h);--btn-2h:var(--blue-fill-h);--btn-ink:#FFFFFF;--btn-line:transparent;--btn-glow:transparent;
+  --stripe:linear-gradient(90deg,#2383E2,#2383E2);
+  /* the named colours: strong (edge / dot), ink (words), tint = t2 (one flat fill) */
+  --regular:#448361;--regular-ink:#1C3829;--regular-tint:#DBEDDB;--regular-t2:#DBEDDB;
+  --prep:#337EA9;--prep-ink:#183347;--prep-tint:#D3E5EF;--prep-t2:#D3E5EF;
+  --speech:#C14C8A;--speech-ink:#4C2337;--speech-tint:#F5E0E9;--speech-t2:#F5E0E9;
+  --abroad:#CB912F;--abroad-ink:#402C1B;--abroad-tint:#FDECC8;--abroad-t2:#FDECC8;
+  --test:#D9730D;--test-ink:#49290E;--test-tint:#FADEC9;--test-t2:#FADEC9;
+  --grey:#91918E;--grey-ink:#32302C;--grey-tint:#E3E2E0;--grey-t2:#E3E2E0;
+  --ok:#448361;--ok-ink:#1C3829;--ok-tint:#DBEDDB;--ok-t2:#DBEDDB;--green:#1C3829;
+  --warn:#CB912F;--warn-ink:#402C1B;--warn-tint:#FDECC8;--warn-t2:#FDECC8;
+  --bad:#D44C47;--bad-ink:#5D1715;--bad-tint:#FFE2DD;--bad-t2:#FFE2DD;--red:#B3352F;--neg-ink:#B3352F;
+  /* tones: washes, rings and shadows are mixed from these */
+  --tone-ink:#0F0F0F;--tone-gold:#2383E2;--tone-goldink:#37352F;--tone-bad:#D44C47;--tone-err:#D44C47;--tone-wash:#F7F7F5;--tone-scrim:#0F0F0F;
+  --tone-prep:#FFFFFF;--tone-speech:#FFFFFF;--tone-regular:#FFFFFF;--tone-ring:#0F0F0F;--tone-ring-2:#0F0F0F;
+  /* header */
+  --head-bg:#FFFFFF;--head-ink:#37352F;--head-ink-2:#55534E;--head-ink-3:#62615C;--head-line:rgba(55,53,47,.09);--head-focus:#2383E2;
+  /* shape switches */
+  --rad-ctl:6px;--rad-field:6px;--rad-box:8px;--rad-chip:4px;--rad-pop:8px;
+  --rad-xs:3px;--rad-s:6px;--rad-m:6px;--rad-l:8px;--rad-round:4px;
+  --head-h:48px;--h:32px;--fh:34px;--edge:0px;--chip-mix:0%;--tile-mix:0%;
+  --shadow:0 0 0 1px rgba(15,15,15,.05),0 3px 6px rgba(15,15,15,.1),0 9px 24px rgba(15,15,15,.2);
+  --shadow-s:0 0 0 1px rgba(15,15,15,.08),0 2px 4px rgba(15,15,15,.08);
+  --serif:var(--ui);--varsity:var(--ui);
+  --thm-bg:#FFFFFF;--thm-ink:#37352F;--thm-ink-2:#62615C;--thm-line:rgba(55,53,47,.16);--thm-on:#2383E2;--thm-on-bg:#F1F1EF;--thm-r:8px;
+  --thm-shadow:0 0 0 1px rgba(15,15,15,.05),0 3px 6px rgba(15,15,15,.1),0 9px 24px rgba(15,15,15,.2);
+  color:var(--ink);background:#FFFFFF;
+}
+/* The calendar restates its inks and lines in its own scope; today and now are red there. */
+body.t-glass .cal,body.t-glass .cal-page,body.t-glass .cal-pal,body.t-glass .cal-scrim{
+  --royal:#37352F;--gold:#37352F;--gold-ink:#7A4E0B;
+  --ink:#37352F;--ink-2:#55534E;--ink-3:#62615C;--ink-4:#62615C;
+  --line:rgba(55,53,47,.09);--line-2:rgba(55,53,47,.16);--line-3:rgba(55,53,47,.32);
+  --wash:#F7F7F5;--wash-2:#F1F1EF;--wash-3:#E9E9E7;--hover:rgba(55,53,47,.06);--press:rgba(55,53,47,.11);
+  --ok:#448361;--ok-ink:#1C3829;--ok-tint:#DBEDDB;--warn-tint:#FDECC8;--bad:#D44C47;--bad-ink:#5D1715;--bad-tint:#FFE2DD;
+  --now:#D83A34;--now-ink:#B3352F;--on-now:#FFFFFF;--tone-now:transparent;
+  --e-regular:#448361;--k-regular:#1C3829;--p-regular:#DBEDDB;--q-regular:#DBEDDB;
+  --e-prep:#337EA9;--k-prep:#183347;--p-prep:#D3E5EF;--q-prep:#D3E5EF;
+  --e-speech:#C14C8A;--k-speech:#4C2337;--p-speech:#F5E0E9;--q-speech:#F5E0E9;
+  --e-abroad:#CB912F;--k-abroad:#402C1B;--p-abroad:#FDECC8;--q-abroad:#FDECC8;
+  --e-test:#D9730D;--k-test:#49290E;--p-test:#FADEC9;--q-test:#FADEC9;
+  --sub-class:#D3E5EF;--sub-off:#FFE2DD;--sub-makeup:#FDECC8;--off-edge:#91918E;--off-strike:#D44C47;--off-sub:#62615C;
+  --mark-part:#CB912F;--mark-part-ink:#402C1B;--mark-done:#448361;--mark-done-ink:#1C3829;--mark-none:#D44C47;--mark-none-ink:#5D1715;--abroad-tick:#402C1B;
+  --wg-test:#D9730D;--wg-test-ink:#49290E;--wg-test-sub:#49290E;--wg-sel:#FFFFFF;--wg-ring:#FFFFFF;--wg-c0:#91918E;--wg-d0:#E3E2E0;--wg-bk0:#32302C;
+  --kb-gold-bg:#FDECC8;--kb-gold-ink:#402C1B;--kb-off-bg:#FFE2DD;--kb-off-ink:#5D1715;
+  --tone-test:#D9730D;--tone-lav:#37352F;--tone-lav-2:#37352F;--tone-deep:#F1F1EF;--tone-rose:#D44C47;
+  --shadow:0 0 0 1px rgba(15,15,15,.05),0 3px 6px rgba(15,15,15,.1),0 9px 24px rgba(15,15,15,.2);--shadow-s:0 0 0 1px rgba(15,15,15,.08),0 2px 4px rgba(15,15,15,.08);
+}
+/* Class colours → the nearest named colour: c edge, d fill, bk words (e / k / t1 the same three for lists and chips). */
+body.t-glass :is(.cal,.cal-page,.cal-pal) :is(.c-teal,.c-leaf){--c:#448361;--d:#DBEDDB;--bk:#1C3829;--e:#448361;--k:#1C3829;--t1:#DBEDDB;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page,.cal-pal) .c-leaf{--d:#EDF3EC;--t1:#EDF3EC}
+body.t-glass :is(.cal,.cal-page,.cal-pal) :is(.c-blue,.c-sky){--c:#337EA9;--d:#D3E5EF;--bk:#183347;--e:#337EA9;--k:#183347;--t1:#D3E5EF;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page,.cal-pal) .c-sky{--d:#E7F3F8;--t1:#E7F3F8}
+body.t-glass :is(.cal,.cal-page,.cal-pal) :is(.c-violet,.c-indigo){--c:#9065B0;--d:#E8DEEE;--bk:#412454;--e:#9065B0;--k:#412454;--t1:#E8DEEE;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page,.cal-pal) .c-indigo{--d:#F6F3F9;--t1:#F6F3F9}
+body.t-glass :is(.cal,.cal-page,.cal-pal) :is(.c-rose,.c-plum){--c:#C14C8A;--d:#F5E0E9;--bk:#4C2337;--e:#C14C8A;--k:#4C2337;--t1:#F5E0E9;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page,.cal-pal) .c-plum{--d:#FAF1F5;--t1:#FAF1F5}
+body.t-glass :is(.cal,.cal-page,.cal-pal) .c-amber{--c:#CB912F;--d:#FDECC8;--bk:#402C1B;--e:#CB912F;--k:#402C1B;--t1:#FDECC8;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page,.cal-pal) .c-tangerine{--c:#D9730D;--d:#FADEC9;--bk:#49290E;--e:#D9730D;--k:#49290E;--t1:#FADEC9;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page,.cal-pal) .c-navy{--c:#9F6B53;--d:#EEE0DA;--bk:#442A1E;--e:#9F6B53;--k:#442A1E;--t1:#EEE0DA;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page,.cal-pal) .c-slate{--c:#91918E;--d:#E3E2E0;--bk:#32302C;--e:#91918E;--k:#32302C;--t1:#E3E2E0;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page) .k-test{--c:#D9730D;--d:#FADEC9;--bk:#49290E;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page) .is-off{--bk:#62615C;--e:#91918E;--k:#62615C}
+body.t-glass .cal i.is-off{--c:#91918E}
+/* The lesson block's finish: flat fill, a bar of the colour on the left, no glow. */
+body.t-glass :is(.cal,.cal-page) .wg{--gl:transparent;--bg:var(--d);--bg-past:color-mix(in srgb,var(--d) 55%,#FFFFFF);--bg-solid:var(--d);
+  --ring:inset 3px 0 0 var(--c);--glow:0 0 0 transparent;--glow-h:0 0 0 transparent;--ic-bg:transparent;--ic-fg:var(--bk);--ic-sh:0 0 0 transparent;
+  --chip-bg:var(--d);--pill:rgba(255,255,255,.7);--a1:var(--c);--a2:color-mix(in srgb,var(--c) 55%,#FFFFFF);--a3:#FFFFFF}
+
+/* ================= PART 2 · SHAPES the switches do not cover ================= */
+/* Type: one sans, bold tight titles, no title mark. */
+body.t-glass h1{font-weight:700;letter-spacing:-.02em;font-size:30px}
+body.t-glass h2{font-weight:600;font-size:15px}
+body.t-glass :is(.ph h1,main>h1:first-child,.mj-head h1,.x-imp-head h1)::before{display:none}
+body.t-glass .lbl,body.t-glass .varsity{font-weight:500;letter-spacing:.02em;font-size:11px;text-transform:none}
+body.t-glass svg.i,body.t-glass :is(.cal,.cal-pal,.cal-page) .ci{stroke-linecap:round;stroke-linejoin:round}
+body.t-glass ::selection{background:rgba(35,131,226,.28)}
+/* Header: plain grey icons, a grey fill for hover and for the current page (no colour tiles, no underline). */
+body.t-glass header.top nav{align-items:center;gap:2px}
+body.t-glass header.top nav a{height:30px;padding:0 8px;gap:6px}
+body.t-glass header.top nav a svg{width:18px;height:18px;padding:0;background:none;box-shadow:none;color:currentColor}
+body.t-glass header.top nav a:hover{background:var(--hover)}
+body.t-glass header.top nav a.on{background:var(--hover);font-weight:600}
+body.t-glass header.top nav a.on::after{display:none}
+body.t-glass header.top nav a.crumb{font:500 12px/1 var(--ui);letter-spacing:0;text-transform:none;background:none}
+/* Flat controls: no gradients, no lip. */
+body.t-glass :is(button,.btn){font-weight:500;box-shadow:none}
+body.t-glass :is(button.ghost,.btn.ghost,h2>button.small,h2>.btn.small){background:var(--surface);color:var(--ink);font-weight:500}
+body.t-glass :is(button.ghost,.btn.ghost,h2>button.small,h2>.btn.small):hover{background:var(--wash-2);border-color:var(--line-2)}
+body.t-glass :is(button.warn,.btn.warn){background:var(--surface);color:#B3352F;border-color:var(--line-2)}
+body.t-glass :is(button.warn,.btn.warn):hover{background:var(--bad-tint);border-color:transparent}
+body.t-glass button.link{color:var(--ink-2);text-decoration-color:var(--line-3);box-shadow:none;background:none}
+body.t-glass :is(button,.btn,details.add>summary):focus-visible{outline:2px solid var(--focus);outline-offset:2px;box-shadow:none}
+body.t-glass :is(input,select,textarea):focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(35,131,226,.25)}
+body.t-glass input[type=checkbox]{border-radius:3px}body.t-glass input[type=radio]{border-radius:50%}
+body.t-glass input[type=checkbox]:checked{border-color:var(--blue-fill);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M1 4.2l2.6 2.5L9 1.2' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px 8px no-repeat var(--blue-fill)}
+body.t-glass input[type=radio]:checked{border-color:var(--blue-fill);background:radial-gradient(circle,#FFFFFF 0 3px,transparent 3.5px) var(--blue-fill)}
+body.t-glass :is(.card,.sheet){background:var(--surface);box-shadow:none}
+body.t-glass .card{border-color:var(--line)}
+body.t-glass .sheet{box-shadow:var(--shadow)}
+body.t-glass .pill{background:var(--grey-tint);border-color:transparent;color:var(--grey-ink);font-weight:500;font-size:12px}
+body.t-glass .pill[class*="pg-"]{box-shadow:none;padding-left:7px}
+body.t-glass tr:hover td{background:var(--row-hover)}
+body.t-glass tr:hover td:first-child{box-shadow:none}
+body.t-glass :is(td a,.list a):hover{text-decoration-color:var(--line-3)}
+/* Calendar chrome: quiet bar and sidebar; today is a red badge, the now line red. */
+body.t-glass .cal .cs{border-right:1px solid var(--line)}
+body.t-glass .cal :is(.cb,.cs-search,.todo-row){background:var(--surface);box-shadow:none;font-weight:500}
+body.t-glass .cal :is(.cb,.cs-search,.todo-row):hover{background:var(--wash-2)}
+body.t-glass :is(.cal,.cal-page) .cb.pri{background:var(--blue-fill);color:#FFFFFF;border-color:transparent;box-shadow:none}
+body.t-glass :is(.cal,.cal-page) .cb.pri:hover{background:var(--blue-fill-h)}
+body.t-glass :is(.cal,.cal-page) .cb.pri kbd{background:rgba(255,255,255,.16);border-color:transparent;color:#FFFFFF;opacity:1}
+body.t-glass .cal .cal-fab{background:var(--blue-fill);color:#FFFFFF;border-color:transparent;box-shadow:var(--shadow)}
+body.t-glass .cal .todo-row.has b,body.t-glass .cal .cal-bar .sub .wk{background:var(--wash-3);color:var(--ink);border-color:transparent;letter-spacing:.02em;font-weight:500;font-size:11px}
+body.t-glass .cal .dh b{font-weight:500}
+body.t-glass .cal :is(.dh.today b,.mini-g a.today i,.mc.today .mc-n){border-radius:6px;box-shadow:none;font-weight:600}
+body.t-glass .cal .mini-g a.today i{border-radius:4px}
+body.t-glass .cal .dh .ct span{background:none;box-shadow:none;color:var(--ink-3);font-weight:500;padding:2px 0}
+body.t-glass .cal .dh.today .ct span{background:none;color:var(--now-ink)}
+body.t-glass .cal .nowline{border-top-color:rgba(235,87,87,.4)}
+body.t-glass .cal .col .nd{box-shadow:none}
+body.t-glass .cal-pal{box-shadow:var(--shadow)}
+body.t-glass .cal-pal .pal-in{box-shadow:none}
+body.t-glass .cal-pal .pal-i.act,body.t-glass .cal .todo-list a:hover{background:var(--wash-2);box-shadow:none}
+/* Lesson blocks: calm hover, a blue ring when chosen; level tests a dashed white card with an orange tag; tags are flat. */
+body.t-glass .cal a.ev:hover{transform:none;box-shadow:var(--ring);filter:brightness(.97)}
+body.t-glass .cal .ev.past{box-shadow:var(--ring)}
+body.t-glass .cal :is(.ev.sel,.ag-row.sel){box-shadow:var(--ring),0 0 0 2px var(--blue)!important}
+body.t-glass .cal :is(.ev.k-test,.ev.k-test.past),body.t-glass :is(.cal,.cal-page) .pk-w.k-test{background:var(--surface);border:1px dashed var(--line-3);box-shadow:none}
+body.t-glass .cal a.ev.k-test:hover{background:var(--wash);box-shadow:none;filter:none}
+body.t-glass :is(.cal,.cal-page) .kb{font-weight:500;font-size:10.5px;background:rgba(255,255,255,.7)}
+body.t-glass :is(.cal,.cal-page) :is(.kb.gold,.kb.off){box-shadow:none}
+body.t-glass :is(.cal,.cal-page) .kb.gold{background:var(--kb-gold-bg)}
+body.t-glass :is(.cal,.cal-page) .kb.off{background:var(--kb-off-bg)}
+body.t-glass .cal .k-test .kb{background:var(--test-tint);color:var(--wg-test-ink)}
+body.t-glass :is(.cal,.cal-page) .k-test .wg-ic{--ic-bg:transparent;--ic-fg:var(--wg-test);--ic-sh:0 0 0 transparent}
+body.t-glass :is(.cal,.cal-page) :is(.ev-t,.wg-n){font-weight:600}
+body.t-glass :is(.cal,.cal-page) :is(.ev-s,.ev-s.tm){font-weight:400}
+body.t-glass .cal .chip{box-shadow:inset 3px 0 0 var(--c);padding-left:6px}
+body.t-glass .cal :is(a.chip:hover,.chip.sel){filter:brightness(.97);box-shadow:inset 3px 0 0 var(--c)}
+body.t-glass .cal .chip.sel{box-shadow:inset 3px 0 0 var(--c),0 0 0 2px var(--blue)}
+body.t-glass .cal .chip .wi{background:none}
+/* Side peek: a square page sliding in on the right; its heading is the lesson's own flat block. */
+body.t-glass .cal .cal-sheet{border-radius:0;border-left:1px solid var(--line);background:var(--surface);box-shadow:-12px 0 32px -18px rgba(15,15,15,.2)}
+body.t-glass :is(.cal,.cal-page) .pk-w{box-shadow:var(--ring)}
+body.t-glass .cal .cal-strip a.today b{border-radius:6px;box-shadow:none}
+/* Class day: the head is a plain page head with the class colour as a bar, not a tinted band. */
+body.t-glass .xcd-card{background:var(--surface);border-color:var(--line);box-shadow:inset 3px 0 0 var(--c);border-radius:var(--rad-box)}
+body.t-glass .xcd-ic{background:var(--ct);box-shadow:none;border-radius:var(--rad-box)}
+/* Facts read as a page's properties: white cells, hairlines, grey labels. */
+body.t-glass .facts>div{background:var(--surface);border-color:var(--line);box-shadow:none;border-radius:var(--rad-box)}
+body.t-glass .facts dt{color:var(--ink-3);font-weight:500}
+
+/* Search: a quiet grey field in the header on every staff page, like Notion's search row. The calendar's sidebar search steps aside so there is one way in. */
+body.t-glass .kbar{display:flex;align-items:center;gap:8px;flex:0 1 240px;min-width:0;height:30px;padding:0 6px 0 10px;border-radius:var(--rad-ctl);border:1px solid var(--line);background:var(--wash);
+  color:var(--ink-3);font-size:13px;font-weight:400;text-decoration:none;white-space:nowrap;transition:background-color .12s,color .12s}
+body.t-glass .kbar:hover{background:var(--wash-2);color:var(--ink-2)}
+body.t-glass .kbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+body.t-glass .kbar kbd{font:500 11px/1 var(--ui);padding:3px 6px;border-radius:4px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-3)}
+body.t-glass:has(#kbar) .cal .cs-search{display:none}
+
+/* ================= PART 3 · GLASS ================= */
+body.t-glass{
+  --ink:#0E2B53;--ink-2:#2E4A70;--ink-3:#4F6582;--ink-4:#4F6582;--mute:#4F6582;--royal:#002366;--royal-2:#0E2B53;--sky:#4F6582;
+  --line:rgba(0,35,102,.09);--line-2:rgba(0,35,102,.15);--line-3:rgba(0,35,102,.3);
+  --wash:rgba(255,255,255,.55);--wash-2:rgba(0,35,102,.06);--wash-3:rgba(0,35,102,.1);--tint:rgba(255,255,255,.5);--tint-2:rgba(0,35,102,.05);
+  --side-1:rgba(255,255,255,.4);--side-2:rgba(255,255,255,.4);--hover:rgba(0,35,102,.06);--press:rgba(0,35,102,.11);--row-hover:rgba(0,35,102,.03);
+  --blue:#2F6FDB;--blue-fill:#002366;--blue-fill-h:#0A2F7A;--focus:#2F6FDB;
+  --btn-1:#002366;--btn-2:#002366;--btn-1h:#0A2F7A;--btn-2h:#0A2F7A;--btn-ink:#F0BE52;
+  --gold:#F0BE52;--gold-ink:#846018;--gold-hi:#FCEFC9;
+  --head-bg:rgba(255,255,255,.55);--head-ink:#0E2B53;--head-ink-2:#2E4A70;--head-ink-3:#4F6582;--head-line:rgba(255,255,255,.8);--head-focus:#2F6FDB;
+  --rad-ctl:8px;--rad-field:8px;--rad-box:12px;--rad-pop:14px;--rad-s:8px;--rad-m:12px;--rad-l:14px;
+  --shadow:0 0 0 1px rgba(255,255,255,.7),0 18px 44px -18px rgba(0,35,102,.35);--shadow-s:0 0 0 1px rgba(0,35,102,.06),0 3px 10px -4px rgba(0,35,102,.18);
+  --thm-bg:#FFFFFF;--thm-ink:#0E2B53;--thm-ink-2:#4F6582;--thm-on:#002366;
+  background:radial-gradient(60% 55% at 8% 0%,rgba(0,35,102,.13),transparent 70%),radial-gradient(50% 50% at 100% 100%,rgba(240,190,82,.22),transparent 70%),linear-gradient(160deg,#E6EEFA,#F6F8FD 45%,#DCE6F6) fixed;
+}
+body.t-glass .cal,body.t-glass .cal-page,body.t-glass .cal-pal,body.t-glass .cal-scrim{
+  --royal:#002366;--gold:#F0BE52;--gold-ink:#846018;--ink:#0E2B53;--ink-2:#2E4A70;--ink-3:#4F6582;--ink-4:#4F6582;
+  --line:rgba(0,35,102,.09);--line-2:rgba(0,35,102,.15);--line-3:rgba(0,35,102,.3);
+  --wash:rgba(255,255,255,.55);--wash-2:rgba(0,35,102,.06);--wash-3:rgba(0,35,102,.1);--hover:rgba(0,35,102,.06);
+  --now:#F0BE52;--now-ink:#846018;--on-now:#002366;--blue:#2F6FDB;--blue-fill:#002366;--blue-fill-h:#0A2F7A;
+  --bad:#E5484D;--bad-ink:#9B1C22;--bad-tint:#FDE3E4;--kb-gold-bg:#F0BE52;--kb-gold-ink:#002366;--kb-off-bg:rgba(0,35,102,.08);--kb-off-ink:#4F6582;
+  --e-test:#2F8FE0;--wg-test:#2F8FE0;--wg-test-ink:#0E2B53;--test-tint:rgba(47,143,224,.14);
+}
+body.t-glass header.top{background:rgba(255,255,255,.55);backdrop-filter:blur(20px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.8)}
+body.t-glass .cal .cs{background:rgba(255,255,255,.38);backdrop-filter:blur(20px);border-right:1px solid rgba(255,255,255,.75)}
+body.t-glass .cal,body.t-glass .cal .cm{background:transparent}
+body.t-glass .cal :is(.cb,.cs-search,.todo-row){background:rgba(255,255,255,.65);border-color:rgba(255,255,255,.9)}
+body.t-glass .cal .cal-views{background:rgba(0,35,102,.06);border-color:transparent}
+body.t-glass .cal .cal-views a.on{background:rgba(255,255,255,.9);color:#0E2B53;box-shadow:0 2px 8px -2px rgba(0,35,102,.18)}
+body.t-glass :is(.cal,.cal-page) .cb.pri{background:#002366;color:#F0BE52}
+body.t-glass :is(.cal,.cal-page) .cb.pri:hover{background:#0A2F7A}
+body.t-glass .cal .dh.today b{background:#F0BE52;color:#002366;border-radius:7px}
+body.t-glass .cal .dh.today .wd{color:#846018}
+body.t-glass .cal .cal-sheet{background:rgba(255,255,255,.82);backdrop-filter:blur(26px) saturate(160%);border-left:1px solid rgba(255,255,255,.95);box-shadow:-18px 0 50px -24px rgba(0,35,102,.4)}
+/* One colour per kind of class (edge c, fill d, words bk), all words navy. Violet and indigo turn blue: no purple. */
+body.t-glass :is(.cal,.cal-page,.cal-pal) :is(.c-blue,.c-sky,.c-violet,.c-indigo){--c:#3478E5;--d:#DCE8FB;--bk:#0E2B53;--e:#3478E5;--k:#0E2B53;--t1:#DCE8FB;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page,.cal-pal) :is(.c-teal,.c-leaf){--c:#12A594;--d:#D5F1EC;--bk:#0E2B53;--e:#12A594;--k:#0E2B53;--t1:#D5F1EC;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page,.cal-pal) .c-tangerine{--c:#F07F3C;--d:#FDE4D4;--bk:#0E2B53;--e:#F07F3C;--k:#0E2B53;--t1:#FDE4D4;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page,.cal-pal) :is(.c-rose,.c-plum){--c:#E0529A;--d:#FADDEB;--bk:#0E2B53;--e:#E0529A;--k:#0E2B53;--t1:#FADDEB;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page,.cal-pal) .c-amber{--c:#E3A92B;--d:#FBEFCF;--bk:#0E2B53;--e:#E3A92B;--k:#0E2B53;--t1:#FBEFCF;--g:#0E2B53}
+body.t-glass :is(.cal,.cal-page,.cal-pal) .c-navy{--c:#6F86A6;--d:#E1E7EF;--bk:#0E2B53;--e:#6F86A6;--k:#0E2B53;--t1:#E1E7EF;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page,.cal-pal) .c-slate{--c:#8A9BB3;--d:#E6EBF2;--bk:#0E2B53;--e:#8A9BB3;--k:#0E2B53;--t1:#E6EBF2;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page) .k-test{--c:#2F8FE0;--d:#DDEEFC;--bk:#0E2B53;--g:#FFFFFF}
+body.t-glass :is(.cal,.cal-page) .is-off{--c:#9FB0C7;--bk:#7A8BA3;--e:#9FB0C7;--k:#7A8BA3}
+/* Frosted lessons: a tint of the class colour over see-through white, a white edge, a soft shadow of the colour. */
+body.t-glass :is(.cal,.cal-page) .wg{--bg:linear-gradient(150deg,color-mix(in srgb,var(--c) 30%,rgba(255,255,255,.7)),color-mix(in srgb,var(--c) 10%,rgba(255,255,255,.55)) 75%);
+  --bg-past:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.4));--bg-solid:var(--d);
+  --ring:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 1px 0 rgba(255,255,255,.95),0 10px 22px -14px color-mix(in srgb,var(--c) 85%,transparent);
+  --chip-bg:var(--d);--ic-fg:var(--bk)}
+body.t-glass .cal :is(.bd,.bd-cards) .bd-t .ev{backdrop-filter:blur(14px) saturate(150%);border-radius:12px}
+body.t-glass .cal :is(.bd,.bd-cards) .bd-t .ev.past{filter:saturate(.45);opacity:.72}
+body.t-glass .cal :is(.bd,.bd-cards) .bd-t .ev.now{box-shadow:0 0 0 1.5px #F0BE52,0 10px 26px -10px rgba(227,169,43,.75),inset 0 1px 0 rgba(255,255,255,.9)}
+body.t-glass .cal :is(.bd,.bd-cards) .bd-t .ev.now::before{background:rgba(240,190,82,.14)}
+body.t-glass .cal :is(.bd,.bd-cards) .bd-t .ev.now .bt-pg{background:linear-gradient(90deg,#F0BE52,#E3A62B)}
+body.t-glass .cal :is(.bd,.bd-cards) .bd-t .ev.clash{box-shadow:0 0 0 1.5px #E5484D,0 10px 22px -12px rgba(229,72,77,.6)}
+body.t-glass .cal :is(.bd,.bd-cards) .bd-t .ev.k-test{background:rgba(255,255,255,.5);border:1.5px dashed rgba(47,143,224,.7);box-shadow:none}
+body.t-glass .cal .bd-t .kb.clash{background:#E5484D;color:#FFFFFF}
+body.t-glass .cal .bd-t .bt-av{box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+body.t-glass .cal .bd-t .bt-st i.o{background:rgba(255,255,255,.75)}
+/* Time blocks: frosted like the lessons; gold while the slot is on. No row lines on the glass board. */
+body.t-glass .cal .bd{--tb-bg:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.38));
+  --tb-ring:0 0 0 1px rgba(255,255,255,.85),0 6px 18px -10px rgba(14,43,83,.22);--tb-fill:#8A9BB3;--tb-track:rgba(14,43,83,.10);
+  --tb-now-bg:linear-gradient(180deg,#FFF5D9,#FBE7B4);--tb-now-ring:0 0 0 1.5px #F0BE52,0 10px 24px -12px rgba(227,169,43,.8);
+  --tb-now-fill:#E3A62B;--tb-now-ink:#846018}
+body.t-glass .cal .bd-tb{backdrop-filter:blur(14px) saturate(150%);border-radius:14px}
+body.t-glass .cal .bd-p .bd-g,body.t-glass .cal .bd-p .bd-c{border-top-color:transparent}
+body.t-glass .cal .bd-p .bd-g{padding:5px 8px 5px 2px}
+/* Phones: the menu bar sits fixed at the bottom inside the header, and a blur on the header would pin it to the
+   header instead of the screen. So the phone header is plain see-through white. */
+@media(max-width:760px){
+  body.t-glass header.top{backdrop-filter:none;background:rgba(255,255,255,.9)}
+  body.t-glass header.top nav{backdrop-filter:blur(20px) saturate(150%);background:rgba(255,255,255,.7)}
+}

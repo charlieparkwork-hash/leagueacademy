@@ -31,7 +31,7 @@
   /* Start pages (sparkportal.kr's layout): League's soft blue blend behind frosted, see-through cards. */
   --sp-bg-1:#E9F0FB;--sp-bg-2:#F7F9FD;--sp-bg-3:#DFE8F7;--sp-glow-1:rgba(0,35,102,.11);--sp-glow-2:rgba(240,190,82,.16);
   --sp-card:rgba(255,255,255,.42);--sp-card-hover:rgba(255,255,255,.6);--sp-card-line:rgba(255,255,255,.78);--sp-card-edge:rgba(0,35,102,.07);--sp-shadow:rgba(0,35,102,.07);
-  --sp-ink:#0E2B53;--sp-muted:#566B84;--sp-rule:rgba(0,35,102,.14);
+  --sp-panel:#fff;--sp-ink:#0E2B53;--sp-muted:#566B84;--sp-rule:rgba(0,35,102,.14);
   --head-bg:#fff;--head-ink:var(--royal);--head-ink-2:var(--ink-2);--head-ink-3:var(--ink-3);--head-line:var(--line);--head-focus:var(--gold);
   --head-h:52px;--h:32px;--fh:34px;
   --ko:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR";
