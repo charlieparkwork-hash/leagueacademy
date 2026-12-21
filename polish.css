@@ -102,3 +102,41 @@
 .ch.prep{background:linear-gradient(180deg,#E3EAF2 0%,#D5DEE8 100%)}
 @media(max-width:1000px){.lad{align-items:stretch}.lad-goal b br{display:none}.lad-goal b::after{content:""}.lad-goal b{white-space:nowrap}}
 @media(max-width:1000px){.lad-goal .sr{position:static;width:auto;height:auto;clip-path:none}}
+.rmb{margin-top:clamp(2rem,4vw,3rem);display:flex;flex-direction:column;gap:1rem}
+.rmb-s{border:1px solid var(--silver);border-left:4px solid var(--gold);background:linear-gradient(180deg,#FFFFFF 0%,#F6F8FB 100%);box-shadow:0 12px 28px -20px rgba(0,35,102,.35)}
+.rmb-s header{display:flex;align-items:baseline;gap:0.75rem;padding:1rem 1.5rem;border-bottom:1px solid var(--silver);background:linear-gradient(90deg,#EAF0F6 0%,rgba(234,240,246,0) 70%)}
+.rmb-s header b{font:800 1.5rem/1 var(--body);color:var(--royal)}
+.rmb-s header small{font:600 .875rem/1 var(--body);color:var(--muted)}
+.rmb-s header em{margin-left:auto;font:italic 600 1.125rem/1 var(--serif);color:var(--royal)}
+.rmb-s dl{display:grid;grid-template-columns:1fr 1.4fr 1.6fr;margin:0}
+.rmb-s dl div{padding:1rem 1.5rem 1.125rem}
+.rmb-s dl div+div{border-left:1px solid var(--silver)}
+.rmb-s dt{font:700 .75rem/1 var(--body);letter-spacing:.04em;color:var(--muted);margin-bottom:.5rem}
+.rmb-s dd{margin:0;font:500 .9375rem/1.5 var(--body);color:var(--text)}
+.rmb-s dd b{color:var(--royal);font-weight:800}
+.rmb-s dd span{display:flex;align-items:center;gap:.5rem}
+.rmb-s dd span::before{content:"";flex:none;width:.5625rem;height:.5625rem;background:var(--lv)}
+.rmb-core{margin-top:1.5rem;padding:clamp(1.5rem,3vw,2.25rem);background:linear-gradient(180deg,#F3F6FA,#EAF0F6);border:1px solid var(--silver);text-align:center}
+.rmb-core mark{background:linear-gradient(transparent 62%,rgba(240,190,82,.55) 62%);color:inherit}.rmb-core mark{background:linear-gradient(transparent 62%,rgba(240,190,82,.55) 62%);color:inherit}.rmb-core h3{font:800 clamp(1.375rem,2.4vw,1.75rem)/1.3 var(--body);color:var(--royal);margin-top:.5rem}
+.rmb-core .lab{justify-content:center}
+.rmb-core ul{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:.625rem;align-items:stretch}
+.rmb-core li{background:#fff;border:1px solid var(--silver);padding:1rem .75rem;display:flex;flex-direction:column;gap:.375rem}
+.rmb-core li b{font:700 1.0625rem/1.2 var(--body);color:var(--royal)}
+.rmb-core li span{font:500 .8125rem/1.45 var(--body);color:var(--text)}
+.rmb-core li.c{background:linear-gradient(180deg,#F6D27E,#F0BE52);border-color:#E3AC3C;transform:scale(1.04)}
+@media(max-width:1000px){.rmb-s dl{grid-template-columns:1fr}.rmb-s dl div+div{border-left:0;border-top:1px solid var(--silver)}.rmb-s header{flex-wrap:wrap}.rmb-s header em{margin-left:0;width:100%}.rmb-core ul{grid-template-columns:1fr 1fr}.rmb-core li.c{grid-column:1/-1;order:-1;transform:none}}
+/* League Core widgets: small, friendly tiles with a soft tint and a round icon */
+.rmb-core{position:relative;overflow:hidden}
+.rmb-core ul{gap:0.875rem;position:relative}
+.rmb-core ul::before{content:"";position:absolute;left:8%;right:8%;top:2.1rem;border-top:2px dotted var(--dusty);z-index:0}
+.rmb-core li{position:relative;z-index:1;align-items:center;text-align:center;gap:0.5rem;padding:1.25rem 0.875rem 1.125rem;border-radius:1rem;border:1px solid rgba(165,185,205,.55);
+ background:linear-gradient(180deg,#FFFFFF 0%,var(--tint) 100%);box-shadow:0 10px 22px -16px rgba(0,35,102,.35);transition:transform .25s ease,box-shadow .25s ease}
+.rmb-core li:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 28px -16px rgba(0,35,102,.45)}
+.rmb-ic{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--tint),0 6px 14px -6px rgba(0,35,102,.35)}
+.rmb-ic svg{width:1.375rem;height:1.375rem;fill:none;stroke:var(--ic);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rmb-core li.c{background:linear-gradient(180deg,#FBE3A8 0%,#F6D27E 55%,#F0BE52 100%);border-color:rgba(227,172,60,.6);transform:translateY(-6px);box-shadow:0 18px 30px -16px rgba(132,96,24,.5)}
+.rmb-core li.c:hover{transform:translateY(-9px) rotate(.6deg)}
+.rmb-core li.c .rmb-ic{box-shadow:0 0 0 4px rgba(255,255,255,.55),0 6px 14px -6px rgba(132,96,24,.5)}
+.rmb-core li.c span{color:#5A4110}
+@media(max-width:1000px){.rmb-core ul::before{display:none}.rmb-core li.c{transform:none}}
+@media(prefers-reduced-motion:reduce){.rmb-core li{transition:none}}
