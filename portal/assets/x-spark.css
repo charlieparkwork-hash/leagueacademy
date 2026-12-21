@@ -1,42 +1,58 @@
 /* Start pages: the sign-in role cards and the staff start page (three widgets). A copy of sparkportal.kr's entry page
    (Charlie, 21 Dec 2026): same layout, sizes and type; only the background is League's, and the cards are see-through
    so they blend into it. Always the light look, whatever staff theme is picked. Colours come from tokens.css (--sp-*). */
-body.bare:has(.sp-home){background:linear-gradient(160deg,var(--sp-bg-1) 0%,var(--sp-bg-2) 48%,var(--sp-bg-3) 100%) fixed;
+html body:has(.sp-home){background:linear-gradient(160deg,var(--sp-bg-1) 0%,var(--sp-bg-2) 48%,var(--sp-bg-3) 100%) fixed;
   background-image:radial-gradient(900px 520px at 8% -10%,var(--sp-glow-1),transparent 70%),radial-gradient(760px 460px at 100% 110%,var(--sp-glow-2),transparent 70%),linear-gradient(160deg,var(--sp-bg-1) 0%,var(--sp-bg-2) 48%,var(--sp-bg-3) 100%)}
-.start.sp-home{max-width:1320px;padding:32px 48px 24px;color:var(--sp-ink);font-family:var(--ui)}
-.sp-home .topbar{min-height:70px;align-items:center;border-image:none;padding:0}
-.sp-home .sp-brand{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin:0;line-height:1}
-.sp-home .sp-logo{display:block;width:155px;height:auto}
-.sp-home .sp-label{display:block;margin-left:13px;padding-left:18px;border-left:1px solid var(--sp-rule);font:500 14px/1.3 var(--ui);color:var(--sp-muted)}
-.sp-home .center{padding:48px 0}
-.sp-home .sign-wrap{max-width:none;gap:24px}
-.sp-home .doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:23px;max-width:none}
-.sp-home .door{min-height:425px;padding:16px 26px 30px;border-radius:16px;border:1px solid var(--sp-card-line);
+body .start.sp-home{max-width:1320px;padding:32px 48px 24px;color:var(--sp-ink);font-family:var(--ui)}
+body .start.sp-home .topbar{min-height:70px;align-items:center;border-image:none;padding:0}
+body .start.sp-home .sp-brand{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin:0;line-height:1}
+body .start.sp-home .sp-logo{display:block;width:155px;height:auto}
+body .start.sp-home .sp-label{display:block;margin-left:13px;padding-left:18px;border-left:1px solid var(--sp-rule);font:500 14px/1.3 var(--ui);color:var(--sp-muted)}
+body .start.sp-home .center{padding:48px 0}
+body .start.sp-home .sign-wrap{max-width:none;gap:24px}
+body .start.sp-home .doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:23px;max-width:none}
+body .start.sp-home .door{min-height:425px;padding:16px 26px 30px;border-radius:16px;border:1px solid var(--sp-card-line);
   background:var(--sp-card);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
   box-shadow:0 6px 22px 0 var(--sp-shadow),inset 0 0 0 1px var(--sp-card-edge);color:var(--sp-ink);overflow:hidden;text-align:center;
   transition:transform .25s cubic-bezier(.2,.9,.3,1),background .2s,box-shadow .25s,opacity .5s}
-.sp-home .door:hover,.sp-home .door:focus-visible{transform:translateY(-3px);background:var(--sp-card-hover);border-color:var(--sp-card-line);box-shadow:0 14px 34px -8px var(--sp-shadow),inset 0 0 0 1px var(--sp-card-edge)}
-.sp-home .door img{max-width:270px;height:234px;mix-blend-mode:normal}
-.sp-home .door:hover img,.sp-home .door:focus-visible img{transform:none}
-.sp-home .door strong{font:750 35px/1.1 var(--ui);letter-spacing:-1.3px;margin:3px 0 9px;color:var(--sp-ink)}
-.sp-home .door .edge,.sp-home .door small{display:none}
+body .start.sp-home .door:hover,body .start.sp-home .door:focus-visible{transform:translateY(-3px);background:var(--sp-card-hover);border-color:var(--sp-card-line);box-shadow:0 14px 34px -8px var(--sp-shadow),inset 0 0 0 1px var(--sp-card-edge)}
+body .start.sp-home .door img{max-width:270px;height:234px;mix-blend-mode:normal}
+body .start.sp-home .door:hover img,body .start.sp-home .door:focus-visible img{transform:none}
+body .start.sp-home .door strong{font:750 35px/1.1 var(--ui);letter-spacing:-1.3px;margin:3px 0 9px;color:var(--sp-ink)}
+body .start.sp-home .door .edge,body .start.sp-home .door small{display:none}
 @media(max-width:760px){
-  .start.sp-home{padding:22px 22px 28px}
-  .sp-home .topbar{min-height:44px}
-  .sp-home .sp-logo{width:122px}
-  .sp-home .sp-label{display:none}
-  .sp-home .center{padding:28px 0;align-items:center}
-  .sp-home .doors{grid-template-columns:1fr;gap:16px}
-  .sp-home .door{display:grid;grid-template-columns:110px 1fr;column-gap:18px;min-height:163px;padding:18px 20px;align-content:center;justify-items:start;text-align:left}
-  .sp-home .door img{width:110px;height:125px}
-  .sp-home .door strong{font-size:27px;margin:0}
+  body .start.sp-home{padding:22px 22px 28px}
+  body .start.sp-home .topbar{min-height:44px}
+  body .start.sp-home .sp-logo{width:122px}
+  body .start.sp-home .sp-label{display:none}
+  body .start.sp-home .center{padding:28px 0;align-items:center}
+  body .start.sp-home .doors{grid-template-columns:1fr;gap:16px}
+  body .start.sp-home .door{display:grid;grid-template-columns:110px 1fr;column-gap:18px;min-height:163px;padding:18px 20px;align-content:center;justify-items:start;text-align:left}
+  body .start.sp-home .door img{width:110px;height:125px}
+  body .start.sp-home .door strong{font-size:27px;margin:0}
 }
 /* The sign-in page's cards before a pick: the same size as the start page's (the sign-in file's own sizes are for after a pick). */
-.sp-home .sign-wrap{max-width:none;width:100%}
-.sp-home:not(.picked) .doors.pick .door{min-height:425px;color:var(--sp-ink)}
-.sp-home .doors.pick .door.on{border-color:var(--sp-card-line);background:var(--sp-card-hover);box-shadow:0 0 0 2px var(--sp-ink),0 14px 34px -8px var(--sp-shadow)}
+body .start.sp-home .sign-wrap{max-width:none;width:100%}
+body .start.sp-home:not(.picked) .doors.pick .door{min-height:425px;color:var(--sp-ink)}
+body .start.sp-home .doors.pick .door.on{border-color:var(--sp-card-line);background:var(--sp-card-hover);box-shadow:0 0 0 2px var(--sp-ink),0 14px 34px -8px var(--sp-shadow)}
 @media(max-width:760px){
-  .sp-home:not(.picked) .doors.pick .door{grid-template-columns:110px 1fr;grid-template-rows:auto;min-height:163px}
-  .sp-home:not(.picked) .doors.pick .door img{grid-row:auto;width:110px;height:125px}
-  .sp-home:not(.picked) .doors.pick .door strong{align-self:center}
+  body .start.sp-home:not(.picked) .doors.pick .door{grid-template-columns:110px 1fr;grid-template-rows:auto;min-height:163px}
+  body .start.sp-home:not(.picked) .doors.pick .door img{grid-row:auto;width:110px;height:125px}
+  body .start.sp-home:not(.picked) .doors.pick .door strong{align-self:center}
 }
+
+/* Staff themes dress the old start page (door glows, serif names, edges): none of that here. */
+body .start.sp-home .door::before,body .start.sp-home .door::after,body .start.sp-home .door strong::before{display:none}
+body .start.sp-home .sp-logo.on-dark{display:none}
+/* Appearance (as on sparkportal.kr): one button that opens a small panel with the colour theme list. */
+.sp-appear{position:relative;flex:none;margin:0;font:500 13px/1.4 var(--ui);color:var(--sp-ink)}
+.sp-appear>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 12px;border:1px solid var(--sp-rule);border-radius:10px;background:var(--sp-card-hover);color:var(--sp-ink);cursor:pointer;list-style:none;white-space:nowrap;font-weight:600}
+.sp-appear>summary::-webkit-details-marker{display:none}
+.sp-appear>summary::before{content:"";width:13px;height:13px;flex:none;border:1px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.sp-appear[open]>summary,.sp-appear>summary:hover{border-color:var(--sp-muted)}
+.sp-appear-panel{position:absolute;z-index:100;right:0;top:calc(100% + 8px);width:258px;max-width:calc(100vw - 32px);padding:16px;border:1px solid var(--sp-rule);border-radius:16px;background:var(--panel,var(--surface));color:var(--ink);box-shadow:var(--shadow);text-align:left}
+.sp-appear-panel label{display:block;margin:0 0 8px;font:600 13px/1.4 var(--ui);color:var(--ink)}
+.sp-appear-panel select{width:100%;min-height:44px;margin:0;font:500 14px/1.2 var(--ui)}
+header.top .sp-appear>summary{min-height:36px;padding:6px 11px;background:none;color:var(--head-ink,var(--ink));border-color:var(--line-2)}
+.start .acts{align-items:center;gap:10px}
+@media(max-width:760px){header.top .sp-appear>summary{font-size:0;gap:0;padding:6px 9px}header.top .sp-appear>summary::before{width:15px;height:15px}}

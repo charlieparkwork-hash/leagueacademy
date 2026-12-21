@@ -1,3 +1,5 @@
+/* League portal click-through prototype: made-up data, nothing saves. */
+window.PROTO_CFG={"homes":{"teacher":{"en":"teacher.en.teach.html"},"admin":{"en":"admin.en.admin.html"},"parent":{"en":"parent.en.p.html"}},"lang":"en","splash":{"shine":{"html":"\u003cbutton type=\"button\" class=\"splash a-shine\" id=\"splash\" aria-label=\"League Academy\">\u003cspan class=\"mark\">\u003cspan class=\"lg\">\u003cimg src=\"assets/logo-gold.png\" alt=\"\">\u003ci class=\"sheen\">\u003c/i>\u003c/span>\u003ci class=\"bar\">\u003cb>\u003c/b>\u003c/i>\u003c/span>\u003c/button>\n  ","js":"(function(){var s=document.getElementById('splash'),b=document.body;if(!s)return;b.classList.add('has-splash');\n  var t=setTimeout(go,1650);\n  function go(){clearTimeout(t);if(s.classList.contains('out'))return;s.classList.add('out');b.classList.add('ready');document.removeEventListener('keydown',go);setTimeout(done,600)}\n  function done(){if(s.parentNode)s.parentNode.removeChild(s);var m=document.querySelector('main');if(m){m.setAttribute('tabindex','-1');m.focus({preventScroll:true})}}\n  s.addEventListener('click',go);document.addEventListener('keydown',go);\n  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){clearTimeout(t);t=setTimeout(go,600)}\n  if(history.replaceState)history.replaceState(null,'',location.pathname+location.search.replace(/[?&]hello=1/,'').replace(/^&/,'?'))})();"},"rise":{"html":"\u003cbutton type=\"button\" class=\"splash a-rise\" id=\"splash\" aria-label=\"League Academy\">\u003cspan class=\"mark\">\u003cimg class=\"crest\" src=\"assets/crest-gold.png\" alt=\"\">\u003ci class=\"rule\">\u003c/i>\u003cspan class=\"wm\">\u003cimg src=\"assets/wordmark-gold.png\" alt=\"\">\u003c/span>\u003c/span>\u003c/button>\n  ","js":"(function(){var s=document.getElementById('splash'),b=document.body;if(!s)return;b.classList.add('has-splash');\n  var t=setTimeout(go,1600);\n  function go(){clearTimeout(t);if(s.classList.contains('out'))return;s.classList.add('out');b.classList.add('ready');document.removeEventListener('keydown',go);setTimeout(done,600)}\n  function done(){if(s.parentNode)s.parentNode.removeChild(s);var m=document.querySelector('main');if(m){m.setAttribute('tabindex','-1');m.focus({preventScroll:true})}}\n  s.addEventListener('click',go);document.addEventListener('keydown',go);\n  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){clearTimeout(t);t=setTimeout(go,600)}\n  if(history.replaceState)history.replaceState(null,'',location.pathname+location.search.replace(/[?&]hello=1/,'').replace(/^&/,'?'))})();"},"doors":{"html":"\u003cbutton type=\"button\" class=\"splash a-doors\" id=\"splash\" aria-label=\"League Academy\">\u003cspan class=\"door-l\">\u003cspan class=\"dl-logo\">\u003c/span>\u003c/span>\u003cspan class=\"door-r\">\u003cspan class=\"dl-logo\">\u003c/span>\u003c/span>\u003c/button>\n  ","js":"(function(){var s=document.getElementById('splash'),b=document.body;if(!s)return;b.classList.add('has-splash');\n  var t=setTimeout(go,1250);\n  function go(){clearTimeout(t);if(s.classList.contains('out'))return;s.classList.add('out');b.classList.add('ready');document.removeEventListener('keydown',go);setTimeout(done,850)}\n  function done(){if(s.parentNode)s.parentNode.removeChild(s);var m=document.querySelector('main');if(m){m.setAttribute('tabindex','-1');m.focus({preventScroll:true})}}\n  s.addEventListener('click',go);document.addEventListener('keydown',go);\n  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){clearTimeout(t);t=setTimeout(go,600)}\n  if(history.replaceState)history.replaceState(null,'',location.pathname+location.search.replace(/[?&]hello=1/,'').replace(/^&/,'?'))})();"}},"looks":["pop","notion"],"bar":[{"key":"notion","ko":"노션","en":"Notion"}],"start":"notion","anims":["shine","rise","doors"]};
 /* Runs in every page of the static prototype. window.PROTO_CFG (homes, opening animations) is written above by the exporter;
    window.__P (this page: role, lang, look, other-language file) is set inline in the page's <head>. */
 (function () {
@@ -114,6 +116,7 @@
       el.classList.add('t-' + look);
     });
     // The page's own theme switcher shows the same choice.
+    [].forEach.call(document.querySelectorAll('.sp-appear select'), function (s) { s.value = look; });
     [].forEach.call(document.querySelectorAll('.thm-o'), function (o) {
       var on = o.value === look; o.setAttribute('aria-pressed', on ? 'true' : 'false');
       var sw = on && o.querySelector('.thm-sw');
@@ -152,7 +155,7 @@
   var bar;
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
   function buildBar() {
-    if (P.landing) return; // the start page is only the three cards (Charlie: "remove the ai fluff"); the bar shows once inside
+    return; // no prototype bar (Charlie, 21 Dec 2026: "i don't like the bottom prototype bar"): the look is picked under Appearance at the top, the logo leads back
     var roles = [['teacher', '선생님', 'Teacher'], ['admin', '관리자', 'Admin'], ['parent', '학부모', 'Parent']];
     var html = '<button type="button" class="pb-tab" aria-expanded="false" aria-controls="pb-panel"><i aria-hidden="true"></i>Prototype</button>'
       + '<div class="pb-panel" id="pb-panel"><b class="pb-title">Prototype</b>'
@@ -241,6 +244,13 @@
     if (t.form) fakeSubmit(t.form, e);
   });
 
+  // Appearance's colour theme list changes the prototype's theme in place (nothing is saved anywhere).
+  document.addEventListener('change', function (e) {
+    var s = e.target;
+    if (!s || !s.closest || !s.closest('.sp-appear') || s.name !== 'theme') return;
+    e.stopPropagation();
+    if (BAR.some(function (t) { return t.key === s.value; })) applyLook(s.value, false);
+  }, true);
   // The page's own theme switcher changes the prototype's theme (nothing is saved anywhere).
   document.addEventListener('click', function (e) {
     var o = e.target.closest && e.target.closest('.thm-o');
@@ -249,6 +259,8 @@
     if (BAR.some(function (t) { return t.key === o.value; })) applyLook(o.value, true);
   }, true);
 
+  // One look only (PROTO_THEMES): nothing to pick, so Appearance hides.
+  if (BAR.length < 2) document.documentElement.classList.add('pl-one');
   // ---------- start ----------
   window.PROTO = {
     // Right after <body> opens: the chosen look before anything paints, and the opening animation when coming in from the start page.
