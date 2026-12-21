@@ -1,0 +1,184 @@
+/* =====================================================================
+   League portal · "Notion" theme (body.t-notion; a staff theme from src/themes.js)
+   A white page, warm-grey sidebar and hover fills, near-black warm ink with two grey levels, hairlines at about a
+   tenth of the ink, small radii, almost no shadows (only popovers and the side peek), Inter. Colour is a label:
+   ten named colours, each a soft fill with dark words of the same hue (classes, programs, states, tags).
+   Blue is focus, selection and the main button; red is today and now. The League lockup and the class colours
+   are the only League things; nothing of Notion's own (logo, name, artwork) is used.
+
+   PART 1 is the theme: token values. PART 2 is the short list of shapes the switches do not cover.
+   Every text pair below is measured in test/themes.test.js (WCAG AA, 4.5:1).
+   ===================================================================== */
+
+/* ================= PART 1 · TOKENS ================= */
+body.t-notion{
+  color-scheme:light;
+  --ink:#37352F;--ink-2:#55534E;--ink-3:#62615C;--ink-4:#62615C;--mute:#62615C;
+  --royal:#37352F;--royal-2:#37352F;--sky:#62615C;
+  --line:rgba(55,53,47,.09);--line-2:rgba(55,53,47,.16);--line-3:rgba(55,53,47,.32);
+  --surface:#FFFFFF;--surface-2:#FFFFFF;--panel:#FFFFFF;--panel-line:transparent;--panel-shadow:none;
+  --wash:#F7F7F5;--wash-2:#F1F1EF;--wash-3:#E9E9E7;--tint:#F7F7F5;--tint-2:#F1F1EF;--side-1:#F7F7F5;--side-2:#F7F7F5;
+  --hover:rgba(55,53,47,.06);--press:rgba(55,53,47,.11);--row-hover:rgba(55,53,47,.03);
+  /* accent: blue for focus / selection / the main button; the quiet "current" underline is ink */
+  --blue:#2383E2;--blue-fill:#0075DE;--blue-fill-h:#0064BF;--focus:#2383E2;--accent-line:transparent;
+  --gold:#37352F;--gold-ink:#7A4E0B;--gold-hi:#FDECC8;
+  --btn-1:var(--blue-fill);--btn-2:var(--blue-fill);--btn-1h:var(--blue-fill-h);--btn-2h:var(--blue-fill-h);--btn-ink:#FFFFFF;--btn-line:transparent;--btn-glow:transparent;
+  --stripe:linear-gradient(90deg,#2383E2,#2383E2);
+  /* the named colours: strong (edge / dot), ink (words), tint = t2 (one flat fill) */
+  --regular:#448361;--regular-ink:#1C3829;--regular-tint:#DBEDDB;--regular-t2:#DBEDDB;
+  --prep:#337EA9;--prep-ink:#183347;--prep-tint:#D3E5EF;--prep-t2:#D3E5EF;
+  --speech:#C14C8A;--speech-ink:#4C2337;--speech-tint:#F5E0E9;--speech-t2:#F5E0E9;
+  --abroad:#CB912F;--abroad-ink:#402C1B;--abroad-tint:#FDECC8;--abroad-t2:#FDECC8;
+  --test:#D9730D;--test-ink:#49290E;--test-tint:#FADEC9;--test-t2:#FADEC9;
+  --grey:#91918E;--grey-ink:#32302C;--grey-tint:#E3E2E0;--grey-t2:#E3E2E0;
+  --ok:#448361;--ok-ink:#1C3829;--ok-tint:#DBEDDB;--ok-t2:#DBEDDB;--green:#1C3829;
+  --warn:#CB912F;--warn-ink:#402C1B;--warn-tint:#FDECC8;--warn-t2:#FDECC8;
+  --bad:#D44C47;--bad-ink:#5D1715;--bad-tint:#FFE2DD;--bad-t2:#FFE2DD;--red:#B3352F;--neg-ink:#B3352F;
+  /* tones: washes, rings and shadows are mixed from these */
+  --tone-ink:#0F0F0F;--tone-gold:#2383E2;--tone-goldink:#37352F;--tone-bad:#D44C47;--tone-err:#D44C47;--tone-wash:#F7F7F5;--tone-scrim:#0F0F0F;
+  --tone-prep:#FFFFFF;--tone-speech:#FFFFFF;--tone-regular:#FFFFFF;--tone-ring:#0F0F0F;--tone-ring-2:#0F0F0F;
+  /* header */
+  --head-bg:#FFFFFF;--head-ink:#37352F;--head-ink-2:#55534E;--head-ink-3:#62615C;--head-line:rgba(55,53,47,.09);--head-focus:#2383E2;
+  /* shape switches */
+  --rad-ctl:6px;--rad-field:6px;--rad-box:8px;--rad-chip:4px;--rad-pop:8px;
+  --rad-xs:3px;--rad-s:6px;--rad-m:6px;--rad-l:8px;--rad-round:4px;
+  --head-h:48px;--h:32px;--fh:34px;--edge:0px;--chip-mix:0%;--tile-mix:0%;
+  --shadow:0 0 0 1px rgba(15,15,15,.05),0 3px 6px rgba(15,15,15,.1),0 9px 24px rgba(15,15,15,.2);
+  --shadow-s:0 0 0 1px rgba(15,15,15,.08),0 2px 4px rgba(15,15,15,.08);
+  --serif:var(--ui);--varsity:var(--ui);
+  --thm-bg:#FFFFFF;--thm-ink:#37352F;--thm-ink-2:#62615C;--thm-line:rgba(55,53,47,.16);--thm-on:#2383E2;--thm-on-bg:#F1F1EF;--thm-r:8px;
+  --thm-shadow:0 0 0 1px rgba(15,15,15,.05),0 3px 6px rgba(15,15,15,.1),0 9px 24px rgba(15,15,15,.2);
+  color:var(--ink);background:#FFFFFF;
+}
+/* The calendar restates its inks and lines in its own scope; today and now are red there. */
+body.t-notion .cal,body.t-notion .cal-page,body.t-notion .cal-pal,body.t-notion .cal-scrim{
+  --royal:#37352F;--gold:#37352F;--gold-ink:#7A4E0B;
+  --ink:#37352F;--ink-2:#55534E;--ink-3:#62615C;--ink-4:#62615C;
+  --line:rgba(55,53,47,.09);--line-2:rgba(55,53,47,.16);--line-3:rgba(55,53,47,.32);
+  --wash:#F7F7F5;--wash-2:#F1F1EF;--wash-3:#E9E9E7;--hover:rgba(55,53,47,.06);--press:rgba(55,53,47,.11);
+  --ok:#448361;--ok-ink:#1C3829;--ok-tint:#DBEDDB;--warn-tint:#FDECC8;--bad:#D44C47;--bad-ink:#5D1715;--bad-tint:#FFE2DD;
+  --now:#D83A34;--now-ink:#B3352F;--on-now:#FFFFFF;--tone-now:transparent;
+  --e-regular:#448361;--k-regular:#1C3829;--p-regular:#DBEDDB;--q-regular:#DBEDDB;
+  --e-prep:#337EA9;--k-prep:#183347;--p-prep:#D3E5EF;--q-prep:#D3E5EF;
+  --e-speech:#C14C8A;--k-speech:#4C2337;--p-speech:#F5E0E9;--q-speech:#F5E0E9;
+  --e-abroad:#CB912F;--k-abroad:#402C1B;--p-abroad:#FDECC8;--q-abroad:#FDECC8;
+  --e-test:#D9730D;--k-test:#49290E;--p-test:#FADEC9;--q-test:#FADEC9;
+  --sub-class:#D3E5EF;--sub-off:#FFE2DD;--sub-makeup:#FDECC8;--off-edge:#91918E;--off-strike:#D44C47;--off-sub:#62615C;
+  --mark-part:#CB912F;--mark-part-ink:#402C1B;--mark-done:#448361;--mark-done-ink:#1C3829;--mark-none:#D44C47;--mark-none-ink:#5D1715;--abroad-tick:#402C1B;
+  --wg-test:#D9730D;--wg-test-ink:#49290E;--wg-test-sub:#49290E;--wg-sel:#FFFFFF;--wg-ring:#FFFFFF;--wg-c0:#91918E;--wg-d0:#E3E2E0;--wg-bk0:#32302C;
+  --kb-gold-bg:#FDECC8;--kb-gold-ink:#402C1B;--kb-off-bg:#FFE2DD;--kb-off-ink:#5D1715;
+  --tone-test:#D9730D;--tone-lav:#37352F;--tone-lav-2:#37352F;--tone-deep:#F1F1EF;--tone-rose:#D44C47;
+  --shadow:0 0 0 1px rgba(15,15,15,.05),0 3px 6px rgba(15,15,15,.1),0 9px 24px rgba(15,15,15,.2);--shadow-s:0 0 0 1px rgba(15,15,15,.08),0 2px 4px rgba(15,15,15,.08);
+}
+/* Class colours → the nearest named colour: c edge, d fill, bk words (e / k / t1 the same three for lists and chips). */
+body.t-notion :is(.cal,.cal-page,.cal-pal) :is(.c-teal,.c-leaf){--c:#448361;--d:#DBEDDB;--bk:#1C3829;--e:#448361;--k:#1C3829;--t1:#DBEDDB;--g:#FFFFFF}
+body.t-notion :is(.cal,.cal-page,.cal-pal) .c-leaf{--d:#EDF3EC;--t1:#EDF3EC}
+body.t-notion :is(.cal,.cal-page,.cal-pal) :is(.c-blue,.c-sky){--c:#337EA9;--d:#D3E5EF;--bk:#183347;--e:#337EA9;--k:#183347;--t1:#D3E5EF;--g:#FFFFFF}
+body.t-notion :is(.cal,.cal-page,.cal-pal) .c-sky{--d:#E7F3F8;--t1:#E7F3F8}
+body.t-notion :is(.cal,.cal-page,.cal-pal) :is(.c-violet,.c-indigo){--c:#9065B0;--d:#E8DEEE;--bk:#412454;--e:#9065B0;--k:#412454;--t1:#E8DEEE;--g:#FFFFFF}
+body.t-notion :is(.cal,.cal-page,.cal-pal) .c-indigo{--d:#F6F3F9;--t1:#F6F3F9}
+body.t-notion :is(.cal,.cal-page,.cal-pal) :is(.c-rose,.c-plum){--c:#C14C8A;--d:#F5E0E9;--bk:#4C2337;--e:#C14C8A;--k:#4C2337;--t1:#F5E0E9;--g:#FFFFFF}
+body.t-notion :is(.cal,.cal-page,.cal-pal) .c-plum{--d:#FAF1F5;--t1:#FAF1F5}
+body.t-notion :is(.cal,.cal-page,.cal-pal) .c-amber{--c:#CB912F;--d:#FDECC8;--bk:#402C1B;--e:#CB912F;--k:#402C1B;--t1:#FDECC8;--g:#FFFFFF}
+body.t-notion :is(.cal,.cal-page,.cal-pal) .c-tangerine{--c:#D9730D;--d:#FADEC9;--bk:#49290E;--e:#D9730D;--k:#49290E;--t1:#FADEC9;--g:#FFFFFF}
+body.t-notion :is(.cal,.cal-page,.cal-pal) .c-navy{--c:#9F6B53;--d:#EEE0DA;--bk:#442A1E;--e:#9F6B53;--k:#442A1E;--t1:#EEE0DA;--g:#FFFFFF}
+body.t-notion :is(.cal,.cal-page,.cal-pal) .c-slate{--c:#91918E;--d:#E3E2E0;--bk:#32302C;--e:#91918E;--k:#32302C;--t1:#E3E2E0;--g:#FFFFFF}
+body.t-notion :is(.cal,.cal-page) .k-test{--c:#D9730D;--d:#FADEC9;--bk:#49290E;--g:#FFFFFF}
+body.t-notion :is(.cal,.cal-page) .is-off{--bk:#62615C;--e:#91918E;--k:#62615C}
+body.t-notion .cal i.is-off{--c:#91918E}
+/* The lesson block's finish: flat fill, a bar of the colour on the left, no glow. */
+body.t-notion :is(.cal,.cal-page) .wg{--gl:transparent;--bg:var(--d);--bg-past:color-mix(in srgb,var(--d) 55%,#FFFFFF);--bg-solid:var(--d);
+  --ring:inset 3px 0 0 var(--c);--glow:0 0 0 transparent;--glow-h:0 0 0 transparent;--ic-bg:transparent;--ic-fg:var(--bk);--ic-sh:0 0 0 transparent;
+  --chip-bg:var(--d);--pill:rgba(255,255,255,.7);--a1:var(--c);--a2:color-mix(in srgb,var(--c) 55%,#FFFFFF);--a3:#FFFFFF}
+
+/* ================= PART 2 · SHAPES the switches do not cover ================= */
+/* Type: one sans, bold tight titles, no title mark. */
+body.t-notion h1{font-weight:700;letter-spacing:-.02em;font-size:30px}
+body.t-notion h2{font-weight:600;font-size:15px}
+body.t-notion :is(.ph h1,main>h1:first-child,.mj-head h1,.x-imp-head h1)::before{display:none}
+body.t-notion .lbl,body.t-notion .varsity{font-weight:500;letter-spacing:.02em;font-size:11px;text-transform:none}
+body.t-notion svg.i,body.t-notion :is(.cal,.cal-pal,.cal-page) .ci{stroke-linecap:round;stroke-linejoin:round}
+body.t-notion ::selection{background:rgba(35,131,226,.28)}
+/* Header: plain grey icons, a grey fill for hover and for the current page (no colour tiles, no underline). */
+body.t-notion header.top nav{align-items:center;gap:2px}
+body.t-notion header.top nav a{height:30px;padding:0 8px;gap:6px}
+body.t-notion header.top nav a svg{width:18px;height:18px;padding:0;background:none;box-shadow:none;color:currentColor}
+body.t-notion header.top nav a:hover{background:var(--hover)}
+body.t-notion header.top nav a.on{background:var(--hover);font-weight:600}
+body.t-notion header.top nav a.on::after{display:none}
+body.t-notion header.top nav a.crumb{font:500 12px/1 var(--ui);letter-spacing:0;text-transform:none;background:none}
+/* Flat controls: no gradients, no lip. */
+body.t-notion :is(button,.btn){font-weight:500;box-shadow:none}
+body.t-notion :is(button.ghost,.btn.ghost,h2>button.small,h2>.btn.small){background:var(--surface);color:var(--ink);font-weight:500}
+body.t-notion :is(button.ghost,.btn.ghost,h2>button.small,h2>.btn.small):hover{background:var(--wash-2);border-color:var(--line-2)}
+body.t-notion :is(button.warn,.btn.warn){background:var(--surface);color:#B3352F;border-color:var(--line-2)}
+body.t-notion :is(button.warn,.btn.warn):hover{background:var(--bad-tint);border-color:transparent}
+body.t-notion button.link{color:var(--ink-2);text-decoration-color:var(--line-3);box-shadow:none;background:none}
+body.t-notion :is(button,.btn,details.add>summary):focus-visible{outline:2px solid var(--focus);outline-offset:2px;box-shadow:none}
+body.t-notion :is(input,select,textarea):focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(35,131,226,.25)}
+body.t-notion input[type=checkbox]{border-radius:3px}body.t-notion input[type=radio]{border-radius:50%}
+body.t-notion input[type=checkbox]:checked{border-color:var(--blue-fill);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M1 4.2l2.6 2.5L9 1.2' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px 8px no-repeat var(--blue-fill)}
+body.t-notion input[type=radio]:checked{border-color:var(--blue-fill);background:radial-gradient(circle,#FFFFFF 0 3px,transparent 3.5px) var(--blue-fill)}
+body.t-notion :is(.card,.sheet){background:var(--surface);box-shadow:none}
+body.t-notion .card{border-color:var(--line)}
+body.t-notion .sheet{box-shadow:var(--shadow)}
+body.t-notion .pill{background:var(--grey-tint);border-color:transparent;color:var(--grey-ink);font-weight:500;font-size:12px}
+body.t-notion .pill[class*="pg-"]{box-shadow:none;padding-left:7px}
+body.t-notion tr:hover td{background:var(--row-hover)}
+body.t-notion tr:hover td:first-child{box-shadow:none}
+body.t-notion :is(td a,.list a):hover{text-decoration-color:var(--line-3)}
+/* Calendar chrome: quiet bar and sidebar; today is a red badge, the now line red. */
+body.t-notion .cal .cs{border-right:1px solid var(--line)}
+body.t-notion .cal :is(.cb,.cs-search,.todo-row){background:var(--surface);box-shadow:none;font-weight:500}
+body.t-notion .cal :is(.cb,.cs-search,.todo-row):hover{background:var(--wash-2)}
+body.t-notion :is(.cal,.cal-page) .cb.pri{background:var(--blue-fill);color:#FFFFFF;border-color:transparent;box-shadow:none}
+body.t-notion :is(.cal,.cal-page) .cb.pri:hover{background:var(--blue-fill-h)}
+body.t-notion :is(.cal,.cal-page) .cb.pri kbd{background:rgba(255,255,255,.16);border-color:transparent;color:#FFFFFF;opacity:1}
+body.t-notion .cal .cal-fab{background:var(--blue-fill);color:#FFFFFF;border-color:transparent;box-shadow:var(--shadow)}
+body.t-notion .cal .todo-row.has b,body.t-notion .cal .cal-bar .sub .wk{background:var(--wash-3);color:var(--ink);border-color:transparent;letter-spacing:.02em;font-weight:500;font-size:11px}
+body.t-notion .cal .dh b{font-weight:500}
+body.t-notion .cal :is(.dh.today b,.mini-g a.today i,.mc.today .mc-n){border-radius:6px;box-shadow:none;font-weight:600}
+body.t-notion .cal .mini-g a.today i{border-radius:4px}
+body.t-notion .cal .dh .ct span{background:none;box-shadow:none;color:var(--ink-3);font-weight:500;padding:2px 0}
+body.t-notion .cal .dh.today .ct span{background:none;color:var(--now-ink)}
+body.t-notion .cal .nowline{border-top-color:rgba(235,87,87,.4)}
+body.t-notion .cal .col .nd{box-shadow:none}
+body.t-notion .cal-pal{box-shadow:var(--shadow)}
+body.t-notion .cal-pal .pal-in{box-shadow:none}
+body.t-notion .cal-pal .pal-i.act,body.t-notion .cal .todo-list a:hover{background:var(--wash-2);box-shadow:none}
+/* Lesson blocks: calm hover, a blue ring when chosen; level tests a dashed white card with an orange tag; tags are flat. */
+body.t-notion .cal a.ev:hover{transform:none;box-shadow:var(--ring);filter:brightness(.97)}
+body.t-notion .cal .ev.past{box-shadow:var(--ring)}
+body.t-notion .cal :is(.ev.sel,.ag-row.sel){box-shadow:var(--ring),0 0 0 2px var(--blue)!important}
+body.t-notion .cal :is(.ev.k-test,.ev.k-test.past),body.t-notion :is(.cal,.cal-page) .pk-w.k-test{background:var(--surface);border:1px dashed var(--line-3);box-shadow:none}
+body.t-notion .cal a.ev.k-test:hover{background:var(--wash);box-shadow:none;filter:none}
+body.t-notion :is(.cal,.cal-page) .kb{font-weight:500;font-size:10.5px;background:rgba(255,255,255,.7)}
+body.t-notion :is(.cal,.cal-page) :is(.kb.gold,.kb.off){box-shadow:none}
+body.t-notion :is(.cal,.cal-page) .kb.gold{background:var(--kb-gold-bg)}
+body.t-notion :is(.cal,.cal-page) .kb.off{background:var(--kb-off-bg)}
+body.t-notion .cal .k-test .kb{background:var(--test-tint);color:var(--wg-test-ink)}
+body.t-notion :is(.cal,.cal-page) .k-test .wg-ic{--ic-bg:transparent;--ic-fg:var(--wg-test);--ic-sh:0 0 0 transparent}
+body.t-notion :is(.cal,.cal-page) :is(.ev-t,.wg-n){font-weight:600}
+body.t-notion :is(.cal,.cal-page) :is(.ev-s,.ev-s.tm){font-weight:400}
+body.t-notion .cal .chip{box-shadow:inset 3px 0 0 var(--c);padding-left:6px}
+body.t-notion .cal :is(a.chip:hover,.chip.sel){filter:brightness(.97);box-shadow:inset 3px 0 0 var(--c)}
+body.t-notion .cal .chip.sel{box-shadow:inset 3px 0 0 var(--c),0 0 0 2px var(--blue)}
+body.t-notion .cal .chip .wi{background:none}
+/* Side peek: a square page sliding in on the right; its heading is the lesson's own flat block. */
+body.t-notion .cal .cal-sheet{border-radius:0;border-left:1px solid var(--line);background:var(--surface);box-shadow:-12px 0 32px -18px rgba(15,15,15,.2)}
+body.t-notion :is(.cal,.cal-page) .pk-w{box-shadow:var(--ring)}
+body.t-notion .cal .cal-strip a.today b{border-radius:6px;box-shadow:none}
+/* Class day: the head is a plain page head with the class colour as a bar, not a tinted band. */
+body.t-notion .xcd-card{background:var(--surface);border-color:var(--line);box-shadow:inset 3px 0 0 var(--c);border-radius:var(--rad-box)}
+body.t-notion .xcd-ic{background:var(--ct);box-shadow:none;border-radius:var(--rad-box)}
+/* Facts read as a page's properties: white cells, hairlines, grey labels. */
+body.t-notion .facts>div{background:var(--surface);border-color:var(--line);box-shadow:none;border-radius:var(--rad-box)}
+body.t-notion .facts dt{color:var(--ink-3);font-weight:500}
+
+/* Search: a quiet grey field in the header on every staff page, like Notion's search row. The calendar's sidebar search steps aside so there is one way in. */
+body.t-notion .kbar{display:flex;align-items:center;gap:8px;flex:0 1 240px;min-width:0;height:30px;padding:0 6px 0 10px;border-radius:var(--rad-ctl);border:1px solid var(--line);background:var(--wash);
+  color:var(--ink-3);font-size:13px;font-weight:400;text-decoration:none;white-space:nowrap;transition:background-color .12s,color .12s}
+body.t-notion .kbar:hover{background:var(--wash-2);color:var(--ink-2)}
+body.t-notion .kbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+body.t-notion .kbar kbd{font:500 11px/1 var(--ui);padding:3px 6px;border-radius:4px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-3)}
+body.t-notion:has(#kbar) .cal .cs-search{display:none}

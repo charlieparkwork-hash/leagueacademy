@@ -1,0 +1,131 @@
+/* =====================================================================
+   Parent page (/p) and consent: one calm column, phone first. Every selector lives under .xp.
+   League's own light look (royal words on white, gold for the one number that matters), with the same rounded shapes
+   as the staff screens (--rad-box, --rad-chip from tokens.css). Colour only where it means something:
+   출석 / 완료 teal, 지각 gold, 결석 / 미완료 red (the same meanings as the staff pages).
+   ===================================================================== */
+body:not(.bare):has(main>.xp:first-child) main,
+body:not(.bare):has(main>.xp:first-child) header.top .in{max-width:720px}
+body:not(.bare):has(main>.xp:first-child) main{padding-top:22px}
+
+.xp h1.xp-name{margin:4px 0 12px}
+.xp h2{font-size:13px;font-weight:650;letter-spacing:.02em;color:var(--ink-2);margin:30px 2px 10px}
+.xp .none{color:var(--mute);font-weight:500}
+.xp .empty{border-radius:var(--rad-box)}
+
+/* Children: one switch with the names (two or more children only). */
+.xp-kids{display:flex;gap:4px;padding:4px;margin:0 0 16px;background:var(--wash-2);border-radius:var(--rad-chip);width:max-content;max-width:100%;overflow-x:auto}
+.xp-kids a{display:inline-flex;align-items:center;min-height:40px;padding:0 20px;border-radius:var(--rad-chip);font-size:15px;font-weight:600;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.xp-kids a:hover{color:var(--royal);background:var(--hover)}
+.xp-kids a[aria-current]{background:var(--surface);color:var(--royal);font-weight:700;box-shadow:var(--shadow-s)}
+
+/* Program and level: one quiet chip. */
+.xp-prog{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;font-size:13px;font-weight:600;color:var(--ci,var(--ink-2));background:var(--ct,var(--wash-2));border-radius:var(--rad-chip)}
+
+/* Marks: a round dot and a word in the state's colour. */
+.xp :is(.here,.late,.bad){display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.xp :is(.here,.late,.bad)::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:var(--c)}
+.xp .here{color:var(--ok-ink);--c:var(--ok);--ct:var(--ok-tint)}
+.xp .late{color:var(--warn-ink);--c:var(--warn);--ct:var(--warn-tint)}
+.xp .bad{color:var(--bad-ink);--c:var(--bad);--ct:var(--bad-tint)}
+
+/* Next lesson: the first thing on the page, large. */
+.xp-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k p" "w w";align-items:center;gap:6px 12px;padding:18px 20px 20px;
+  border:1px solid var(--line);border-radius:var(--rad-box);background:linear-gradient(160deg,var(--wash-2) 0%,var(--surface) 62%);box-shadow:var(--shadow-s)}
+.xp-hero .xp-k{grid-area:k}
+.xp-hero .xp-prog{grid-area:p;justify-self:end}
+.xp-when{grid-area:w;margin:0;font-size:22px;font-weight:650;line-height:1.3;color:var(--royal);font-variant-numeric:tabular-nums}
+.xp-when .xp-tm{font-weight:750}
+.xp-k{display:block;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.xp-tag{display:inline-block;font-size:12px;font-weight:650;line-height:22px;padding:0 9px;vertical-align:3px;color:var(--warn-ink);background:var(--warn-tint);border-radius:var(--rad-chip)}
+
+/* This month and the latest score: three calm tiles; gold only on the score. */
+.xp-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 0}
+.xp-sum>div{display:flex;flex-direction:column;gap:3px;padding:14px 16px;min-width:0;border:1px solid var(--line);border-radius:var(--rad-box);background:var(--surface);box-shadow:var(--shadow-s)}
+.xp-sum dt{font-size:12.5px;font-weight:600;color:var(--ink-3);margin:0}
+.xp-sum dd{margin:0;font-size:22px;font-weight:700;line-height:1.25;color:var(--royal);font-variant-numeric:tabular-nums}
+.xp-sum dd small{font-size:13px;font-weight:500;color:var(--mute);margin-left:1px}
+.xp-sum .xp-note{display:block;font-size:12px;font-weight:600;line-height:1.4;color:var(--warn-ink)}
+.xp-m{display:block;height:5px;margin-top:auto;border-radius:var(--rad-chip);background:var(--wash-3);overflow:hidden}
+.xp-m b{display:block;height:100%;border-radius:inherit;background:var(--royal-2)}
+.xp-sum .xp-gold{border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface))}
+.xp-sum .xp-gold dd{color:var(--gold-ink)}
+
+/* The newest lesson, open. */
+.xp-last{padding:16px 20px 18px;border:1px solid var(--line);border-radius:var(--rad-box);background:var(--surface);box-shadow:var(--shadow-s)}
+.xp-date{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 10px}
+.xp-date b{font-size:17px;font-weight:650;color:var(--ink)}
+.xp-date>span{font-size:13px;color:var(--mute);white-space:nowrap}
+.xp-marks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.xp-marks :is(.here,.late,.bad){min-height:30px;padding:0 13px 0 11px;font-size:13.5px;background:var(--ct);border-radius:var(--rad-chip)}
+.xp-essay{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:14px 0 8px;padding:14px 0 0;border-top:1px solid var(--line)}
+.xp-essay p{margin:0;min-width:0}
+.xp-title{display:block;font-weight:650;font-size:16px;line-height:1.35;color:var(--ink);margin-top:2px}
+.xp-total{flex:0 0 auto;font-weight:750;font-size:32px;line-height:1;color:var(--royal);font-variant-numeric:tabular-nums}
+.xp-total small{font-size:13px;font-weight:500;color:var(--mute);margin-left:2px}
+
+/* Six essay parts: name, a bar, the percent (bold), the raw points (small). */
+.xp-rub{list-style:none;margin:4px 0 0;padding:0}
+.xp-rub li{display:grid;grid-template-columns:50px minmax(0,1fr) 42px 40px;align-items:center;gap:10px;min-height:32px;font-size:14px}
+:lang(en) .xp-rub li{grid-template-columns:88px minmax(0,1fr) 42px 40px} /* Conclusion, Language: longer than 결론, 언어 */
+.xp-rk{color:var(--ink-2);font-weight:550}
+.xp-rub i{display:block;height:8px;border-radius:var(--rad-chip);background:var(--wash-3);overflow:hidden}
+.xp-rub i b{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--royal-2),var(--royal))}
+.xp-pc{white-space:nowrap;text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.xp-rub .n{text-align:right;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.xp-rub .n small{font-size:inherit}
+
+/* What the six parts mean: folded, one line each. */
+.xp-help{margin:12px 0 0;border-top:1px solid var(--line)}
+.xp-help>summary{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13.5px;font-weight:600;color:var(--royal-2);cursor:pointer;list-style:none}
+.xp-help>summary::-webkit-details-marker{display:none}
+.xp-help>summary::before{content:"?";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;font-size:12px;font-weight:700;color:var(--royal);background:var(--wash-2);border-radius:50%}
+.xp-help dl{margin:0 0 4px;display:grid;gap:8px}
+.xp-help dl>div{display:grid;grid-template-columns:50px minmax(0,1fr);gap:10px;font-size:13.5px;line-height:1.5}
+.xp-help dt{font-weight:650;color:var(--ink)}
+.xp-help dd{margin:0;color:var(--ink-2)}
+
+/* Older lessons: one card, a line each; the ones with a score open to their parts. */
+.xp-list{padding:4px 18px;border:1px solid var(--line);border-radius:var(--rad-box);background:var(--surface);box-shadow:var(--shadow-s)}
+.xp-cols,.xp-row>summary,div.xp-row{display:grid;grid-template-columns:minmax(0,1fr) 54px 64px 38px 14px;align-items:center;gap:8px}
+.xp-cols{font-size:11.5px;font-weight:600;color:var(--ink-3);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.xp-cols span:nth-child(4){text-align:right}
+.xp-row{border-bottom:1px solid var(--line)}
+.xp-row:last-child{border-bottom:0}
+.xp-row>summary,div.xp-row{min-height:50px;padding:4px 0;font-size:14.5px}
+.xp-row>summary{cursor:pointer;list-style:none}
+.xp-row>summary::-webkit-details-marker{display:none}
+.xp-row>summary::after{content:"";width:7px;height:7px;justify-self:center;margin-top:-4px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+.xp-row[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+@media(hover:hover){.xp-row>summary:hover .xp-d{color:var(--royal)}}
+.xp-d{color:var(--ink);font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xp-a,.xp-h{color:var(--ink-2);font-size:13.5px}
+.xp-t{text-align:right;font-weight:700;color:var(--royal);font-variant-numeric:tabular-nums}
+.xp-open{padding:6px 0 16px}
+.xp-essay-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 4px}
+.xp-essay-t .xp-title{font-size:15px;margin:0}
+.xp-essay-t .xp-k{white-space:nowrap}
+.xp-more{margin:14px 0 0;text-align:center}
+.xp-more a{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;font-weight:600;text-decoration:none;color:var(--royal);border:1px solid var(--line-2);border-radius:var(--rad-chip);background:var(--surface)}
+.xp-more a:hover{border-color:var(--line-3);background:var(--hover)}
+
+/* Consent: same narrow column. */
+.xp-consent .card{background:var(--surface);border-radius:var(--rad-box);box-shadow:var(--shadow-s)}
+.xp-consent h1{margin-bottom:14px}
+.xp-consent button{min-height:44px;font-size:15px}
+
+@media(max-width:760px){
+  .xp-hero{padding:16px 16px 18px}
+  .xp-when{font-size:20px}
+  .xp-sum{gap:8px}
+  .xp-sum>div{padding:12px}
+  .xp-sum dd{font-size:20px}
+  .xp-last{padding:14px 14px 16px}
+  .xp-list{padding:2px 14px}
+  .xp-rub li{grid-template-columns:46px minmax(0,1fr) 44px 38px;gap:8px}
+  :lang(en) .xp-rub li{grid-template-columns:80px minmax(0,1fr) 44px 38px}
+}
+@media(max-width:380px){
+  .xp-sum dd{font-size:18px}
+  .xp-sum>div{padding:11px 10px}
+}

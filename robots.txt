@@ -8,3 +8,6 @@ Disallow: /guide/
 Disallow: /thanks.html
 
 Sitemap: https://leagueacademy.kr/sitemap.xml
+
+User-agent: *
+Disallow: /portal/

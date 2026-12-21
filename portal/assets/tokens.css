@@ -1,0 +1,115 @@
+/* =====================================================================
+   League portal · tokens (the one place colours and shape switches are written)
+   This file is the light look ("pop": parent pages, the public /apply form, and the base every staff theme starts from).
+   A staff theme is public/x-theme-<key>.css: the same names with other values under body.t-<key>.
+   Component stylesheets (app.css, x-*.css) use only these names; test/themes.test.js fails on a colour literal there.
+   The list of names, by group, is in README.md ("Themes").
+   ===================================================================== */
+:root{
+  --royal:#002366;--royal-2:#123c8a;--sky:#5f7fbd;--gold:#F0BE52;--gold-ink:#846018;
+  --ink:#0E1D40;--ink-2:#44527A;--ink-3:#66738F;--ink-4:#A3AEC6;--mute:#5F6B88;
+  --line:rgba(0,35,102,.09);--line-2:rgba(0,35,102,.16);--line-3:rgba(0,35,102,.28);
+  --wash:#F6F8FC;--wash-2:#EEF2F9;--wash-3:#E4EAF5;--tint:#F6F8FC;--tint-2:#EEF2F9;
+  --hover:rgba(0,35,102,.045);--press:rgba(0,35,102,.08);--row-hover:rgba(0,35,102,.03);
+  --ok:#12957F;--ok-ink:#0B4F45;--ok-tint:#DCF2EE;--ok-t2:#C3E9E1;--green:#0B4F45;
+  --warn:#E3A72F;--warn-ink:#6B4E12;--warn-tint:#FCEFD0;--warn-t2:#F9E1A8;
+  --bad:#D4505A;--bad-ink:#8E2630;--bad-tint:#FBE6E8;--bad-t2:#F6CFD3;--red:#8E2630;
+  /* Programs: strong edge / ink for words / tint fill / t2 = the deeper end of the tint blend. */
+  --regular:#12957F;--regular-ink:#0B4F45;--regular-tint:#DCF2EE;--regular-t2:#C3E9E1;
+  --prep:#2F5FD0;--prep-ink:#0A2A78;--prep-tint:#E2EAFB;--prep-t2:#CCDAF8;
+  --speech:#D9488F;--speech-ink:#8A1F56;--speech-tint:#FCE4F0;--speech-t2:#F8CCE2;
+  --abroad:#E3A72F;--abroad-ink:#6B4E12;--abroad-tint:#FCEFD0;--abroad-t2:#F9E1A8;
+  --test:#E2674C;--test-ink:#8A2F1D;--test-tint:#FDE8E2;--test-t2:#FAD3C9;
+  --grey:#8A96B2;--grey-ink:#44527A;--grey-tint:#F1F4FA;--grey-t2:#E4EAF5;
+  /* Main button: a royal blend with warm (never pure white) words. Looks change these. */
+  --btn-1:#2452B8;--btn-2:#052A72;--btn-1h:#2C5DC8;--btn-2h:#0A3486;--btn-ink:#FFEBB8;--btn-line:#001B52;--btn-glow:rgba(0,35,102,.26);
+  --chip-mix:0%;--tile-mix:24%;--edge:3px;
+  --stripe:linear-gradient(90deg,var(--regular),var(--prep) 34%,var(--speech) 62%,var(--test) 82%,var(--abroad));
+  --shadow:0 18px 48px -12px rgba(0,35,102,.22),0 2px 6px rgba(0,35,102,.06);
+  --shadow-s:0 6px 18px -6px rgba(0,35,102,.18);
+  --panel:#fff;--panel-line:transparent;--panel-shadow:none;
+  --head-bg:#fff;--head-ink:var(--royal);--head-ink-2:var(--ink-2);--head-ink-3:var(--ink-3);--head-line:var(--line);--head-focus:var(--gold);
+  --head-h:52px;--h:32px;--fh:34px;
+  --ko:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR";
+  --ui:"Inter",var(--ko),system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Crimson Text","Noto Serif KR",Georgia,serif;
+  --varsity:"Graduate","Crimson Text",serif;
+}
+
+/* ---------- Named colours the components draw with (added when literals left the component files) ----------
+   Surfaces and white; "tones" are the base hues that soft washes, rings and shadows are mixed from
+   (color-mix(in srgb,var(--tone-x) N%,transparent)); a theme changes a tone and every wash made from it follows. */
+:root{
+  --surface:#fff;--surface-2:#FAFBFE;--white:#fff;--black:#000;
+  --side-1:#F8FAFD;--side-2:#F1F4FA;
+  --brand:#002366;--brand-2:#0b3384;--brand-gold:#F0BE52;
+  --tone-ink:#002366;--tone-gold:#F0BE52;--tone-goldink:#846018;--tone-bad:#B4414B;--tone-err:#C62828;--tone-wash:#F6F8FC;--tone-scrim:#0E1D40;
+  --tone-prep:#2F5FD0;--tone-speech:#7C55D6;--tone-regular:#12957F;--tone-test:#FF8F7E;
+  --tone-lav:#C4BAFF;--tone-lav-2:#D6CCFF;--tone-deep:#141042;--tone-rose:#FF96A2;--tone-sheen:#FFFAE6;--tone-cream:#FFEBB8;
+  --tone-ring:#001450;--tone-ring-2:#000A3C;
+  /* shape switches: corner radii (page controls, fields, boxes, chips, popovers). The calendar's rounder set (--rad-xs/-s/-m/-l/-round)
+     and --focus, --accent-line, --now / --now-ink / --on-now / --tone-now default at the place of use. */
+  --rad-ctl:99px;--rad-field:12px;--rad-box:18px;--rad-chip:99px;--rad-pop:16px;
+  --neg-ink:#9b2c2c;--gold-hi:#FFD873;--abroad-tick:#4a3406;
+  /* calendar: sub-line tags, 휴강 edge, homework marks */
+  --sub-class:#e6ecf9;--sub-off:#f7e6e8;--sub-makeup:#fcf1d6;--off-edge:#a3aec6;--off-strike:#FF9AA6;--off-sub:#B9B2E6;
+  --mark-part:#E79A00;--mark-part-ink:#5A3D00;--mark-done:#0E9F77;--mark-done-ink:#075C45;--mark-none:#D2364A;--mark-none-ink:#7A0F1E;
+  /* lesson widgets: level-test bubble, selection ring, fallbacks when a class has no colour, the gold / off tags */
+  --wg-test:#FF9C8D;--wg-test-ink:#4A0D05;--wg-test-sub:#FFCFC6;--wg-sel:#FFF6DE;--wg-ring:#1E1759;
+  --wg-c0:#AA89FF;--wg-d0:#DCC8FF;--wg-bk0:#27105F;
+  --kb-gold-bg:#1A1147;--kb-gold-ink:#FFD969;--kb-off-bg:#3A1F4F;--kb-off-ink:#FFC2CA;
+}
+
+/* ---------- The calendar keeps its own scope (.cal, the lesson page, the launcher, the scrim) ---------- */
+.cal,.cal-page,.cal-pal,.cal-scrim{
+  --royal:#002366;--gold:#F0BE52;--gold-ink:#846018;
+  --ink:#0E1D40;--ink-2:#44527A;--ink-3:#66738F;--ink-4:#8E99B3;
+  --line:rgba(0,35,102,.09);--line-2:rgba(0,35,102,.16);--line-3:rgba(0,35,102,.28);
+  --wash:#F6F8FC;--wash-2:#EEF2F9;--wash-3:#E4EAF5;--hover:rgba(0,35,102,.045);--press:rgba(0,35,102,.08);
+  --ok:#1C8C7C;--ok-ink:#0E5248;--ok-tint:rgba(28,140,124,.13);--warn-tint:rgba(240,190,82,.24);
+  --bad:#B4414B;--bad-ink:#8E2630;--bad-tint:rgba(180,65,75,.10);
+  /* programs: e = edge, k = ink, p / q = the two ends of the soft tint */
+  --e-regular:#12957f;--k-regular:#0b4f45;--p-regular:#dcf2ee;--q-regular:#eef9f7;
+  --e-prep:#2f5fd0;--k-prep:#0a2a78;--p-prep:#e2eafb;--q-prep:#f1f5fd;
+  --e-speech:#d9488f;--k-speech:#8a1f56;--p-speech:#fce4f0;--q-speech:#fdf1f7;
+  --e-abroad:#e3a72f;--k-abroad:#6b4e12;--p-abroad:#fcefd0;--q-abroad:#fef7e8;
+  --e-test:#e2674c;--k-test:#8a2f1d;--p-test:#fde8e2;--q-test:#fef4f1;
+  --shadow:0 18px 48px -12px rgba(0,35,102,.22),0 2px 6px rgba(0,35,102,.06);--shadow-s:0 6px 18px -6px rgba(0,35,102,.18);
+  --h:30px}
+.cal .p-regular,.cal-page .p-regular,.cal-pal .p-regular{--e:var(--e-regular);--k:var(--k-regular);--t1:var(--p-regular);--t2:var(--q-regular)}
+.cal .p-prep,.cal-page .p-prep,.cal-pal .p-prep{--e:var(--e-prep);--k:var(--k-prep);--t1:var(--p-prep);--t2:var(--q-prep)}
+.cal .p-speech,.cal-page .p-speech,.cal-pal .p-speech{--e:var(--e-speech);--k:var(--k-speech);--t1:var(--p-speech);--t2:var(--q-speech)}
+.cal .p-abroad,.cal-page .p-abroad,.cal-pal .p-abroad{--e:var(--e-abroad);--k:var(--k-abroad);--t1:var(--p-abroad);--t2:var(--q-abroad)}
+.cal .k-test,.cal-page .k-test{--e:var(--e-test);--k:var(--k-test);--t1:var(--p-test);--t2:var(--q-test);--g:#fff}
+.cal .is-off{--e:#a3aec6;--k:#626a77;--t1:#f2f3f6;--t2:#f2f3f6}
+
+/* ---------- Class colours (the same values as PALETTE in src/widgets.js): e edge, k ink, t1 tint, g icon; c / d bubble fill, bk bubble ink ---------- */
+.cal .c-teal,.cal-page .c-teal,.cal-pal .c-teal{--e:#12957F;--k:#0B4F45;--t1:#DCF2EE;--g:#FFFFFF}
+.cal .c-blue,.cal-page .c-blue,.cal-pal .c-blue{--e:#2F5FD0;--k:#0A2A78;--t1:#E2EAFB;--g:#FFFFFF}
+.cal .c-violet,.cal-page .c-violet,.cal-pal .c-violet{--e:#7C55D6;--k:#46288F;--t1:#EDE6FB;--g:#FFFFFF}
+.cal .c-amber,.cal-page .c-amber,.cal-pal .c-amber{--e:#E3A72F;--k:#6B4E12;--t1:#FCEFD0;--g:#4A3406}
+.cal .c-rose,.cal-page .c-rose,.cal-pal .c-rose{--e:#D9488F;--k:#8A1F56;--t1:#FCE4F0;--g:#FFFFFF}
+.cal .c-sky,.cal-page .c-sky,.cal-pal .c-sky{--e:#1A8FCB;--k:#0C4F73;--t1:#DDF1FB;--g:#FFFFFF}
+.cal .c-leaf,.cal-page .c-leaf,.cal-pal .c-leaf{--e:#3F9A35;--k:#285C1D;--t1:#E4F4DF;--g:#FFFFFF}
+.cal .c-tangerine,.cal-page .c-tangerine,.cal-pal .c-tangerine{--e:#EE8A2B;--k:#7A4208;--t1:#FDEBD6;--g:#4A2703}
+.cal .c-plum,.cal-page .c-plum,.cal-pal .c-plum{--e:#A8459F;--k:#6A2265;--t1:#F6E3F4;--g:#FFFFFF}
+.cal .c-indigo,.cal-page .c-indigo,.cal-pal .c-indigo{--e:#5458D6;--k:#2B2E8C;--t1:#E6E7FB;--g:#FFFFFF}
+.cal .c-navy,.cal-page .c-navy,.cal-pal .c-navy{--e:#002366;--k:#002366;--t1:#E3E8F4;--g:#F0BE52}
+.cal .c-slate,.cal-page .c-slate,.cal-pal .c-slate{--e:#5F6F8C;--k:#333F57;--t1:#E9EDF3;--g:#FFFFFF}
+/* ---------- The same colours as Midnight bubbles: candy, light, ink (BUBBLE in src/widgets.js) ---------- */
+.cal .c-teal,.cal-page .c-teal,.cal-pal .c-teal{--c:#3BE0B4;--d:#A2FBE0;--bk:#033A2C}
+.cal .c-blue,.cal-page .c-blue,.cal-pal .c-blue{--c:#58B6FF;--d:#B4E2FF;--bk:#041F40}
+.cal .c-violet,.cal-page .c-violet,.cal-pal .c-violet{--c:#AA89FF;--d:#DCC8FF;--bk:#1F0B52}
+.cal .c-amber,.cal-page .c-amber,.cal-pal .c-amber{--c:#FFC940;--d:#FFEB9E;--bk:#453000}
+.cal .c-rose,.cal-page .c-rose,.cal-pal .c-rose{--c:#FF7FC0;--d:#FFC4E2;--bk:#47062A}
+.cal .c-sky,.cal-page .c-sky,.cal-pal .c-sky{--c:#45D6E3;--d:#AEF4F8;--bk:#04373D}
+.cal .c-leaf,.cal-page .c-leaf,.cal-pal .c-leaf{--c:#A9E546;--d:#DDF99A;--bk:#243C02}
+.cal .c-tangerine,.cal-page .c-tangerine,.cal-pal .c-tangerine{--c:#FF9658;--d:#FFD0AE;--bk:#401703}
+.cal .c-plum,.cal-page .c-plum,.cal-pal .c-plum{--c:#E78BF2;--d:#F8CCFB;--bk:#3D0747}
+.cal .c-indigo,.cal-page .c-indigo,.cal-pal .c-indigo{--c:#8E9BFF;--d:#CCD2FF;--bk:#0E1355}
+.cal .c-navy,.cal-page .c-navy,.cal-pal .c-navy{--c:#6C9BF2;--d:#BCD2FA;--bk:#04133F}
+.cal .c-slate,.cal-page .c-slate,.cal-pal .c-slate{--c:#A9B8D4;--d:#DCE4F2;--bk:#1C2740}
+.cal .k-test,.cal-page .k-test{--c:#FF9C8D;--d:#FFCFC6;--bk:#FFE1DB;--g:#FFFFFF}
+/* 휴강: the words step back to a quiet lavender; the icon keeps a ring of the class colour. */
+.cal .is-off,.cal-page .is-off{--bk:#CFC9F2;--e:#9C95D0;--k:#CFC9F2}
+.cal i.is-off{--c:#9C95D0}
