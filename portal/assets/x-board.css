@@ -71,13 +71,33 @@
 .cal :is(.bd,.bd-cards) .bd-t .ev.clash{box-shadow:var(--ring),inset 0 0 0 1.5px var(--bad)}
 .cal :is(.bd,.bd-cards) .bd-t .ev.is-off .tt{text-decoration:line-through;text-decoration-thickness:1px}
 
-/* + books a room nobody uses in the block: shown on hover (and to the keyboard). */
-.cal .bd-add{position:absolute;top:5px;right:5px;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;z-index:3;
-  color:var(--ink-2);background:var(--surface);box-shadow:var(--shadow-s);opacity:0;transition:opacity .12s}
-.cal .bd-add .ci{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
-.cal .bd-c:hover .bd-add,.cal .bd-add:focus-visible{opacity:1}
-.cal .bd-c.vacant .bd-add{top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:9px}
-@media(hover:none){.cal .bd-add{opacity:.6}}
+/* Lanes (the director, 22 Dec 2026): each block is upright columns side by side, one per room, at least three.
+   The day heading names the rooms over their lanes. In a lane a class shows its name, the teacher's initial and its
+   seats as a number; a make-up or special gets a gold top edge, a clash the red ring; the room is written only when
+   the class is not in its own room's lane. An empty lane is a soft gap (for admins, + on hover books that room). */
+.cal .bd>.dh{flex-wrap:wrap;height:auto;row-gap:3px;padding-bottom:5px;padding-left:3px;padding-right:3px}
+.cal .bd>.dh>.wd{margin-left:6px}
+.cal .bd .dh-ln{flex-basis:100%;display:grid;grid-template-columns:repeat(var(--lanes),minmax(0,1fr));gap:4px;font-size:9.5px;font-weight:500;color:var(--ink-3);text-align:center;white-space:nowrap}
+.cal .bd .dh-ln span{overflow:hidden;text-overflow:clip}
+.cal .bd-t.ln{grid-template-columns:repeat(var(--lanes),minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+.cal .bd .bd-t.ln .ev{padding:8px 4px 7px 6px;gap:5px}
+.cal .bd .bd-t.ln .bt-n{flex-direction:column;align-items:flex-start;white-space:normal}
+.cal .bd .bd-t.ln .bt-n .tt{font-size:12px;line-height:1.22;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;hyphens:auto;text-overflow:clip}
+.cal .bd .bd-t.ln .bt-st,.cal .bd .bd-t.ln .bt-r,.cal .bd .bd-t.ln .kb{display:none}
+.cal .bd .bd-t.ln .ev.off-lane .bt-r{display:block;font-size:10px}
+.cal .bd .bd-t.ln .kb:has(.lt-s){display:inline-flex;font-size:9.5px;padding:1px 4px}
+.cal .bd .bd-t.ln .kb .lt-l{display:none}
+.cal .bd .bd-t.ln .kb .lt-s{display:inline}
+.cal .bd .bd-t.ln .bt-m{flex-direction:column;align-items:flex-start;gap:4px;margin-top:auto}
+.cal .bt-sn{display:none}
+.cal .bd .bd-t.ln .bt-sn{display:block;font-size:10.5px;font-weight:650;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--bk) 74%,transparent)}
+.cal .bd .bd-t.ln .ev.k-x{box-shadow:inset 0 3px 0 var(--chg,var(--gold)),var(--ring)}
+.cal .bd .bd-t.ln .ev.k-x.clash{box-shadow:inset 0 3px 0 var(--chg,var(--gold)),inset 0 0 0 1.5px var(--bad),var(--ring)}
+.cal .bd-e{display:grid;place-items:center;min-width:0;border-radius:min(var(--r),10px);background:var(--lane-bg,transparent);box-shadow:var(--lane-ring,inset 0 0 0 1px var(--line));color:var(--ink-3)}
+.cal .bd-e .ci{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;opacity:0;transition:opacity .15s}
+.cal a.bd-e:hover,.cal a.bd-e:focus-visible{background:var(--lane-hover,color-mix(in srgb,var(--royal) 6%,transparent))}
+.cal a.bd-e:hover .ci,.cal a.bd-e:focus-visible .ci{opacity:1}
+.cal .bd-c.closed .bd-e{box-shadow:none}
 
 /* Sidebar: Colour by, this week's changes, each teacher's load. */
 .cal .cs-h{display:block;font-size:11.5px;font-weight:550;color:var(--ink-3);margin:0 0 6px 2px}
