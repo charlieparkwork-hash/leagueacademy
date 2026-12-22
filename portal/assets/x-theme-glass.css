@@ -253,3 +253,5 @@ body.t-glass .cal .bd-p .bd-g{padding:5px 8px 5px 2px}
   body.t-glass header.top{backdrop-filter:none;background:rgba(255,255,255,.9)}
   body.t-glass header.top nav{backdrop-filter:blur(20px) saturate(150%);background:rgba(255,255,255,.7)}
 }
+/* Lanes: empty ones are faint frosted gaps; the gold edge marks a make-up or special. */
+body.t-glass .cal .bd{--lane-bg:rgba(14,43,83,.035);--lane-ring:inset 0 0 0 1px rgba(14,43,83,.07);--lane-hover:rgba(255,255,255,.7);--chg:#F0BE52}
