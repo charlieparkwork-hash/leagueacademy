@@ -294,3 +294,17 @@ window.PROTO_CFG={"homes":{"teacher":{"en":"teacher.en.teach.html"},"admin":{"en
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
 })();
+/* League: every page of this sample says it is a sample and points staff to the real calendar. */
+(function () {
+  'use strict';
+  function addNote() {
+    if (document.getElementById('sample-note')) return;
+    var n = document.createElement('div');
+    n.id = 'sample-note'; n.setAttribute('role', 'note');
+    n.style.cssText = 'position:relative;z-index:50;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:9px 14px;background:#F0BE52;color:#002366;font:600 14px/1.4 Inter,"Noto Sans KR",system-ui,sans-serif;text-align:center';
+    n.innerHTML = '<span>샘플 화면입니다. 저장되지 않아요. <span lang="en">Sample, nothing saves.</span></span><a href="/desk/" data-real style="background:#002366;color:#fff;padding:6px 12px;text-decoration:none">실제 캘린더 열기</a>';
+    n.querySelector('a').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); window.location.href = '/desk/'; }, true);
+    document.body.insertBefore(n, document.body.firstChild);
+  }
+  if (document.body) addNote(); else document.addEventListener('DOMContentLoaded', addNote);
+})();
