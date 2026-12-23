@@ -59,13 +59,15 @@ window.PROTO_CFG={"homes":{"teacher":{"en":"teacher.en.teach.html"},"admin":{"en
   }
   function fragFor(url) {
     if (!frags) { frags = {}; var el = document.getElementById('proto-frags'); if (el) try { frags = JSON.parse(el.textContent) || {}; } catch (e) { frags = {}; } }
-    var k = fragKey(url);
+    var k = fragKey(url), u0 = new URL(url, 'http://proto.local/');
     if (k && frags[k] != null) return frags[k];
-    // Room 4 has no saved copy: use another room's form for the same hour, with Room 4 picked.
-    var rm = k && k.match(/room=Room\+(\d)/);
-    if (rm) for (var i = 1; i < 5; i++) {
-      var o = frags[k.replace(/room=Room\+\d/, 'room=Room+' + i)];
-      if (o != null) return o.replace(/(<option value="Room \d") selected/, '$1').replace('<option value="Room ' + rm[1] + '"', '$& selected');
+    // A new lesson at an hour with no saved copy: any saved form, with this day, start and room filled in.
+    if (u0.pathname === '/calendar/new' && u0.searchParams.get('start')) {
+      var any = Object.keys(frags).filter(function (x) { return x.indexOf('/calendar/new?') === 0 && x.indexOf('start=') > 0; })[0];
+      if (any) return frags[any].replace(/(name="day"[^>]*value=")[^"]*/, '$1' + (u0.searchParams.get('day') || '').replace(/[^\d-]/g, ''))
+        .replace(/(name="start_time"[^>]*value=")[^"]*/, '$1' + u0.searchParams.get('start').replace(/[^\d:]/g, ''))
+        .replace(/(<option value="Room \d") selected/, '$1')
+        .replace('<option value="' + (u0.searchParams.get('room') || '').replace(/[^\w ]/g, '') + '"', '$& selected');
     }
     if (k && frags[k.split('?')[0]] != null) return frags[k.split('?')[0]];
     return null;
