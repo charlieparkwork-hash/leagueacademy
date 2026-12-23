@@ -61,6 +61,12 @@ window.PROTO_CFG={"homes":{"teacher":{"en":"teacher.en.teach.html"},"admin":{"en
     if (!frags) { frags = {}; var el = document.getElementById('proto-frags'); if (el) try { frags = JSON.parse(el.textContent) || {}; } catch (e) { frags = {}; } }
     var k = fragKey(url);
     if (k && frags[k] != null) return frags[k];
+    // Room 4 has no saved copy: use another room's form for the same hour, with Room 4 picked.
+    var rm = k && k.match(/room=Room\+(\d)/);
+    if (rm) for (var i = 1; i < 5; i++) {
+      var o = frags[k.replace(/room=Room\+\d/, 'room=Room+' + i)];
+      if (o != null) return o.replace(/(<option value="Room \d") selected/, '$1').replace('<option value="Room ' + rm[1] + '"', '$& selected');
+    }
     if (k && frags[k.split('?')[0]] != null) return frags[k.split('?')[0]];
     return null;
   }

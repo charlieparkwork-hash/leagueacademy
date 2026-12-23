@@ -422,6 +422,87 @@
     if (!b) return;
     colourBy = b.getAttribute('data-by'); paint();
   });
+  /* ---------- Week board: Rooms (pick any of Room 1 to 4; each picked room is a column) ---------- */
+  // A class in a room that is not picked is never lost: the line under the buttons counts it. A lesson with no room
+  // (a level test) sits in the first free column. The pick is kept in this browser.
+  var ROOMS = [1, 2, 3, 4], roomsOn = [1, 2, 3];
+  try {
+    var kept = JSON.parse(localStorage.getItem('leagueRooms') || 'null');
+    if (Array.isArray(kept)) { kept = ROOMS.filter(function (n) { return kept.indexOf(n) >= 0; }); if (kept.length) roomsOn = kept; }
+  } catch (e) { /* storage closed: start with three */ }
+  function roomOf(a) { var m = (a.getAttribute('title') || '').match(/Room (\d)/); return m ? Number(m[1]) : 0; }
+  function emptyLane(from, n) {
+    var x = from ? from.cloneNode(true) : document.createElement('span');
+    if (!from) { x.className = 'bd-e'; x.setAttribute('aria-hidden', 'true'); return x; }
+    ['data-panel', 'aria-label', 'title'].forEach(function (k) {
+      var v = x.getAttribute(k);
+      if (v) x.setAttribute(k, v.replace(/Room( |%20|\+)\d/, 'Room$1' + n));
+    });
+    if (from.getAttribute('href') && from.getAttribute('href').charAt(0) !== '#') { x.setAttribute('href', '#proto-off'); x.setAttribute('data-proto-off', '1'); }
+    return x;
+  }
+  function roomPicker() {
+    if (root.querySelector('.cs-rooms')) return;
+    var by = root.querySelector('.cs-by'), old = root.querySelector('.fg[data-group=room]');
+    if (!by) return;
+    var d = document.createElement('div');
+    d.className = 'cs-by cs-rooms'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Rooms');
+    d.innerHTML = '<span class="cs-h" aria-hidden="true">Rooms</span><div class="seg">' + ROOMS.map(function (n) {
+      return '<button type="button" data-room="' + n + '" aria-label="Room ' + n + '">' + n + '</button>';
+    }).join('') + '</div><p class="cs-hid" role="status"></p>';
+    by.parentNode.insertBefore(d, by);
+    if (old) old.hidden = true;
+  }
+  function rooms() {
+    var bd = main.querySelector('.bd');
+    if (!bd) return;
+    roomPicker();
+    var away = {}, total = 0;
+    bd.style.setProperty('--lanes', roomsOn.length);
+    [].forEach.call(bd.querySelectorAll('.dh-ln'), function (h) {
+      h.innerHTML = roomsOn.map(function (n) { return '<span><i>Room </i>' + n + '</span>'; }).join('');
+    });
+    bd.classList.toggle('ln4', roomsOn.length === 4);
+    [].forEach.call(bd.querySelectorAll('.bd-t.ln'), function (t) {
+      if (!t._all) t._all = [].slice.call(t.children);
+      var evs = t._all.filter(function (x) { return x.classList.contains('ev'); }), gaps = {}, spare = null, put = {}, loose = [], extra = [];
+      t._all.forEach(function (x, i) { if (!x.classList.contains('ev')) { gaps[i + 1] = x; if (x.tagName === 'A') spare = spare || x; } });
+      evs.forEach(function (a) {
+        var n = roomOf(a);
+        if (!n) loose.push(a);
+        else if (roomsOn.indexOf(n) < 0) { away[n] = (away[n] || 0) + 1; total++; }
+        else if (put[n]) extra.push(a);
+        else put[n] = a;
+      });
+      loose.forEach(function (a) {
+        var free = roomsOn.filter(function (n) { return !put[n]; })[0];
+        if (free) put[free] = a; else extra.push(a);
+      });
+      t.textContent = '';
+      roomsOn.forEach(function (n) { t.appendChild(put[n] || gaps[n] || emptyLane(spare, n)); });
+      extra.forEach(function (a) { t.appendChild(a); });
+    });
+    // Phone: the same pick filters the cards.
+    [].forEach.call(main.querySelectorAll('.bd-cards .bd-s'), function (s) {
+      var shown = 0;
+      [].forEach.call(s.querySelectorAll('.ev'), function (a) { var n = roomOf(a), on = !n || roomsOn.indexOf(n) >= 0; a.hidden = !on; if (on) shown++; });
+      s.hidden = !shown;
+      var t = s.querySelector('.bd-t');
+      if (t && shown) t.className = t.className.replace(/\bn\d\b/, 'n' + Math.min(shown, 5));
+    });
+    [].forEach.call(root.querySelectorAll('.cs-rooms [data-room]'), function (b) { b.setAttribute('aria-pressed', String(roomsOn.indexOf(Number(b.getAttribute('data-room'))) >= 0)); });
+    var note = root.querySelector('.cs-hid');
+    if (note) note.textContent = total ? Object.keys(away).map(function (n) { return 'Room ' + n + ': ' + away[n]; }).join(' · ') + ' hidden' : '';
+  }
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cs-rooms [data-room]');
+    if (!b) return;
+    var n = Number(b.getAttribute('data-room')), next = roomsOn.indexOf(n) >= 0 ? roomsOn.filter(function (x) { return x !== n; }) : ROOMS.filter(function (x) { return x === n || roomsOn.indexOf(x) >= 0; });
+    if (!next.length) return; // at least one room stays
+    roomsOn = next;
+    try { localStorage.setItem('leagueRooms', JSON.stringify(roomsOn)); } catch (x) { /* not kept */ }
+    rooms();
+  });
   function boardTick() {
     var now = seoul();
     if (now.day !== root.getAttribute('data-today')) return;
@@ -439,7 +520,7 @@
     });
   }
   function init() {
-    paint(); boardTick();
+    rooms(); paint(); boardTick();
     var s = main.querySelector('[data-strip]');
     if (s && s.clientWidth) s.scrollLeft = s.clientWidth;
     var ag = main.querySelector('.cal-agenda'), td = ag && ag.querySelector('.ag-sec.today');
