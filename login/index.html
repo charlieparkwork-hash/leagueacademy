@@ -11,19 +11,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/fonts/pretendard.css">
 <link rel="stylesheet" href="/chrome.css?v=36c4ed7f">
+<link rel="stylesheet" href="/ui.css?v=6c817563">
+<script src="/ui.js?v=ecdbb498" defer></script>
 <style>
 :root{color-scheme:light;--royal:#002366;--deep:#00194A;--gold:#F0BE52;--goldt:#846018;--ink:#1E1A17;--text:#3A3430;--muted:#6B6760;--rule:#E3E6EC;--panel:#EEF1F7;--kr:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;--serif:var(--kr);--sans:var(--kr)}
 *{box-sizing:border-box;min-width:0}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#fff;color:var(--text);font:16px/1.65 var(--kr);word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}button,input,select{font:inherit}button{cursor:pointer}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.side{background:var(--royal);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,7vw,110px)}
+.side{position:relative;overflow:hidden;background:var(--royal);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,7vw,110px)}
+.side>*{position:relative}.side::after{content:"";position:absolute;right:-6%;bottom:-18%;width:min(56%,420px);aspect-ratio:2700/2920;background:#0B2E73;-webkit-mask:url(/img/shield-mask.svg) center/contain no-repeat;mask:url(/img/shield-mask.svg) center/contain no-repeat;z-index:0}.side h1,.side p,.side i{z-index:1}
 .side p{font:700 14px/1 var(--kr);color:#C9D3E6}
 .side h1{font:700 clamp(28px,3.2vw,42px)/1.35 var(--serif);margin-top:18px}
 .side i{display:block;width:56px;height:4px;background:var(--gold);margin-top:28px}
 .box{display:flex;align-items:center;justify-content:center;padding:clamp(36px,6vw,80px) max(5vw,20px)}
 form{width:100%;max-width:400px}
-.go{border-radius:999px}input{border-radius:10px!important}
+.go,input{border-radius:0}@media(max-width:1000px){.go{border-radius:16px}input{border-radius:12px!important}}
+.pwb{position:relative}.pwb input{padding-right:74px}.pwb button{position:absolute;right:2px;bottom:2px;height:48px;padding:0 16px;border:0;background:none;font:700 14px/1 var(--kr);color:var(--royal)}
+.caps{margin-top:8px;font-size:14px;color:#7A1F1F}.help p+p{margin-top:8px}
 h2{font:700 28px/1.2 var(--serif);color:var(--royal)}
 .sub{margin-top:8px;color:var(--muted);font-size:15px}
 label{display:block;margin-top:22px;font:700 14px/1 var(--kr);color:var(--ink)}
@@ -41,23 +46,23 @@ input[readonly]{background:var(--panel);border-color:var(--rule)}
 </style>
 </head>
 <body>
-<header class="hd" id="hd"><div class="hd-in">
+<a class="skip" href="#main">본문 바로가기</a><header class="hd" id="hd"><div class="hd-in">
  <a class="hd-logo" href="/" aria-label="League Academy 홈"><img src="/img/crest.svg" alt="" width="58" height="63"><span class="wm"><b>LEAGUE</b><i>ACADEMY</i></span></a>
  <nav class="hd-nav" aria-label="주 메뉴"><div class="hd-it"><a class="hd-top" href="/about/">리그 소개</a><ul><li><a href="/about/#philosophy">Our Philosophy</a></li><li><a href="/about/#roadmap">Roadmap</a></li></ul></div><div class="hd-it"><a class="hd-top" href="/curriculum/">교육 과정</a><ul><li><a href="/curriculum/#curriculum">Curriculum</a></li><li><a href="/curriculum/#prep">League Prep</a></li><li><a href="/curriculum/#system">Parent Portal</a></li></ul></div><div class="hd-it"><a class="hd-top" href="/apply/">입학 안내</a><ul><li><a href="/apply/">입학 절차</a></li><li><a href="/apply/#timetable">2월 시간표</a></li><li><a href="/apply/#form">레벨테스트 신청</a></li></ul></div><div class="hd-it"><a class="hd-top" href="/notice/">공지 사항</a><ul><li><a href="/notice/opening/">개원 안내</a></li><li><a href="/notice/level-test/">레벨테스트 안내</a></li></ul></div></nav>
- <div class="hd-ut"><a class="hd-cta" href="/apply/#form">레벨테스트 신청</a><a class="hd-login" href="/login/">로그인</a></div>
-</div></header>
-<main>
+ <div class="hd-ut"><a class="hd-cta" href="/apply/#form">레벨테스트 신청</a><a class="hd-login" href="/login/">로그인</a><button class="hd-menu" type="button" aria-expanded="false" aria-controls="mnu" aria-label="전체 메뉴"><i></i><i></i><i></i></button></div>
+</div><nav class="mnu" id="mnu" aria-label="전체 메뉴" hidden><div><a href="/about/"><b>리그 소개</b></a><a href="/about/#philosophy">Our Philosophy</a><a href="/about/#roadmap">Roadmap</a></div><div><a href="/curriculum/"><b>교육 과정</b></a><a href="/curriculum/#curriculum">Curriculum</a><a href="/curriculum/#prep">League Prep</a><a href="/curriculum/#system">Parent Portal</a></div><div><a href="/apply/"><b>입학 안내</b></a><a href="/apply/">입학 절차</a><a href="/apply/#timetable">2월 시간표</a><a href="/apply/#form">레벨테스트 신청</a></div><div><a href="/notice/"><b>공지 사항</b></a><a href="/notice/opening/">개원 안내</a><a href="/notice/level-test/">레벨테스트 안내</a></div><div><a href="/login/"><b>로그인</b></a><a href="/p/">샘플 리포트</a><a href="/refund/">환불 규정</a><a href="/privacy/">개인정보처리방침</a></div></nav></header>
+<main id="main" tabindex="-1">
 <div class="side"><p>학부모 · 선생님</p><h1>로그인하면 아이의 에세이와<br>점수를 볼 수 있습니다.</h1><i></i></div>
 <div class="box">
 <form id="f" novalidate>
 <h2 id="t">로그인</h2>
 <p class="sub" id="s" hidden></p>
 <label for="id">아이디</label><input id="id" name="id" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-<label for="pw" id="pwl">비밀번호</label><input id="pw" name="pw" type="password" autocomplete="current-password" required>
+<label for="pw" id="pwl">비밀번호</label><div class="pwb"><input id="pw" name="pw" type="password" autocomplete="current-password" required><button type="button" id="eye" aria-pressed="false" aria-controls="pw">보기</button></div><p class="caps" id="caps" hidden>Caps Lock이 켜져 있습니다.</p>
 <div id="again" hidden><label for="pw2">새 비밀번호 한 번 더</label><input id="pw2" type="password" autocomplete="new-password"></div>
 <p class="msg" id="m" role="alert" hidden></p>
 <button class="go" id="b" type="submit">로그인</button>
-<p class="help" id="h">처음이신가요? 학원에서 보내드린 링크를 열면 비밀번호를 만들 수 있습니다.<br><a href="/p/">샘플 리포트 보기 →</a></p>
+<div class="help" id="h"><p><b>처음이신가요?</b><br>학원에서 보내드린 링크를 열어 비밀번호를 만드세요.</p><p><b>비밀번호를 잊으셨나요?</b><br>학원에 새 링크를 요청해 주세요.</p><p><a href="/p/">샘플 리포트 보기 →</a></p></div>
 </form>
 </div>
 </main>
@@ -76,6 +81,9 @@ input[readonly]{background:var(--panel);border-color:var(--rule)}
 <script>
 (async()=>{const $=i=>document.getElementById(i),f=$('f'),b=$('b'),m=$('m');
 addEventListener('hashchange',()=>location.reload());
+const nx=new URLSearchParams(location.search).get('next'),home=me=>me.role!=='parent'&&['/staff/','/guide/'].includes(nx)?nx:League.home(me);
+$('eye').onclick=()=>{const v=$('pw').type==='password';[$('pw'),$('pw2')].forEach(i=>i.type=v?'text':'password');$('eye').textContent=v?'숨기기':'보기';$('eye').setAttribute('aria-pressed',v)};
+$('pw').addEventListener('keyup',e=>{$('caps').hidden=!(e.getModifierState&&e.getModifierState('CapsLock'))});
 const say=(t,ok)=>{m.textContent=t;m.className='msg'+(ok?' ok':'');m.hidden=!t};
 const E={wrong:'아이디 또는 비밀번호가 맞지 않습니다.',locked:'여러 번 틀려서 잠시 잠겼습니다. 15분 뒤에 다시 시도해 주세요.',invite:'이 링크는 이미 사용했거나 기간이 지났습니다. 학원에 새 링크를 요청해 주세요.',short:'비밀번호는 8자 이상으로 정해 주세요.',busy:'잠시 후 다시 시도해 주세요.'};
 const net='연결이 되지 않았습니다. 잠시 후 다시 시도해 주세요.';
@@ -84,14 +92,14 @@ if(h){try{const r=await League.call({action:'check',id:h[1],code:h[2]});
   if(r.ok){inv={id:h[1],code:h[2]};$('t').textContent='비밀번호 만들기';$('s').textContent='앞으로 이 아이디와 비밀번호로 로그인합니다.';$('s').hidden=false;
     $('id').value=h[1];$('id').readOnly=true;$('pwl').textContent='새 비밀번호 (8자 이상)';$('pw').autocomplete='new-password';$('again').hidden=false;b.textContent='비밀번호 만들고 시작하기';$('h').hidden=true;$('pw').focus()}
   else say(E.invite)}catch(_){say(net)}}
-else{try{const r=await League.me();if(r){location.replace(League.home(r.me));return}}catch(_){}$('id').focus()}
+else{try{const r=await League.me();if(r){location.replace(home(r.me));return}}catch(_){}$('id').focus()}
 f.addEventListener('submit',async e=>{e.preventDefault();say('');
   const id=$('id').value.trim(),pw=$('pw').value;
   if(!id||!pw)return say('아이디와 비밀번호를 입력해 주세요.');
   if(inv){if(pw.length<8)return say(E.short);if(pw!==$('pw2').value)return say('두 비밀번호가 서로 다릅니다.')}
   const t=b.textContent;b.disabled=true;b.textContent='확인하는 중…';
   try{const r=await League.call(inv?{action:'setup',id:inv.id,code:inv.code,pw}:{action:'login',id,pw});
-    if(r.ok){League.keep(r.token);history.replaceState(null,'','/login/');location.replace(League.home(r.me));return}
+    if(r.ok){League.keep(r.token);history.replaceState(null,'','/login/');location.replace(home(r.me));return}
     say(E[r.error]||net)}catch(_){say(net)}
   b.disabled=false;b.textContent=t})})();
 </script>

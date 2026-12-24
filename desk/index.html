@@ -1,3 +1,29 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@600&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;font:17px/1.7 "Noto Sans KR",sans-serif;color:#3A3430;text-align:center;padding:24px;word-break:keep-all}img{width:72px;height:auto;margin-bottom:18px}h1{font:600 44px/1.1 "Crimson Text",serif;color:#002366;margin:0 0 12px}.b{display:inline-block;margin-top:26px;background:#002366;color:#fff;text-decoration:none;padding:14px 22px;font-weight:700}.tip{max-width:440px;margin:30px auto 0;padding:18px 20px;border:1px solid #E3E6EC;border-top:4px solid #F0BE52;text-align:left;font-size:14px;color:#6E6A60}.tip b{color:#1E1A17}</style><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=https://accounts.google.com/AccountChooser?hd=leagueacademy.kr&amp;continue=https%3A%2F%2Fscript.google.com%2Fa%2Fmacros%2Fleagueacademy.kr%2Fs%2FAKfycbyH02BI14l4IOIXIqxM47n-unG6TeCFFERuu4PSM3IzcsIFaPLuv6_ZRJjmOc4iAYwa%2Fexec"><title>League Desk</title></head>
-<body><div><img src="/img/shield-gold.svg" alt="League Academy shield" style="background:#002366;padding:12px"><h1>League Desk</h1><p>리그 직원 전용입니다.<br>리그 계정으로 바로 연결됩니다.</p><a class="b" id="go" href="https://accounts.google.com/AccountChooser?hd=leagueacademy.kr&amp;continue=https%3A%2F%2Fscript.google.com%2Fa%2Fmacros%2Fleagueacademy.kr%2Fs%2FAKfycbyH02BI14l4IOIXIqxM47n-unG6TeCFFERuu4PSM3IzcsIFaPLuv6_ZRJjmOc4iAYwa%2Fexec">League Desk 열기 →</a>
-</div><script>location.replace(document.getElementById("go").href)</script></body></html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#002366">
+<title>League Desk</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/pretendard.css">
+<noscript><meta http-equiv="refresh" content="0;url=https://accounts.google.com/AccountChooser?hd=leagueacademy.kr&amp;continue=https%3A%2F%2Fscript.google.com%2Fa%2Fmacros%2Fleagueacademy.kr%2Fs%2FAKfycbyH02BI14l4IOIXIqxM47n-unG6TeCFFERuu4PSM3IzcsIFaPLuv6_ZRJjmOc4iAYwa%2Fexec"></noscript>
+<style>
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;box-sizing:border-box;padding:24px;background:#002366;color:#C9D3E6;font:500 16px/1.7 Pretendard,"Apple SD Gothic Neo",sans-serif;text-align:center;word-break:keep-all}
+img{width:76px;height:auto}h1{font-size:34px;line-height:1.2;color:#fff;margin:20px 0 10px}p{margin:0}
+.b{display:block;margin-top:28px;background:#F0BE52;color:#00194A;text-decoration:none;padding:17px 28px;font-weight:700}
+@media(max-width:1000px){.b{border-radius:16px}}
+.b:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tip{margin-top:20px;font-size:15px}[hidden]{display:none}
+</style>
+</head>
+<body><main><img src="/img/crest.svg" alt=""><h1>League Desk</h1><p id="t">리그 구글 계정으로 연결합니다.</p>
+<a class="b" id="go" href="https://accounts.google.com/AccountChooser?hd=leagueacademy.kr&amp;continue=https%3A%2F%2Fscript.google.com%2Fa%2Fmacros%2Fleagueacademy.kr%2Fs%2FAKfycbyH02BI14l4IOIXIqxM47n-unG6TeCFFERuu4PSM3IzcsIFaPLuv6_ZRJjmOc4iAYwa%2Fexec">League Desk 열기</a>
+<p class="tip" id="k" hidden>카카오톡 안에서는 구글 로그인이 되지 않습니다.<br>열리지 않으면 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.</p></main>
+<script>
+// Google refuses to sign people in inside KakaoTalk's own browser, so there the page opens in the phone's real browser instead.
+(()=>{const go=document.getElementById('go');
+if(/KAKAOTALK/i.test(navigator.userAgent)){go.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.origin+'/desk/');document.getElementById('t').textContent='휴대폰 브라우저에서 엽니다.';document.getElementById('k').hidden=false;location.href=go.href}
+else location.replace(go.href)})();
+</script></body></html>

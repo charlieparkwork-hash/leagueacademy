@@ -15,15 +15,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/fonts/pretendard.css">
 <link rel="stylesheet" href="/chrome.css?v=36c4ed7f">
-<link rel="stylesheet" href="/site.css?v=c23a7df3">
+<link rel="stylesheet" href="/site.css?v=b1001098">
+<link rel="stylesheet" href="/ui.css?v=6c817563">
+<script src="/ui.js?v=ecdbb498" defer></script>
 </head>
 <body>
-<header class="hd" id="hd"><div class="hd-in">
+<a class="skip" href="#main">본문 바로가기</a><header class="hd" id="hd"><div class="hd-in">
  <a class="hd-logo" href="/" aria-label="League Academy 홈"><img src="/img/crest.svg" alt="" width="58" height="63"><span class="wm"><b>LEAGUE</b><i>ACADEMY</i></span></a>
  <nav class="hd-nav" aria-label="주 메뉴"><div class="hd-it"><a class="hd-top" href="/about/" aria-current="page">리그 소개</a><ul><li><a href="/about/#philosophy">Our Philosophy</a></li><li><a href="/about/#roadmap">Roadmap</a></li></ul></div><div class="hd-it"><a class="hd-top" href="/curriculum/">교육 과정</a><ul><li><a href="/curriculum/#curriculum">Curriculum</a></li><li><a href="/curriculum/#prep">League Prep</a></li><li><a href="/curriculum/#system">Parent Portal</a></li></ul></div><div class="hd-it"><a class="hd-top" href="/apply/">입학 안내</a><ul><li><a href="/apply/">입학 절차</a></li><li><a href="/apply/#timetable">2월 시간표</a></li><li><a href="/apply/#form">레벨테스트 신청</a></li></ul></div><div class="hd-it"><a class="hd-top" href="/notice/">공지 사항</a><ul><li><a href="/notice/opening/">개원 안내</a></li><li><a href="/notice/level-test/">레벨테스트 안내</a></li></ul></div></nav>
- <div class="hd-ut"><a class="hd-cta" href="/apply/#form">레벨테스트 신청</a><a class="hd-login" href="/login/">로그인</a></div>
-</div></header>
-<main>
+ <div class="hd-ut"><a class="hd-cta" href="/apply/#form">레벨테스트 신청</a><a class="hd-login" href="/login/">로그인</a><button class="hd-menu" type="button" aria-expanded="false" aria-controls="mnu" aria-label="전체 메뉴"><i></i><i></i><i></i></button></div>
+</div><nav class="mnu" id="mnu" aria-label="전체 메뉴" hidden><div><a href="/about/"><b>리그 소개</b></a><a href="/about/#philosophy">Our Philosophy</a><a href="/about/#roadmap">Roadmap</a></div><div><a href="/curriculum/"><b>교육 과정</b></a><a href="/curriculum/#curriculum">Curriculum</a><a href="/curriculum/#prep">League Prep</a><a href="/curriculum/#system">Parent Portal</a></div><div><a href="/apply/"><b>입학 안내</b></a><a href="/apply/">입학 절차</a><a href="/apply/#timetable">2월 시간표</a><a href="/apply/#form">레벨테스트 신청</a></div><div><a href="/notice/"><b>공지 사항</b></a><a href="/notice/opening/">개원 안내</a><a href="/notice/level-test/">레벨테스트 안내</a></div><div><a href="/login/"><b>로그인</b></a><a href="/p/">샘플 리포트</a><a href="/refund/">환불 규정</a><a href="/privacy/">개인정보처리방침</a></div></nav></header>
+<main id="main" tabindex="-1">
 <div class="ph"><div class="in"><h1>리그 소개</h1></div></div>
 <div class="pg wide"><div class="in">
  <section id="philosophy">
@@ -35,14 +37,15 @@
   <div class="rmx">
    <p class="rbr"><span><b>Writing</b>Creative Writing<svg viewBox="0 0 44 10" width="44" height="10" aria-hidden="true"><path d="M0 5h41M36 1l6 4-6 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Essay Writing</span></p>
    <div class="rc" style="grid-column:2"><b>Pre 6</b><small>6세</small></div><div class="rc" style="grid-column:3"><b>Pre 7</b><small>7세</small></div><div class="rc" style="grid-column:4"><b>G1</b><small>초1</small></div><div class="rc" style="grid-column:5"><b>G2</b><small>초2</small></div><div class="rc" style="grid-column:6"><b>G3</b><small>초3</small></div><div class="rc" style="grid-column:7"><b>G4</b><small>초4</small></div><div class="rc" style="grid-column:8"><b>G5-중등</b><small>초5–중등</small></div><span class="rax">교재 레벨</span>
-   <div class="rgc" style="grid-row:6"><span class="lvd"><i style="background:#CF6462"></i><i style="background:#EB935C"></i></span><b>Level 1–2</b></div><div class="rp g0" style="grid-row:6;grid-column:2 / span 2"><span class="rr">Pre 6 – Pre 7 · 6–7세</span><span class="chip">Level 1–2</span><b>3문단 에세이</b><small>Essay Writing Guideline</small></div>
-   <div class="rgc" style="grid-row:5"><span class="lvd"><i style="background:#F4C95A"></i><i style="background:#92AF71"></i><i style="background:#61A995"></i></span><b>Level 3–5</b></div><div class="rp g1" style="grid-row:5;grid-column:4 / span 3"><span class="rr">G1 – G3 · 초1–초3</span><span class="chip">Level 3–5</span><b>5문단 에세이</b><small>Essay Writing Guideline</small></div>
-   <div class="rgc" style="grid-row:4"><span class="lvd"><i style="background:#7BB1E0"></i><i style="background:#7D8CC6"></i><i style="background:#AB88C9"></i><i style="background:#AA6F85"></i></span><b>Level 6–9</b></div><div class="rp g2" style="grid-row:4;grid-column:7 / span 2"><span class="rr">G4 – G5-중등 · 초4–중등</span><span class="chip">Level 6–9</span><b>5문단 에세이</b><small>Essay Writing Guideline</small></div>
+   <div class="rgc" style="grid-row:6"><span class="lvd"><i style="background:#CF6462"></i><i style="background:#EB935C"></i></span><b>Level 1–2</b></div><a class="rp g0" href="/curriculum/#lv-1" aria-label="Level 1–2 커리큘럼 보기" style="grid-row:6;grid-column:2 / span 2"><span class="rr">Pre 6 – Pre 7 · 6–7세</span><span class="chip">Level 1–2</span><b>3문단 에세이</b><small>Essay Writing Guideline</small></a>
+   <div class="rgc" style="grid-row:5"><span class="lvd"><i style="background:#F4C95A"></i><i style="background:#92AF71"></i><i style="background:#61A995"></i></span><b>Level 3–5</b></div><a class="rp g1" href="/curriculum/#lv-2" aria-label="Level 3–5 커리큘럼 보기" style="grid-row:5;grid-column:4 / span 3"><span class="rr">G1 – G3 · 초1–초3</span><span class="chip">Level 3–5</span><b>5문단 에세이</b><small>Essay Writing Guideline</small></a>
+   <div class="rgc" style="grid-row:4"><span class="lvd"><i style="background:#7BB1E0"></i><i style="background:#7D8CC6"></i><i style="background:#AB88C9"></i><i style="background:#AA6F85"></i></span><b>Level 6–9</b></div><a class="rp g2" href="/curriculum/#lv-3" aria-label="Level 6–9 커리큘럼 보기" style="grid-row:4;grid-column:7 / span 2"><span class="rr">G4 – G5-중등 · 초4–중등</span><span class="chip">Level 6–9</span><b>5문단 에세이</b><small>Essay Writing Guideline</small></a>
    <div class="rgoal"><small>목표</small><b>TOEFL · SAT</b></div>
   </div>
   <p class="note">시작 레벨은 학년이 아니라 레벨테스트 결과로 정합니다. <a href="/curriculum/">커리큘럼 보기</a></p>
  </section>
 </div></div>
+<section class="nxt"><div class="in"><div><h2>시작 레벨은 레벨테스트로 정합니다</h2><p>신청서를 남겨 주시면 영업일 기준 2일 안에 전화드립니다.</p></div><p class="go"><a class="btn royal" href="/apply/#form">레벨테스트 신청</a><a class="btn line" href="/apply/#timetable">2월 시간표</a></p></div></section>
 </main>
 <footer class="ft"><div class="ft-in">
  <div>

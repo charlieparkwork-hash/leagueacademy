@@ -11,24 +11,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/fonts/pretendard.css">
 <link rel="stylesheet" href="/chrome.css?v=36c4ed7f">
-<link rel="stylesheet" href="/site.css?v=c23a7df3">
+<link rel="stylesheet" href="/site.css?v=b1001098">
+<link rel="stylesheet" href="/ui.css?v=6c817563">
+<script src="/ui.js?v=ecdbb498" defer></script>
 <style>
 .gd .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
-.gd .cards div{background:var(--panel);border-radius:18px;padding:22px 20px 24px;border-top:4px solid var(--royal)}
-.gd .cards div.go{border-top-color:var(--gold)}
+.gd .cards a{background:var(--ice);padding:22px 20px 24px;text-decoration:none}.gd .cards a:hover{background:var(--silver)}
 .gd .cards b{display:block;color:var(--royal);font:700 18px/1.3 var(--head)}
 .gd .cards span{display:block;margin-top:8px;font-size:15px;line-height:1.6;color:var(--text)}
 .gd .cards em{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--muted)}
-.gd .must{list-style:none;padding:0;margin-top:22px}
-.gd .must li{position:relative;padding:16px 0 16px 46px;border-bottom:1px solid var(--rule)}
-.gd .must li::before{content:"!";position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--royal);font:800 17px/30px var(--head);text-align:center}
+.gd .must{list-style:none;padding:0;margin-top:22px;border-top:2px solid var(--royal)}
+.gd .must li{padding:15px 0;border-bottom:1px solid var(--rule)}
 .gd .must b{color:var(--ink)}
-.gd .ok,.gd .pr,.gd .no{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13.5px;font-weight:700;white-space:nowrap}
-.gd .ok{background:#E7F3EB;color:#1E6B3A}.gd .pr{background:#FDF3DC;color:#8A5A00}.gd .no{background:#F1F3F6;color:var(--muted)}
-.gd .lead{margin-top:14px;font-size:16px;color:var(--text)}
-.gd .tw{overflow-x:auto}
+.gd .ok,.gd .pr,.gd .no{display:inline-block;padding:3px 10px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.gd .ok{background:#E7F3EB;color:#1E6B3A}.gd .pr{background:#FDF3DC;color:#7A5200}.gd .no{background:#F1F3F6;color:var(--muted)}
+.gd .tw{overflow-x:auto}.gd .tt th,.gd .tt td{vertical-align:top}
+@media(max-width:1000px){.gd .cards a{border-radius:18px}.gd .ok,.gd .pr,.gd .no{border-radius:8px}}
 @media(max-width:900px){.gd .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.gd .cards{grid-template-columns:1fr}.gd .tt{font-size:15px}.gd .tt th,.gd .tt td{padding:12px 8px}}
+@media(max-width:560px){.gd .cards{gap:10px}.gd .cards a{padding:18px 16px}.gd .cards span{font-size:14.5px}.gd .tt{font-size:15px}.gd .tt th,.gd .tt td{padding:12px 8px}}
 </style>
 <style>html.gate body{visibility:hidden}</style>
 <script>document.documentElement.classList.add('gate')</script>
@@ -36,92 +36,75 @@
 <script>
 /* staff only: show the guide to a signed-in staff member, send everyone else to the sign-in page */
 (async()=>{let r=null;try{r=await League.me()}catch(_){}
-if(!r||r.me.role==='parent'){location.replace(r?'/my/':'/login/');return}
+if(!r||r.me.role==='parent'){location.replace(r?'/my/':'/login/?next=/guide/');return}
 document.documentElement.classList.remove('gate')})();
 </script>
 </head>
 <body>
-<header class="hd" id="hd"><div class="hd-in">
+<a class="skip" href="#main">본문 바로가기</a><header class="hd" id="hd"><div class="hd-in">
  <a class="hd-logo" href="/" aria-label="League Academy 홈"><img src="/img/crest.svg" alt="" width="58" height="63"><span class="wm"><b>LEAGUE</b><i>ACADEMY</i></span></a>
  <nav class="hd-nav" aria-label="주 메뉴"><div class="hd-it"><a class="hd-top" href="/about/">리그 소개</a><ul><li><a href="/about/#philosophy">Our Philosophy</a></li><li><a href="/about/#roadmap">Roadmap</a></li></ul></div><div class="hd-it"><a class="hd-top" href="/curriculum/">교육 과정</a><ul><li><a href="/curriculum/#curriculum">Curriculum</a></li><li><a href="/curriculum/#prep">League Prep</a></li><li><a href="/curriculum/#system">Parent Portal</a></li></ul></div><div class="hd-it"><a class="hd-top" href="/apply/">입학 안내</a><ul><li><a href="/apply/">입학 절차</a></li><li><a href="/apply/#timetable">2월 시간표</a></li><li><a href="/apply/#form">레벨테스트 신청</a></li></ul></div><div class="hd-it"><a class="hd-top" href="/notice/">공지 사항</a><ul><li><a href="/notice/opening/">개원 안내</a></li><li><a href="/notice/level-test/">레벨테스트 안내</a></li></ul></div></nav>
- <div class="hd-ut"><a class="hd-cta" href="/apply/#form">레벨테스트 신청</a><a class="hd-login" href="/login/">로그인</a></div>
-</div></header>
-<main class="gd">
-<div class="ph"><div class="in"><h1>리그아카데미 운영 안내</h1><p>원장 · 선생님 · 데스크용 · 2026년 12월 17일 기준</p></div></div>
+ <div class="hd-ut"><a class="hd-cta" href="/apply/#form">레벨테스트 신청</a><a class="hd-login" href="/login/">로그인</a><button class="hd-menu" type="button" aria-expanded="false" aria-controls="mnu" aria-label="전체 메뉴"><i></i><i></i><i></i></button></div>
+</div><nav class="mnu" id="mnu" aria-label="전체 메뉴" hidden><div><a href="/about/"><b>리그 소개</b></a><a href="/about/#philosophy">Our Philosophy</a><a href="/about/#roadmap">Roadmap</a></div><div><a href="/curriculum/"><b>교육 과정</b></a><a href="/curriculum/#curriculum">Curriculum</a><a href="/curriculum/#prep">League Prep</a><a href="/curriculum/#system">Parent Portal</a></div><div><a href="/apply/"><b>입학 안내</b></a><a href="/apply/">입학 절차</a><a href="/apply/#timetable">2월 시간표</a><a href="/apply/#form">레벨테스트 신청</a></div><div><a href="/notice/"><b>공지 사항</b></a><a href="/notice/opening/">개원 안내</a><a href="/notice/level-test/">레벨테스트 안내</a></div><div><a href="/login/"><b>로그인</b></a><a href="/p/">샘플 리포트</a><a href="/refund/">환불 규정</a><a href="/privacy/">개인정보처리방침</a></div></nav></header>
+<main id="main" tabindex="-1" class="gd">
+<div class="ph"><div class="in"><h1>운영 안내</h1><p>2026년 12월 24일 기준</p></div></div>
+<nav class="jump" aria-label="이 페이지 안에서 이동"><div class="in"><a href="#at">한눈에</a><a href="#desk">League Desk</a><a href="#login">로그인 만들기</a><a href="#rules">꼭 알아야 할 것</a><a href="#ws">Workspace</a><a href="#state">된 것과 남은 것</a></div></nav>
 <div class="pg"><div class="in">
 
- <section><h2>한눈에</h2>
+ <section id="at"><h2>한눈에</h2>
   <div class="cards">
-   <div><b>홈페이지</b><span>leagueacademy.kr. 학원 소개, 교육 과정, 입학 안내, 공지, 레벨테스트 신청.</span><em>누구나</em></div>
-   <div><b>로그인</b><span>홈페이지 오른쪽 위 로그인. 아이디와 비밀번호를 넣으면 사람마다 다른 화면이 열립니다.</span><em>학부모 · 직원</em></div>
-   <div><b>League Desk</b><span>학원 관리 화면. 반 배정, 시간표, 출결, 에세이 사진 · 점수, 수납.</span><em>직원 · League Google 계정 · leagueacademy.kr/desk</em></div>
-   <div class="go"><b>Google Workspace</b><span>학원 메일, 공유 드라이브, 캘린더, 채팅.</span><em>직원 · League Google 계정</em></div>
+   <a href="/desk/"><b>League Desk</b><span>수업 캘린더, 출결, 수납</span><em>직원</em></a>
+   <a href="/staff/"><b>직원 화면</b><span>모든 도구로 가는 첫 화면, 로그인 만들기</span><em>직원</em></a>
+   <a href="/"><b>홈페이지</b><span>학원 소개, 공지, 레벨테스트 신청</span><em>누구나</em></a>
+   <a href="/p/"><b>학부모 화면</b><span>에세이와 점수 (지금은 샘플)</span><em>학부모</em></a>
   </div></section>
 
- <section><h2>로그인하면 가는 곳</h2>
-  <div class="tw"><table class="tt"><thead><tr><th>누가</th><th>여는 화면</th><th>하는 일</th></tr></thead><tbody>
-   <tr><th>학부모</th><td>우리 아이 화면</td><td>오늘 등원 · 하원, 에세이 점수(초안 · 최종본), 숙제, 일정 · 재시험 · 보강, 공지, 수납, 상담 신청, 월간 리포트</td></tr>
-   <tr><th>선생님</th><td>오늘 수업</td><td>출결 확인, 단어 시험 점수, 숙제 확인 · 내기, 에세이 점수 입력, 월간 코멘트</td></tr>
-   <tr><th>데스크</th><td>학생 체크인</td><td>입구 태블릿 관리, 빠진 하원 처리, 상담 일정, 레벨테스트 신청 관리, 미납 안내</td></tr>
-   <tr><th>원장</th><td>한눈에</td><td>오늘 출결, 미납, 새 상담, 공지 읽음, 리포트 승인, 반 편성, 로그인 관리</td></tr>
+ <section id="desk"><h2>League Desk 쓰는 법</h2>
+  <div class="tw"><table class="tt"><thead><tr><th>하고 싶은 일</th><th>방법</th></tr></thead><tbody>
+   <tr><th>열기</th><td>leagueacademy.kr/desk. 이름@leagueacademy.kr 계정으로 로그인합니다.</td></tr>
+   <tr><th>수업 추가</th><td>Calendar에서 빈칸을 누르거나 Add class. 이름, 시간, 교실, 선생님을 넣고 Save.</td></tr>
+   <tr><th>수업 변경 · 취소</th><td>Calendar에서 수업을 누릅니다. 쉬는 날은 상태를 Cancelled로 바꿉니다.</td></tr>
+   <tr><th>매주 반복</th><td>수업을 추가할 때 반복 마지막 날짜를 넣습니다.</td></tr>
+   <tr><th>출결</th><td>Home에서 오늘 수업을 누르고, 안 온 학생만 체크를 뺀 뒤 Save.</td></tr>
+   <tr><th>수납 · 지출 · 급여</th><td>Money. 원장과 관리자만 보입니다.</td></tr>
+   <tr><th>학생 · 할 일 · 교재</th><td>More</td></tr>
   </tbody></table></div></section>
 
- <section><h2>하루 흐름</h2>
+ <section id="login"><h2>학부모 · 선생님 로그인 만들기</h2>
   <ol class="steps">
-   <li>등원<small>아이가 입구 태블릿에 출결번호 4자리 입력. 부모에게 바로 알림.</small></li>
-   <li>수업<small>선생님이 결석 · 지각 확인, 단어 시험(20점) · 숙제 체크.</small></li>
-   <li>에세이<small>원고 사진과 100점 채점을 League Desk에 올림. 부모 화면에 바로 보임.</small></li>
-   <li>하원<small>같은 번호를 한 번 더. 부모에게 하원 알림.</small></li>
+   <li><a href="/staff/">직원 화면 열기</a><small>Website logins (관리자만)</small></li>
+   <li>아이디와 이름 입력<small>영문 소문자와 숫자</small></li>
+   <li>Copy message<small>안내 문구가 함께 복사됩니다</small></li>
+   <li>카카오톡으로 보내기<small>받은 분이 비밀번호를 직접 만듭니다</small></li>
   </ol></section>
 
- <section><h2>한 달 흐름</h2>
-  <ol class="steps">
-   <li>25일<small>다음 달 수강료 청구</small></li>
-   <li>5일<small>결제 마감. 6일부터 미납 알림.</small></li>
-   <li>월말<small>출결 · 숙제 · 점수로 리포트 초안이 자동으로 생기고 선생님이 코멘트 수정</small></li>
-   <li>1–3일<small>원장 승인 후 학부모에게 발송</small></li>
-  </ol></section>
-
- <section><h2>꼭 알아야 할 것</h2>
+ <section id="rules"><h2>꼭 알아야 할 것</h2>
   <ul class="must">
-   <li><b>아이마다 출결번호 4자리.</b> 등록할 때 정해서 부모에게 알려 줍니다. 부모 화면 일정 탭에도 보입니다. 번호를 잊으면 데스크가 이름으로 처리합니다.</li>
-   <li><b>학부모 계정은 원장이 만듭니다.</b> 직원 화면에서 초대 링크를 만들어 보내면, 부모가 직접 비밀번호를 정합니다. 링크는 한 번, 14일 동안만 됩니다.</li>
-   <li><b>에세이는 두 번 채점합니다.</b> 초안과 최종본 모두 100점 만점, 같은 루브릭.</li>
-   <li><b>공지와 리포트는 원장 승인 후 나갑니다.</b> 선생님은 초안을 고치고, 보내는 것은 원장.</li>
-   <li><b>돈 정보는 원장과 관리자만.</b> 선생님 화면에는 수납이 없습니다.</li>
-   <li><b>교재비는 학원 청구서에 넣지 않습니다.</b> 학원 청구서는 교습비만. League 교재는 출판사가 따로 판매하고, 학원 자체 자료는 교습비 안에 포함.</li>
-   <li><b>직원은 League Google 계정으로만.</b> 개인 Gmail로 학생 정보를 다루지 않습니다. 2단계 인증 필수.</li>
-   <li><b>글자 크게 · English 버튼.</b> 할머니 · 할아버지는 글자 크게, 외국인 부모는 English로 볼 수 있습니다.</li>
+   <li><b>수업 일정은 League Desk 캘린더 하나만 씁니다.</b> Google Calendar는 회의용입니다.</li>
+   <li><b>초대 링크는 14일 동안 한 번만 열립니다.</b> 비밀번호를 잊으면 새 링크를 만들어 보냅니다.</li>
+   <li><b>에세이는 두 번 채점합니다.</b> First Draft와 Final Draft 모두 100점 만점, 같은 루브릭입니다.</li>
+   <li><b>돈 정보는 원장과 관리자만 봅니다.</b> 선생님 화면에는 Money가 없습니다.</li>
+   <li><b>교재비는 학원 청구서에 넣지 않습니다.</b> 학원 청구서는 교습비만 다룹니다.</li>
+   <li><b>직원은 리그 계정으로만 일합니다.</b> 개인 Gmail로 학생 정보를 다루지 않습니다.</li>
   </ul></section>
 
- <section><h2>Google Workspace</h2>
+ <section id="ws"><h2>Google Workspace</h2>
   <div class="tw"><table class="tt"><thead><tr><th>무엇</th><th>쓰는 법</th></tr></thead><tbody>
    <tr><th>계정</th><td>이름@leagueacademy.kr</td></tr>
-   <tr><th>그룹 메일</th><td>info@ (문의 · 레벨테스트 신청), admin@ (원장 · 관리자), teachers@ (선생님 전체, 선생님 계정을 만들면 추가)</td></tr>
-   <tr><th>공유 드라이브</th><td>League Academy: 전 직원, 교재 · 숙제 · 수업 자료<br>League R&D: 교재 원본, 표지, 루브릭<br>League Admin: 원장 · 관리자만, 수납 · 상담 기록</td></tr>
-   <tr><th>캘린더</th><td>League 정규반, League Prep, League 특강, League Meetings, League Academic Calendar(학부모용 학사 일정)</td></tr>
-   <tr><th>채팅</th><td>Google Chat. 직원끼리 업무 대화.</td></tr>
+   <tr><th>그룹 메일</th><td>info@ 문의와 레벨테스트 신청<br>admin@ 원장과 관리자<br>teachers@ 선생님 전체</td></tr>
+   <tr><th>공유 드라이브</th><td>League Academy: 전 직원, 교재와 수업 자료<br>League R&amp;D: 교재 원본, 표지, 루브릭<br>League Admin: 원장과 관리자만</td></tr>
+   <tr><th>채팅</th><td>Google Chat, 직원끼리 업무 대화</td></tr>
   </tbody></table></div></section>
 
- <section><h2>지금 된 것과 남은 것</h2>
+ <section id="state"><h2>된 것과 남은 것</h2>
   <div class="tw"><table class="tt"><thead><tr><th>기능</th><th>상태</th></tr></thead><tbody>
    <tr><th>홈페이지 · 레벨테스트 신청</th><td><span class="ok">운영 중</span></td></tr>
-   <tr><th>로그인 · 직원 화면 · 초대 링크</th><td><span class="ok">운영 중</span> 학부모 화면은 샘플 아이</td></tr>
-   <tr><th>League Desk</th><td><span class="ok">운영 중</span> 지금 학생 명단과 2월 시간표 들어 있음, 반 배정은 원장 확인 후</td></tr>
-   <tr><th>Google Workspace</th><td><span class="ok">운영 중</span> 무료 체험 12월 29일까지</td></tr>
-   <tr><th>출결번호 체크인 · 알림 · 수납 · 상담 · 리포트 승인</th><td><span class="pr">연습 모드</span> <a href="/practice/">leagueacademy.kr/practice</a>에서 미리 써 볼 수 있음</td></tr>
-   <tr><th>카카오 알림톡 · 카드 결제 연결</th><td><span class="no">아직</span> 업체 선택 필요</td></tr>
+   <tr><th>League Desk</th><td><span class="ok">운영 중</span></td></tr>
+   <tr><th>로그인 · 초대 링크</th><td><span class="ok">운영 중</span> 학부모 화면은 샘플 아이</td></tr>
+   <tr><th>출결번호 체크인 · 알림 · 상담 · 월간 리포트</th><td><span class="pr">연습 모드</span> <a href="/practice/">미리 써 보기</a></td></tr>
+   <tr><th>카카오 알림톡 · 카드 결제</th><td><span class="no">아직</span> 업체 선택 필요</td></tr>
    <tr><th>주소 · 전화 · 등록번호 · 교습비 게시</th><td><span class="no">아직</span> 학원 등록 후</td></tr>
   </tbody></table></div></section>
-
- <section><h2>오늘 정할 것</h2>
-  <ul class="must">
-   <li><b>출결번호 정하는 법.</b> 학원이 4자리를 정해 줄지, 부모 휴대폰 뒷자리로 할지.</li>
-   <li><b>알림 보내는 방법.</b> 카카오 알림톡 업체를 쓸지, 랠리즈 같은 학원 앱을 함께 쓸지.</li>
-   <li><b>수강료 결제 방법.</b> 카드 결제 연결(PG), 계좌이체, 결제선생 같은 서비스 중 무엇.</li>
-   <li><b>선생님 계정.</b> 누가, 언제 Google 계정과 홈페이지 로그인을 받을지.</li>
-   <li><b>입구 태블릿.</b> 한 대 살지, 남는 기기를 쓸지.</li>
-  </ul></section>
 
 </div></div>
 </main>

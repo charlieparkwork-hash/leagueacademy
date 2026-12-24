@@ -15,15 +15,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/fonts/pretendard.css">
 <link rel="stylesheet" href="/chrome.css?v=36c4ed7f">
-<link rel="stylesheet" href="/site.css?v=c23a7df3">
+<link rel="stylesheet" href="/site.css?v=b1001098">
+<link rel="stylesheet" href="/ui.css?v=6c817563">
+<script src="/ui.js?v=ecdbb498" defer></script>
 </head>
 <body>
-<header class="hd" id="hd"><div class="hd-in">
+<a class="skip" href="#main">본문 바로가기</a><header class="hd" id="hd"><div class="hd-in">
  <a class="hd-logo" href="/" aria-label="League Academy 홈"><img src="/img/crest.svg" alt="" width="58" height="63"><span class="wm"><b>LEAGUE</b><i>ACADEMY</i></span></a>
  <nav class="hd-nav" aria-label="주 메뉴"><div class="hd-it"><a class="hd-top" href="/about/">리그 소개</a><ul><li><a href="/about/#philosophy">Our Philosophy</a></li><li><a href="/about/#roadmap">Roadmap</a></li></ul></div><div class="hd-it"><a class="hd-top" href="/curriculum/">교육 과정</a><ul><li><a href="/curriculum/#curriculum">Curriculum</a></li><li><a href="/curriculum/#prep">League Prep</a></li><li><a href="/curriculum/#system">Parent Portal</a></li></ul></div><div class="hd-it"><a class="hd-top" href="/apply/">입학 안내</a><ul><li><a href="/apply/">입학 절차</a></li><li><a href="/apply/#timetable">2월 시간표</a></li><li><a href="/apply/#form">레벨테스트 신청</a></li></ul></div><div class="hd-it"><a class="hd-top" href="/notice/">공지 사항</a><ul><li><a href="/notice/opening/">개원 안내</a></li><li><a href="/notice/level-test/">레벨테스트 안내</a></li></ul></div></nav>
- <div class="hd-ut"><a class="hd-cta" href="/apply/#form">레벨테스트 신청</a><a class="hd-login" href="/login/">로그인</a></div>
-</div></header>
-<main class="h8">
+ <div class="hd-ut"><a class="hd-cta" href="/apply/#form">레벨테스트 신청</a><a class="hd-login" href="/login/">로그인</a><button class="hd-menu" type="button" aria-expanded="false" aria-controls="mnu" aria-label="전체 메뉴"><i></i><i></i><i></i></button></div>
+</div><nav class="mnu" id="mnu" aria-label="전체 메뉴" hidden><div><a href="/about/"><b>리그 소개</b></a><a href="/about/#philosophy">Our Philosophy</a><a href="/about/#roadmap">Roadmap</a></div><div><a href="/curriculum/"><b>교육 과정</b></a><a href="/curriculum/#curriculum">Curriculum</a><a href="/curriculum/#prep">League Prep</a><a href="/curriculum/#system">Parent Portal</a></div><div><a href="/apply/"><b>입학 안내</b></a><a href="/apply/">입학 절차</a><a href="/apply/#timetable">2월 시간표</a><a href="/apply/#form">레벨테스트 신청</a></div><div><a href="/notice/"><b>공지 사항</b></a><a href="/notice/opening/">개원 안내</a><a href="/notice/level-test/">레벨테스트 안내</a></div><div><a href="/login/"><b>로그인</b></a><a href="/p/">샘플 리포트</a><a href="/refund/">환불 규정</a><a href="/privacy/">개인정보처리방침</a></div></nav></header>
+<main id="main" tabindex="-1" class="h8">
 <div class="first">
 <section class="hero" aria-roledescription="carousel" aria-label="League Academy 소개">
  <div class="track">
@@ -41,7 +43,7 @@
     <p class="lab">Novel</p>
     <h2 class="t">한 달에<br>원서 한 권</h2>
     <p class="say">읽고, 단어를 익히고, 읽은 내용으로 글을 씁니다.</p>
-    <div class="go"><a class="btn royal" href="/curriculum/">커리큘럼 보기</a></div>
+    <div class="go"><a class="btn royal" href="/curriculum/#book-n">Novel 교재 보기</a></div>
    </div>
    <div class="spread"><div class="open"><img src="/img/page-n-words.jpg" alt="Novel Workbook 단어 페이지" width="840" height="1100" loading="lazy"><img src="/img/page-n-write.jpg" alt="Novel Workbook 글쓰기 페이지" width="840" height="1100" loading="lazy"></div><img class="cv" src="/img/hero/book-n.webp" alt="Holes Novel Workbook Level 6" width="640" height="909" loading="lazy"></div>
   </div></div>
@@ -72,10 +74,10 @@
   <p class="more"><a href="/about/">Our Philosophy</a><a href="/about/#roadmap">Roadmap</a></p>
  </div>
  <div class="tiles">
-  <a class="tl v" href="/curriculum/"><div class="tx"><h3>Vocabulary</h3><p>매주 새 단어 5개를 에세이에 씁니다.</p></div><img class="bk" src="/img/book-v3.webp" alt="Vocabulary Builder Level 3" width="640" height="909" loading="lazy"></a>
-  <a class="tl w" href="/curriculum/"><img class="ph" src="/img/scene-writing.jpg" alt="펼쳐 놓은 Essay Writing Guideline 교재와 연필" width="1800" height="1500" loading="lazy"><div class="tx"><h3>Writing</h3><p>Brainstorm, First Draft, Final Draft.</p></div></a>
-  <a class="tl s" href="/curriculum/"><b class="big" aria-hidden="true">1:1</b><div class="tx"><h3>Speaking</h3><p>스피치 대회 준비, 1:1 수업</p></div></a>
-  <a class="tl n" href="/curriculum/"><div class="tx"><h3>Novel</h3><p>한 달에 원서 한 권</p></div><img class="bk" src="/img/book-n.webp" alt="Holes Novel Workbook Level 6" width="640" height="909" loading="lazy"></a>
+  <a class="tl v" href="/curriculum/#book-v"><div class="tx"><h3>Vocabulary</h3><p>매주 새 단어 5개를 에세이에 씁니다.</p></div><img class="bk" src="/img/book-v3.webp" alt="Vocabulary Builder Level 3" width="640" height="909" loading="lazy"></a>
+  <a class="tl w" href="/curriculum/#book-w"><img class="ph" src="/img/scene-writing.jpg" alt="펼쳐 놓은 Essay Writing Guideline 교재와 연필" width="1800" height="1500" loading="lazy"><div class="tx"><h3>Writing</h3><p>Brainstorm, First Draft, Final Draft.</p></div></a>
+  <a class="tl s" href="/curriculum/#speech"><b class="big" aria-hidden="true">1:1</b><div class="tx"><h3>Speaking</h3><p>스피치 대회 준비, 1:1 수업</p></div></a>
+  <a class="tl n" href="/curriculum/#book-n"><div class="tx"><h3>Novel</h3><p>한 달에 원서 한 권</p></div><img class="bk" src="/img/book-n.webp" alt="Holes Novel Workbook Level 6" width="640" height="909" loading="lazy"></a>
   <div class="tl c"><b>Stronger<br> Study<br> Habits</b></div>
  </div>
 </div></section>
@@ -119,7 +121,7 @@
    <li><a href="/notice/level-test/"><span>레벨테스트 신청 안내</span><time datetime="2026-12-17">2026.12.17</time></a></li>
   </ul>
  </div>
- <div class="cta"><h2>레벨테스트 신청</h2><p>신청서를 남겨 주시면 2일 안에 전화드립니다.</p>
+ <div class="cta"><h2>레벨테스트 신청</h2><p>신청서를 남겨 주시면 영업일 기준 2일 안에 전화드립니다.</p>
  <a class="btn gold" href="/apply/#form">신청서 작성하기</a></div>
 </div></section>
 </main>
@@ -135,7 +137,7 @@
 <nav class="tab" aria-label="하단 메뉴"><a href="/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>홈</a><a href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4.5V11c0 5.2-3.6 9.7-9 11-5.4-1.3-9-5.8-9-11V6.5L12 2zm0 4.2L7 8.6V11c0 3.4 2 6.5 5 7.7 3-1.2 5-4.3 5-7.7V8.6l-5-2.4z"/></svg>리그 소개</a><a href="/curriculum/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h11a2 2 0 012 2v16a1 1 0 01-1 1H6a3 3 0 01-3-3V5a3 3 0 013-3zm0 15a1 1 0 000 2h11v-2H6zM8 6v2h7V6H8z"/></svg>교육 과정</a><a href="/apply/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>입학 안내</a><a href="/login/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>로그인</a></nav>
 <script>(()=>{const t=document.querySelector(".tab");let y=scrollY;addEventListener("scroll",()=>{const n=scrollY;if(Math.abs(n-y)<8)return;t.classList.toggle("down",n>y&&n>120);y=n},{passive:true});if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in-v");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});document.querySelectorAll(".sec>.in>*,.rep .in>*,.pg section>*,.cta .in>*,.cards>*,.es").forEach(e=>{if(e.getBoundingClientRect().top>innerHeight*.92){e.classList.add("rv");io.observe(e)}})}})();</script>
 <dialog class="bk" id="bk" aria-labelledby="bk-t"><div class="top"><img id="bk-w" alt="" width="420" height="550"><img id="bk-v" alt="" width="420" height="550"></div>
-<div class="bot"><div><h3 id="bk-t"></h3><p id="bk-p"></p></div><button class="x" type="button" id="bk-x">닫기</button></div></dialog>
+<div class="bot"><div><h3 id="bk-t"></h3><p id="bk-p"></p></div><div class="stp"><button type="button" class="nv" data-d="-1" aria-label="이전 레벨">‹</button><button type="button" class="nv" data-d="1" aria-label="다음 레벨">›</button></div><button class="x" type="button" id="bk-x">닫기</button></div></dialog>
 <script>
 (()=>{
 const mq=matchMedia('(max-width:1000px)'),rm=matchMedia('(prefers-reduced-motion:reduce)'),hov=matchMedia('(hover:hover)');
@@ -161,10 +163,11 @@ r.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);add
 const dd=document.getElementById('dd');if(dd){const n=Math.ceil((Date.UTC(2027,1,9,15)-Date.now())/864e5);if(n>0){dd.textContent='D-'+n;dd.hidden=false}}
 /* the four rubric scores count up once, when they come on screen */
 const ru=document.querySelector('.rep .rub');if(ru&&'IntersectionObserver'in window&&!rm.matches){const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();ru.querySelectorAll('b').forEach(b=>{const x=b.firstChild,n=parseInt(x.textContent),t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/900);x.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})},{threshold:.6});io.observe(ru)}
-const d=document.getElementById('bk');document.querySelectorAll('.lv,.clv').forEach(b=>b.onclick=()=>{const n=b.dataset.n;
+const d=document.getElementById('bk');const lvb=[...document.querySelectorAll('.lv,.clv')];let cur=0;const show=k=>{cur=(k+lvb.length)%lvb.length;const b=lvb[cur],n=b.dataset.n;
 d.style.setProperty('--t',b.style.getPropertyValue('--t'));document.getElementById('bk-w').src='/img/cover-w'+n+'.png';document.getElementById('bk-v').src='/img/cover-v'+n+'.png';
 document.getElementById('bk-w').alt='Essay Writing Guideline Level '+n;document.getElementById('bk-v').alt='Vocabulary Builder Level '+n;
-document.getElementById('bk-t').textContent='Level '+n+' · '+b.dataset.k;document.getElementById('bk-p').textContent='Essay Writing Guideline · Vocabulary Builder';d.showModal()});
+document.getElementById('bk-t').textContent='Level '+n+' · '+b.dataset.k;document.getElementById('bk-p').textContent='Essay Writing Guideline · Vocabulary Builder';if(!d.open)d.showModal()};
+lvb.forEach((b,k)=>b.onclick=()=>show(k));d.querySelectorAll('.nv').forEach(b=>b.onclick=()=>show(cur+ +b.dataset.d));d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 document.getElementById('bk-x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});
 document.querySelectorAll('.pick2 button').forEach(b=>b.onclick=()=>{const x=b.closest('.shelfx');x.dataset.k=b.dataset.k;x.querySelectorAll('.pick2 button').forEach(e=>e.setAttribute('aria-pressed',e===b))});let sy=null;d.addEventListener('touchstart',e=>{sy=e.touches[0].clientY},{passive:true});
 d.addEventListener('touchmove',e=>{if(sy===null||!mq.matches)return;d.style.transition='none';d.style.transform='translateY('+Math.max(0,e.touches[0].clientY-sy)+'px)'},{passive:true});
