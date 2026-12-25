@@ -67,7 +67,7 @@ body.sheet-open .proto-bar,body.modal-open .proto-bar,body.dialog-open .proto-ba
 /* Links to pages left out of the prototype look quieter, so a click that only shows "not in this prototype" is expected. */
 a[data-proto-off]:not([data-panel]){cursor:default;opacity:.6}
 
-/* Clean pages (Charlie, 21 Dec 2026: "make it 깔끔해 - there's too much AI fluff"): no keyboard hints, no Google
+/* Clean pages (21 Dec 2026): no keyboard hints, no Google
    Calendar link, no count chips in the calendar header; Appearance hides when the copy has one look. */
 .cal .keys,.cal .cs-link,.cal .cal-bar .sub .stat{display:none!important}
 .pl-one .sp-appear{display:none!important}

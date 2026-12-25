@@ -422,7 +422,7 @@
     if (!b) return;
     colourBy = b.getAttribute('data-by'); paint();
   });
-  /* ---------- Rooms and hours (Margot, 23 Dec 2026) ----------
+  /* ---------- Rooms and hours (the director, 23 Dec 2026) ----------
      Rooms 1, 2 and 3 are there every time the calendar opens; the buttons pick any of Room 1 to 4 for now (not kept).
      The left side counts plain hours (1 PM, 2 PM, ...) and a class sits at its real time, as tall as it is long.
      The week arrives as class slots, so it is laid out again here. A class in a room that is not picked is counted

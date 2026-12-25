@@ -47,7 +47,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--royal);outline-offs
 .ft-logo{gap:0.8125rem}.ft-logo img{width:3.25rem;height:3.5rem}.ft-logo .wm b{font-size:1.625rem}.ft-logo .wm i{font-size:0.53125rem;margin-top:0.3125rem}
 
 .tab{display:none}
-/* Phones and tablets up to 62.5rem wide (round 9, 19 Dec: Charlie, "it doesn't feel like an app"):
+/* Phones and tablets up to 62.5rem wide (round 9, 19 Dec):
    a compact top bar with one action, a tab bar with a marked current tab, and everything tappable reacts to the press. */
 @media(max-width:1000px){
  a,button{-webkit-tap-highlight-color:transparent}

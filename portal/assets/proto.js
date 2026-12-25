@@ -163,7 +163,7 @@ window.PROTO_CFG={"homes":{"teacher":{"en":"teacher.en.teach.html"},"admin":{"en
   var bar;
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
   function buildBar() {
-    return; // no prototype bar (Charlie, 21 Dec 2026: "i don't like the bottom prototype bar"): the look is picked under Appearance at the top, the logo leads back
+    return; // no prototype bar (21 Dec 2026): the look is picked under Appearance at the top, the logo leads back
     var roles = [['teacher', '선생님', 'Teacher'], ['admin', '관리자', 'Admin'], ['parent', '학부모', 'Parent']];
     var html = '<button type="button" class="pb-tab" aria-expanded="false" aria-controls="pb-panel"><i aria-hidden="true"></i>Prototype</button>'
       + '<div class="pb-panel" id="pb-panel"><b class="pb-title">Prototype</b>'

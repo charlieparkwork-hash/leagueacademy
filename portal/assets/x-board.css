@@ -1,5 +1,5 @@
 /* ============ Week board (src/views-calendar.js board(), src/board.js) ============
-   Charlie, 22 Dec 2026: slots down, days across; each slot of a day is one block that always looks full (one class
+   22 Dec 2026: slots down, days across; each slot of a day is one block that always looks full (one class
    fills it, two or three share it as long rectangles, four make a 2 x 2). Each class: name, the teacher's initial,
    the room and its seats as dots. The class running now fills up as it goes; those that are over go paler.
    Colours come from the lesson widget's own variables (--bg, --bg-past, --ring, --bk, --c), so every theme

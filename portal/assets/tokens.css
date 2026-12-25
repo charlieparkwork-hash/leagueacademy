@@ -28,7 +28,7 @@
   --shadow:0 18px 48px -12px rgba(0,35,102,.22),0 2px 6px rgba(0,35,102,.06);
   --shadow-s:0 6px 18px -6px rgba(0,35,102,.18);
   --panel:#fff;--panel-line:transparent;--panel-shadow:none;
-  /* Start pages (sparkportal.kr's layout): League's soft blue blend behind frosted, see-through cards. */
+  /* Start pages: League's soft blue blend behind frosted, see-through cards. */
   --sp-bg-1:#E9F0FB;--sp-bg-2:#F7F9FD;--sp-bg-3:#DFE8F7;--sp-glow-1:rgba(0,35,102,.11);--sp-glow-2:rgba(240,190,82,.16);
   --sp-card:rgba(255,255,255,.42);--sp-card-hover:rgba(255,255,255,.6);--sp-card-line:rgba(255,255,255,.78);--sp-card-edge:rgba(0,35,102,.07);--sp-shadow:rgba(0,35,102,.07);
   --sp-panel:#fff;--sp-ink:#0E2B53;--sp-muted:#566B84;--sp-rule:rgba(0,35,102,.14);
