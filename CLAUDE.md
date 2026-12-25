@@ -9,4 +9,4 @@ Read this before changing anything, whichever Claude session or account you are 
 - The real staff calendar is League Desk, at `/desk`.
 - The home page bar under the banner reads "2027년 2월 10일 OPEN" and "League 정규 | League 프렙 | Speech 1:1 | League 유학". These are the director's exact words (24 Dec 2026): do not reword or reorder them.
 - The home page "Our Philosophy" block is the League chart: "Strong Study Habits" in the centre; Vocabulary, Writing, Grammar, Novel around it; no Speech. The owner set its words and chose its look, together with the white card bar above it, on 25 Dec 2026. Do not reword or restyle either, and do not bring back the gold bar or the subject boxes, without asking the owner.
-- This repository is public. Never add real student, parent or staff details.
+- This repository is public. Never add real student, parent or staff details. That includes the notes inside the code: no people's names, no quoted messages, no names of other sites or academies. Say "the owner" or "the director", and keep the reasons in the owner's private project.
