@@ -1,0 +1,37 @@
+/* Booking a level test: the three steps, the buttons for the day and the time, and the last look before sending.
+   Only /apply/ and /thanks.html load this. The buttons are the weekday buttons of the form (.wd in site.css) with two lines in them. */
+.steps.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps small+small{margin-top:0}
+.tp{margin-top:1.625rem}
+.tp .tm{margin-top:1.375rem}
+.tp .wd p{grid-template-columns:repeat(auto-fill,minmax(6.25rem,1fr));gap:0.5rem}
+.tp .wd span{grid-auto-flow:row;gap:0.375rem;align-content:center;padding:0 0.25rem;text-align:center;white-space:nowrap}
+.tp .wd small{font:500 0.84375rem/1 var(--body);color:var(--muted)}
+.tp .wd input:checked+span small{color:var(--onroyal)}
+.tp .wd input:disabled{cursor:default}
+.tp .wd input:disabled+span{background:#F3F5F8;border-color:var(--silver);color:#69758A}
+.fm .wait{margin-top:1.625rem;min-height:14rem;place-items:center;background:var(--panel);color:var(--ink);text-align:center;padding:1rem}.fm .wait:not([hidden]){display:grid}
+.fm .lk{display:inline-block;min-width:0;width:auto;margin-top:0.875rem;padding:0.5rem 0;border:0;background:none;font:700 0.9375rem/1.4 var(--body);color:var(--royal);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:0.3125rem}
+.fm .lk[hidden]{display:none}
+.fm .lk:hover{text-decoration-color:var(--royal)}
+.fm .lk:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.fm .bad.up{margin:1.25rem 0 -0.375rem}
+.fm .sum{margin-top:1.625rem;padding:1.125rem 1.375rem;background:var(--ice);color:var(--ink);line-height:1.5}
+.fm .sum small{display:block;font-size:0.9375rem;color:var(--text)}
+.fm .sum b{display:block;font:700 1.3125rem/1.4 var(--head);color:var(--royal)}
+.fm .sum+.btn{margin-top:0.875rem}
+.msgp .when{margin-top:1.125rem;font:700 clamp(1.3125rem,3vw,1.75rem)/1.4 var(--head);color:var(--royal)}
+.msgp a.ml{color:var(--royal);font-weight:700}
+@media(max-width:1000px){
+ .fm .wait,.fm .sum{border-radius:1rem;/*keep*/}
+ .fm .lk{width:auto}
+}
+@media(max-width:700px){
+ .steps.n3{grid-template-columns:minmax(0,1fr);gap:0.625rem}
+ .steps.n3 li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1rem;align-items:start;padding:1.125rem 1.125rem 1.1875rem}
+ .steps.n3 li::before{grid-row:1/4;margin:0.0625rem 0 0}
+ .steps.n3 li>*{grid-column:2;justify-self:start}
+ .tp .wd p{grid-template-columns:repeat(4,minmax(0,1fr));gap:0.4375rem}
+ .tp .wd.tm p{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:350px){.tp .wd p{grid-template-columns:repeat(3,minmax(0,1fr))}.tp .wd.tm p{grid-template-columns:repeat(2,minmax(0,1fr))}}
