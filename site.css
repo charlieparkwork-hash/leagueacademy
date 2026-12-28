@@ -355,8 +355,10 @@ dialog.bk::backdrop{background:rgba(0,16,50,.6)}
 .flow b{font:700 clamp(1rem,1.6vw,1.25rem)/1.25 var(--body)}
 .flow span{font-size:0.875rem;line-height:1.5;opacity:.9}
 .flow.col{flex-direction:column;margin-top:0;gap:clamp(0.625rem,1.4vw,1rem)}
-.flow.col li,.flow.col li:first-child,.flow.col li:last-child{clip-path:none;border-radius:0;margin:0;padding:1.25rem 1.5rem 1.25rem 4.375rem;position:relative;background:var(--ice);color:var(--text);justify-content:center;counter-increment:f}
-.flow.col li::before{content:counter(f);position:absolute;left:1.375rem;top:calc(50% - 1.0625rem);width:2.125rem;height:2.125rem;border-radius:50%;background:var(--royal);color:#fff;display:grid;place-items:center;font:700 1rem/1 var(--body)}
+.flow.col li,.flow.col li:first-child,.flow.col li:last-child{clip-path:none;border-radius:0;margin:0;padding:1.25rem 1.5rem 1.25rem 6.125rem;position:relative;background:var(--ice);color:var(--text);justify-content:center;counter-increment:f}
+/* 01, 02, 03 as on the covers of the books: the same number shapes, with the two gold lines behind them */
+:root{--n1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-26 0 412 272'%3E%3Cpath fill='%23F0BE52' d='M-26 91H386V104H-26ZM-26 112H386V123H-26Z'/%3E%3Cpath fill='%23002366' fill-rule='evenodd' d='M39 0H130L169 41V231L130 272H39L0 231V41ZM55 35L36 55V217L55 237H114L131 219V53L114 35Z'/%3E%3Cpath fill='%23002366' transform='translate(191)' d='M75 0H110V238H164V272H20V238H73V42L16 69L0 37Z'/%3E%3C/svg%3E");--n2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-26 0 412 272'%3E%3Cpath fill='%23F0BE52' d='M-26 91H386V104H-26ZM-26 112H386V123H-26Z'/%3E%3Cpath fill='%23002366' fill-rule='evenodd' d='M39 0H130L169 41V231L130 272H39L0 231V41ZM55 35L36 55V217L55 237H114L131 219V53L114 35Z'/%3E%3Cpath fill='%23002366' transform='translate(191)' d='M2 89V41L40 0H125L164 40V112L49 238H134V198H168V272H0V240L126 100V53L108 35H57L36 56V89Z'/%3E%3C/svg%3E");--n3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-26 0 412 272'%3E%3Cpath fill='%23F0BE52' d='M-26 91H386V104H-26ZM-26 112H386V123H-26Z'/%3E%3Cpath fill='%23002366' fill-rule='evenodd' d='M39 0H130L169 41V231L130 272H39L0 231V41ZM55 35L36 55V217L55 237H114L131 219V53L114 35Z'/%3E%3Cpath fill='%23002366' transform='translate(191)' d='M1 89V40L39 0H124L162 41V116L145 135L169 160V231L130 272H39L0 231V183H34V215L55 237H114L131 219V171L113 153H51V118H110L124 104V53L106 35H55L35 56V89Z'/%3E%3C/svg%3E")}
+.flow.col li::before{content:"";position:absolute;left:1.375rem;top:calc(50% - 1.15625rem);width:3.5rem;height:2.3125rem;background:var(--n1) center/contain no-repeat}.flow.col li:nth-child(2)::before{background-image:var(--n2)}.flow.col li:nth-child(3)::before{background-image:var(--n3)}
 .flow.col b{color:var(--royal)}.flow.col span{font-size:0.96875rem;opacity:1}
 /* inside pages of the books */
 .pages{margin-top:1.375rem;display:grid;gap:clamp(0.75rem,1.6vw,1.125rem)}
@@ -497,7 +499,7 @@ dialog.zoom .x{display:block;margin:0.875rem auto 0;min-height:2.75rem;padding:0
  .flow{flex-direction:column;gap:0.5rem}
  .flow li,.flow li:first-child,.flow li:last-child{clip-path:none;border-radius:0;margin:0;padding:1rem 1.125rem;flex:none}
  .flow li.br{flex:none;padding-block:0.75rem;flex-direction:row;align-items:baseline;gap:0.625rem}
- .flow.col li,.flow.col li:first-child,.flow.col li:last-child{padding:1rem 1.125rem 1rem 4rem;border-radius:0}
+ .flow.col li,.flow.col li:first-child,.flow.col li:last-child{padding:1rem 1.125rem 1rem 5.125rem;border-radius:0}.flow.col li::before{left:1rem;width:3.125rem;height:2.0625rem;top:calc(50% - 1.03125rem)}
  .bkrow{grid-template-columns:minmax(0,1fr);border-radius:0}
  .bh{grid-template-columns:auto 1fr;align-items:center;column-gap:0.875rem}
  .bh img{grid-row:1/3;width:3.875rem;margin:0}
