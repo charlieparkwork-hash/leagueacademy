@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- https://leagueacademy.kr/qr/ is printed on the poster as a QR code: never rename or remove this page.
+     What stands on it can change at any time without a new poster.
+     It looks like the poster on purpose: the same line, headline, picture and yellow. When the poster changes, this page changes with it.
+     Two things can be done here: the level test (the form of /apply/: form.js) and the information session for parents (the form of /seminar/: seminar.js). /qr/#seminar opens the second one.
+     data-from="poster" tells the office that the family came from the poster. After the last day of the session its half goes away by itself. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>레벨테스트 · 학부모 설명회 신청 | League Academy 리그아카데미</title>
+<meta name="description" content="대치 빅3 출신이 설계한 진짜 영어, 리그 아카데미. 레벨테스트와 학부모 설명회를 신청하세요.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="League Academy 리그아카데미">
+<meta property="og:title" content="레벨테스트 · 학부모 설명회 신청 | 리그 아카데미"><meta property="og:description" content="도곡역 2번 출구 도보 1분 · 2027.02.10 정규반 개강"><meta property="og:url" content="https://leagueacademy.kr/qr/">
+<meta property="og:image" content="https://leagueacademy.kr/img/og-poster.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="apple-touch-icon" href="/img/touch-180.png">
+<link rel="preload" as="image" href="/img/poster-desk.webp" fetchpriority="high">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/pretendard.css">
+<link rel="stylesheet" href="/chrome.css?v=23baf776">
+<link rel="stylesheet" href="/site.css?v=610bf301">
+<link rel="stylesheet" href="/book.css?v=dacf5147">
+<style>
+:root{--sun:#FFCC25;--night:#00184A}
+html{scroll-padding:1rem 0 7.5rem}
+body{background:#fff}
+.qr{max-width:34rem;margin:auto}
+/* the poster: its first line, its headline and its picture */
+.po{text-align:center}
+.po .top{display:flex;align-items:center;justify-content:center;gap:0.75rem;padding:0.625rem 1rem 0;color:var(--night);font:700 clamp(0.75rem,3.5vw,0.9375rem)/1 var(--body);letter-spacing:-.02em;white-space:nowrap}
+.po .top a{display:flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;padding-right:0.75rem;border-right:1px solid var(--dusty)}
+.po .top img{width:1.875rem;height:auto}
+.po .wm b{font-size:1.125rem}.po .wm i{font-size:0.4375rem;margin-top:0.1875rem}
+.po h1{position:relative;margin-top:0.75rem;color:var(--night);font-weight:850;font-size:clamp(1.4375rem,6.9vw,2.25rem);line-height:1.34;letter-spacing:-.035em}
+.po h1 b{position:relative;z-index:0;display:inline-block;font-weight:inherit;padding:0 0.18em}
+.po h1 b::before{content:"";position:absolute;z-index:-1;inset:0.08em 0 0.06em;background:var(--sun);transform:skewX(-9deg)}
+.po h1 span{position:relative;white-space:nowrap}
+.po h1 svg{position:absolute;overflow:visible;fill:none;stroke:#FDB813;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.po .star{left:100%;top:-0.12em;width:1.32em;height:1.1em;margin-left:0.16em}
+.po .line{left:0;top:100%;width:72%;height:0.24em;margin-top:-0.12em}
+.po .pic{width:100%;height:12rem;height:clamp(9.5rem,calc(100svh - 30.25rem),16rem);object-fit:cover;object-position:50% 30%;margin-top:0.375rem;-webkit-mask-image:linear-gradient(#0000,#000 14%);mask-image:linear-gradient(#0000,#000 14%)}
+/* the two forms, where the poster has its yellow box and the QR code. The yellow band holds the choice between them. */
+.qf{position:relative;margin:-1.75rem 0 0;background:#fff;border-radius:1.375rem 1.375rem 0 0}
+.sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.5rem;padding:0.6875rem;background:var(--sun);border-radius:1.375rem 1.375rem 0 0}
+.sw button{display:grid;align-content:center;justify-items:center;gap:0.375rem;min-height:3.875rem;padding:0.5rem 0.25rem;border:0;border-radius:0.875rem;background:#fff9;color:var(--night);font:800 clamp(1.125rem,5vw,1.3125rem)/1.1 var(--body);letter-spacing:-.035em;white-space:nowrap}
+.sw small{font:600 clamp(0.75rem,3.4vw,0.875rem)/1.1 var(--body);letter-spacing:-.02em}
+.sw [aria-selected=true]{background:var(--night);color:#fff}
+.sw button:focus-visible{outline:3px solid var(--night);outline-offset:2px}
+.over .sw{grid-template-columns:minmax(0,1fr)}.over #q-seminar{display:none}
+.qf .bd{padding:1.0625rem 1.25rem 0}
+.qf .fm{margin:0}.qf .g{margin-top:0}.qf .sd+.g,.qf .sd+.bad+.g{margin-top:1rem}
+.qf .fm label,.qf .wd legend{font-size:0.90625rem}.qf .g input[type=text],.qf .g input[type=tel],.qf .g select{height:3.125rem;margin-top:0.4375rem}.qf .g .wd p{margin-top:0.4375rem}.qf .g .wd span{height:3.125rem}
+.qf .tp{margin-top:1.375rem}
+.qf .go{position:sticky;bottom:0;z-index:5;margin:0.875rem -1.25rem 0;padding:0.875rem 1.25rem calc(0.625rem + env(safe-area-inset-bottom));background:linear-gradient(#fff0,#fff 0.875rem)}
+.qf .go .btn{width:100%;min-height:3.5rem;font-size:1.125rem;border-radius:1rem}
+.qf .go p{margin-top:0.4375rem;min-height:1.25rem;text-align:center;font-size:0.875rem;line-height:1.25rem}
+.qf .off{animation:slip .36s ease-in both}@keyframes slip{to{opacity:0;transform:translateY(1rem)}}
+/* after signing up for the session */
+.qd{padding:1.5rem 0 1.25rem;text-align:center;outline:none}
+.qd svg{width:3.25rem;height:3.25rem;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.qd circle{stroke:var(--sun)}.qd path{stroke:var(--night);stroke-width:3.5}
+.qd h2{margin-top:0.625rem;color:var(--night);font-weight:800;font-size:1.5rem}
+.qd p{margin-top:0.625rem;text-wrap:balance}.qd .when{color:var(--night);font:800 1.375rem/1.4 var(--body);letter-spacing:-.02em}.qd .ivm{color:var(--muted);font-size:0.9375rem}
+.qd .btn{width:100%;min-height:3.5rem;margin-top:1.25rem;font-size:1.125rem;border-radius:1rem}
+/* the marker, the star and the line are drawn once, as if by hand */
+@media(prefers-reduced-motion:no-preference){
+ .po h1 b::before{animation:mark .55s .25s cubic-bezier(.6,0,.2,1) backwards;transform-origin:0 50%}
+ .po h1 path{stroke-dasharray:1;animation:draw .7s .75s ease-out backwards}.po .line path{animation-delay:.95s}
+}
+@keyframes mark{from{transform:skewX(-9deg) scaleX(0)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* the foot of the poster */
+.pf{margin-top:1.25rem;background:var(--night);color:#fff;padding:1.625rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));text-align:center}
+.pf b{display:block;color:var(--sun);font-size:1.375rem;line-height:1.3;letter-spacing:-.01em}
+.pf .ad{margin-top:0.5rem;font-size:0.9375rem;line-height:1.6}
+.pf .ln{margin-top:0.75rem}.pf a{display:inline-block;padding:0.5rem 0.625rem;color:#fff}
+.pf small{display:block;margin-top:0.5rem;color:var(--onroyal);font-size:0.8125rem}
+/* on a computer: the poster on the left, the form on the right, both from the same line down, so that nothing moves when the open times come in */
+@media(min-width:901px){
+ html{scroll-padding:1rem 0}
+ .qr{--top:clamp(2.5rem,calc(50vh - 23rem),9rem);max-width:none;min-height:100vh;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:1fr auto;column-gap:clamp(2rem,4vw,4rem);align-items:start}
+ .po{position:sticky;top:0;justify-self:end;width:min(100%,46rem);padding:var(--top) 0 2.5rem 2rem;text-align:left}
+ .po .top{justify-content:flex-start;padding:0;font-size:1.0625rem;gap:1rem}.po .top a{padding-right:1rem}.po .top img{width:2.75rem}.po .wm b{font-size:1.5rem}.po .wm i{font-size:0.5rem}
+ .po h1{margin-top:1.5rem;font-size:clamp(2.125rem,3.6vw,3.125rem)}.po h1 b{margin-left:-0.06em}
+ .po .pic{height:auto;aspect-ratio:1024/625;margin-top:1.125rem;border-radius:0 0 1.5rem 1.5rem}
+ .qf{justify-self:start;width:min(100% - 2rem,29rem);margin:var(--top) 2rem 2.5rem 0;border-radius:1.5rem;box-shadow:0 1.25rem 3.25rem rgba(0,24,74,.16)}
+ .sw{border-radius:1.5rem 1.5rem 0 0;padding:0.875rem}.sw button{min-height:4.5rem}
+ .qf .bd{padding:1.5rem 1.75rem 1.25rem}
+ .qf input[type=text],.qf input[type=tel],.qf select,.qf .wd p span,.qf .why,.qf .pv p{border-radius:0.75rem}.qf .mo,.qf .sk{border-radius:1.25rem}
+ .qf .ca{grid-template-columns:minmax(0,1fr);gap:1.375rem}.qf .g{gap:1rem 0.875rem}.qf .tp .wd.tm p{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .qf .go{position:static;margin:1.375rem 0 0;padding:0;background:none}
+ .pf{grid-column:1/-1;margin:0;display:flex;justify-content:center;gap:0.75rem 2.5rem;align-items:center;flex-wrap:wrap;padding:1.5rem 2rem;text-align:left}.pf .ad,.pf .ln,.pf small{margin:0}
+}
+</style>
+</head>
+<body>
+<main class="qr" id="main">
+ <div class="po">
+  <p class="top"><a href="/"><img src="/img/crest.svg" alt="" width="58" height="63"><span class="wm"><b>LEAGUE</b> <i>ACADEMY</i></span></a>뉴욕 출신 대치동 프렙 원장</p>
+  <h1><span>대치 빅3 출신이 설계한<svg class="star" viewBox="0 0 48 40" aria-hidden="true"><path pathLength="1" d="M15 9l5.2 8.6 10-1.6-6.6 7.7 4.6 9.2-9.6-3.7-7.6 6.7.7-10.1-8.6-5.4 9.9-2.3z"/><path pathLength="1" d="M30 10l5-6M35.500 17l9-3.500M36 24.500l7 .8"/></svg></span><br><b>진짜 영어</b>, <span>리그 아카데미<svg class="line" viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6C36 2 78 1.500 118 3"/></svg></span></h1>
+  <img class="pic" src="/img/poster-desk.webp" alt="리그 교재를 옆에 두고 영어 에세이를 쓰는 아이" width="1024" height="625" fetchpriority="high">
+ </div>
+ <section class="qf" id="form"><h2 class="sr">신청</h2>
+  <div class="sw" role="tablist" aria-label="신청하실 내용">
+   <button type="button" role="tab" id="q-level" aria-controls="p-level" aria-selected="true">레벨테스트<small>지필 + 인터뷰</small></button>
+   <button type="button" role="tab" id="q-seminar" aria-controls="p-seminar" aria-selected="false" tabindex="-1">학부모 설명회<small>2월 4·5·6일 오전 10시</small></button>
+  </div>
+  <div class="bd" id="p-level" role="tabpanel" aria-labelledby="q-level">
+  <form class="fm" name="level-test" data-from="poster" method="POST" action="/thanks.html">
+   <div class="g k"><label>학생 이름<input id="f-student" type="text" name="student" required autocomplete="off" maxlength="60"></label>
+   <label>현재 학년<select id="f-grade" name="grade" required><option value="">선택</option><option>6세</option><option>7세</option><option>예비 초1</option><option>초1</option><option>초2</option><option>초3</option><option>초4</option><option>초5</option><option>초6</option><option>중1</option><option>중2</option><option>중3</option><option>기타</option></select></label>
+   <label><span id="f-place">학교 이름</span><input id="f-school" type="text" name="school" required autocomplete="off" maxlength="40"></label>
+   <label>학부모 연락처<input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" required placeholder="010-0000-0000"></label></div>
+   <p class="kid" id="f-kid" role="status" hidden>6–7세와 예비 초1은 시험 없이 학부모 상담만 진행합니다.</p>
+   <div class="tp">
+    <p class="bad up" id="f-tbad" role="alert" hidden></p>
+    <div class="sk" id="f-wait" role="status"><span class="sr">예약 시간을 불러오는 중입니다.</span><i></i><b></b></div>
+    <div class="ca" id="f-pick" hidden>
+     <div class="mo"><div class="mh"><button id="f-prev" type="button"></button><b id="f-month" aria-live="polite"></b><button id="f-later" type="button"></button></div>
+      <p class="wk" aria-hidden="true"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i></p>
+      <fieldset><legend class="sr">날짜</legend><div class="ds" id="f-days"></div></fieldset></div>
+     <div class="hr"><fieldset class="wd tm" id="f-hours"><legend><span id="f-on"></span><small id="f-long"></small></legend><p id="f-times"></p></fieldset><button class="lk" id="f-none" type="button">원하시는 시간이 없으신가요?</button></div>
+    </div>
+    <p class="why" id="f-why" hidden></p>
+    <button class="lk" id="f-back" type="button" hidden></button>
+   </div>
+   <label class="ck" id="privacy"><input id="f-privacy" type="checkbox" name="privacy" value="동의" required autocomplete="off"><span>개인정보 수집·이용에 동의합니다.</span></label>
+   <details class="pv"><summary>레벨테스트와 상담에만 사용하며, 상담 종료 후 1년 이내에 파기합니다. <u>자세히</u></summary><p><b>항목</b> 학생 이름, 학년, 학교(유치원) 이름, 학부모 연락처, 예약 시간, 신청 경로(포스터)<br><b>목적</b> 레벨테스트 예약과 안내, 상담<br><b>보유 기간</b> 상담 종료 후 1년<br>동의를 거부하실 수 있으며, 이 경우 신청이 제한됩니다. <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a></p></details>
+   <div class="go" id="f-go"><span class="bad" id="f-bad" role="alert" hidden></span><button class="btn royal" type="submit">신청하기</button><p id="f-next"></p></div>
+  </form></div>
+  <div class="bd" id="p-seminar" role="tabpanel" aria-labelledby="q-seminar" hidden><div id="s-card">
+  <form class="fm" name="seminar" method="POST">
+    <fieldset class="wd sd" id="s-days"><legend>날짜 <small>모두 오전 10시</small></legend><p><label><input type="radio" name="day" value="2027-02-04 10:00" data-w="2월 4일(목) 오전 10시"><span><small>목요일</small>2월 4일</span></label><label><input type="radio" name="day" value="2027-02-05 10:00" data-w="2월 5일(금) 오전 10시"><span><small>금요일</small>2월 5일</span></label><label><input type="radio" name="day" value="2027-02-06 10:00" data-w="2월 6일(토) 오전 10시"><span><small>토요일</small>2월 6일</span></label></p></fieldset>
+    <div class="g k"><label>학부모 이름<input id="s-name" type="text" name="name" required maxlength="60" autocomplete="name"></label>
+    <label>자녀 학년<select id="s-grade" name="grade" required><option value="">선택</option><option>6세</option><option>7세</option><option>예비 초1</option><option>초1</option><option>초2</option><option>초3</option><option>초4</option><option>초5</option><option>초6</option><option>중1</option><option>중2</option><option>중3</option><option>기타</option></select></label>
+    <label>연락처<input id="s-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" required placeholder="010-0000-0000"></label>
+    <fieldset class="wd two"><legend>참석 인원</legend><p><label><input type="radio" name="people" value="1" checked><span>1명</span></label><label><input type="radio" name="people" value="2"><span>2명</span></label></p></fieldset></div>
+    <label class="ck"><input id="s-privacy" type="checkbox" name="privacy" value="동의" required autocomplete="off"><span>개인정보 수집·이용에 동의합니다.</span></label>
+    <details class="pv"><summary>설명회 안내에만 사용하며, 설명회 종료 후 1년 이내에 파기합니다. <u>자세히</u></summary><p><b>항목</b> 학부모 이름, 연락처, 자녀 학년, 참석 날짜와 인원<br><b>목적</b> 설명회 안내, 참석 확인<br><b>보유 기간</b> 설명회 종료 후 1년<br>동의를 거부하실 수 있으며, 이 경우 신청이 제한됩니다. <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a></p></details>
+    <div class="go"><span class="bad" id="s-bad" role="alert" hidden></span><button class="btn royal" type="submit">신청하기</button><p class="pl">여천빌딩 5층 501호 · 도곡역 2번 출구 도보 1분</p></div>
+  </form>
+   <div class="qd" id="s-done" tabindex="-1" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M15 24.5l6.5 6.5L33.5 18"/></svg><h2>신청되었습니다</h2>
+    <p id="s-ok"><b class="when" id="s-day"></b><br>여천빌딩 5층 501호<br>도곡역 2번 출구 도보 1분</p>
+    <p id="s-wait" hidden>좌석이 마감되어 대기자로 접수되었습니다.<br>자리가 나면 문자로 안내해 드리겠습니다.</p>
+    <p id="s-who"></p>
+    <p class="ivm">날짜나 인원을 바꾸시려면 같은 연락처로 다시 신청해 주세요.</p>
+    <button class="btn royal" id="q-more" type="button">레벨테스트도 신청하기</button></div>
+  </div></div>
+ </section>
+ <footer class="pf"><b>2027.02.10 정규반 개강</b><p class="ad">서울 강남구 남부순환로 2909 여천빌딩 5층 501호<br>도곡역 2번 출구 도보 1분</p><p class="ln"><a href="/apply/?from=poster#timetable">2월 시간표</a><a href="/">홈페이지</a><a href="/privacy/">개인정보처리방침</a></p><small>리그아카데미 · 교습과목 외국어(영어)</small></footer>
+</main>
+<script src="/form.js?v=3bf36aba" defer></script>
+<script src="/seminar.js?v=17ecdf0b" defer></script>
+<script>/* the choice between the two forms. The number and the grade typed in one of them are there in the other too. */
+(()=>{const $=i=>document.getElementById(i),T=[$('q-level'),$('q-seminar')],P=[$('p-level'),$('p-seminar')],same=[['f-phone','s-phone'],['f-grade','s-grade']];
+const open=k=>{T.forEach((t,i)=>{t.setAttribute('aria-selected',i===k);t.tabIndex=i===k?0:-1;P[i].hidden=i!==k});same.forEach(p=>{const to=$(p[k]),of=$(p[1-k]);if(!to.value&&of.value){to.value=of.value;to.dispatchEvent(new Event('change',{bubbles:true}))}});history.replaceState(null,'',k?'#seminar':location.pathname+location.search)};
+T.forEach((t,i)=>{t.addEventListener('click',()=>open(i));t.addEventListener('keydown',e=>{if(!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();open(1-i);T[1-i].focus()})});
+$('q-more').addEventListener('click',()=>{open(0);$('form').scrollIntoView({block:'start'});T[0].focus({preventScroll:true})});
+if(location.hash==='#seminar')addEventListener('DOMContentLoaded',()=>{if(!document.documentElement.classList.contains('over'))open(1)})})();</script>
+</body>
+</html>
