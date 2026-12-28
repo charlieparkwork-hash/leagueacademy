@@ -15,9 +15,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/fonts/pretendard.css">
 <link rel="stylesheet" href="/chrome.css?v=ff3cf854">
-<link rel="stylesheet" href="/site.css?v=6ed49405">
+<link rel="stylesheet" href="/site.css?v=aa04169c">
 <link rel="stylesheet" href="/ui.css?v=6c817563">
-<link rel="stylesheet" href="/book.css?v=5132df66">
+<link rel="stylesheet" href="/book.css?v=dacf5147">
 <script src="/ui.js?v=ecdbb498" defer></script>
 </head>
 <body>
@@ -38,29 +38,29 @@
  <section id="fee"><h2>교습비</h2>
   <table class="fee"><thead><tr><th scope="col">수업</th><th scope="col">시간</th><th scope="col">교습비</th></tr></thead><tbody><tr><th scope="row">정규반</th><td>주 2회 · 1회 3시간</td><td>개원 전 안내</td></tr><tr><th scope="row">League Prep</th><td>1회 1시간 50분 · 주&nbsp;1회부터</td><td>개원 전 안내</td></tr><tr><th scope="row">Speech 1:1</th><td>1:1 수업</td><td>개원 전 안내</td></tr></tbody></table>
   <p class="note">교습비는 확정되는 대로 이 표에 올려 드리겠습니다. 교습비 반환은 법정 기준을 따릅니다. <a href="/refund/">환불 규정 보기</a></p></section>
- <section id="form"><h2>레벨테스트 · 상담 신청</h2>
+ <section id="form"><h2>레벨테스트 신청</h2>
   <form class="fm" name="level-test" method="POST" action="/thanks.html">
-   <p class="after" id="f-say">날짜와 시간을 고르시면 바로 예약됩니다. 장소는 문자로 알려 드립니다.</p>
-   <p class="bad up" id="f-tbad" role="alert" hidden></p>
-   <p class="wait" id="f-wait" role="status">예약할 수 있는 시간을 불러오는 중입니다.</p>
-   <div class="tp" id="f-pick" hidden>
-    <fieldset class="wd"><legend>날짜</legend><p id="f-days"></p></fieldset><button class="lk" id="f-more" type="button" hidden></button>
-    <fieldset class="wd tm"><legend>시간</legend><p id="f-times"></p></fieldset><button class="lk" id="f-none" type="button">맞는 시간이 없으신가요?</button>
-   </div>
-   <div id="f-ask" hidden><div class="g">
-    <fieldset class="wd"><legend>희망 요일</legend><p><label><input type="checkbox" data-day="월"><span>월</span></label><label><input type="checkbox" data-day="화"><span>화</span></label><label><input type="checkbox" data-day="수"><span>수</span></label><label><input type="checkbox" data-day="목"><span>목</span></label><label><input type="checkbox" data-day="금"><span>금</span></label><label><input type="checkbox" data-day="토"><span>토</span></label></p></fieldset>
-    <label>희망 시간<input id="f-when" type="text" name="when" maxlength="60" placeholder="예: 오후 4시 이후"></label></div>
+   <div class="g k"><label>학생 이름<input id="f-student" type="text" name="student" required autocomplete="off" maxlength="60"></label>
+   <label>현재 학년<select id="f-grade" name="grade" required><option value="">선택</option><option>6세</option><option>7세</option><option>예비 초1</option><option>초1</option><option>초2</option><option>초3</option><option>초4</option><option>초5</option><option>초6</option><option>중1</option><option>중2</option><option>중3</option><option>기타</option></select></label>
+   <label><span id="f-place">학교 이름</span><input id="f-school" type="text" name="school" required autocomplete="off" maxlength="40"></label>
+   <label>학부모 연락처<input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" required placeholder="010-0000-0000"></label>
+   <label class="w">희망 수업<select id="f-cls"><option value="">상담 후 결정</option><option>정규반 Level 1–2</option><option>정규반 Level 3–5</option><option>정규반 Level 6–9</option><option>League Prep</option><option>Speech 1:1</option><option>League 유학</option></select></label></div>
+   <p class="kid" id="f-kid" role="status" hidden>6–7세와 예비 초1은 시험 없이 학부모 상담만 진행합니다.</p>
+   <div class="tp">
+    <p class="bad up" id="f-tbad" role="alert" hidden></p>
+    <div class="sk" id="f-wait" role="status"><span class="sr">예약 시간을 불러오는 중입니다.</span><i></i><b></b></div>
+    <div class="ca" id="f-pick" hidden>
+     <div class="mo"><div class="mh"><button id="f-prev" type="button"></button><b id="f-month" aria-live="polite"></b><button id="f-later" type="button"></button></div>
+      <p class="wk" aria-hidden="true"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i></p>
+      <fieldset><legend class="sr">날짜</legend><div class="ds" id="f-days"></div></fieldset></div>
+     <div class="hr"><fieldset class="wd tm" id="f-hours"><legend><span id="f-on"></span><small id="f-long"></small></legend><p id="f-times"></p></fieldset><button class="lk" id="f-none" type="button">원하시는 시간이 없으신가요?</button></div>
+    </div>
+    <p class="why" id="f-why" hidden></p>
     <button class="lk" id="f-back" type="button" hidden></button>
    </div>
-   <div class="g"><label>학생 이름<input id="f-student" type="text" name="student" required autocomplete="off" placeholder="예: 홍길동"></label>
-   <label>현재 학년<select id="f-grade" name="grade" required><option value="">선택</option><option>6세</option><option>7세</option><option>초1</option><option>초2</option><option>초3</option><option>초4</option><option>초5</option><option>초6</option><option>중1</option><option>중2</option><option>중3</option><option>기타</option></select></label>
-   <label>학부모 연락처<input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" required placeholder="010-0000-0000"></label>
-   <label>희망 수업<select id="f-cls"><option value="">아직 모르겠어요</option><option>정규반 Level 1–2</option><option>정규반 Level 3–5</option><option>정규반 Level 6–9</option><option>League Prep</option><option>Speech 1:1</option><option>League 유학</option></select></label></div>
-   <p class="kid" id="f-kid" role="status" hidden>6–7세는 레벨테스트를 보지 않습니다. 학부모 상담으로 진행합니다.</p>
-   <label class="ck" id="privacy"><input id="f-privacy" type="checkbox" name="privacy" value="동의" required><span>개인정보 수집·이용에 동의합니다.<small>수집 항목: 학생 이름, 학년, 학부모 연락처, 희망 수업, 예약한 시간 또는 희망 요일·시간 · 목적: 레벨테스트 예약, 일정 안내와 상담 · 보유 기간: 상담 종료 후 1년 이내 파기. 동의하지 않으실 경우 신청이 제한될 수 있습니다. <a href="/privacy/" target="_blank" rel="noopener">전문 보기</a></small></span></label>
-   <p class="bad" id="f-bad" role="alert" hidden></p>
-   <p class="sum" id="f-sum" role="status" hidden><b></b><small></small></p>
-   <button class="btn royal" type="submit">예약하기</button>
+   <label class="ck" id="privacy"><input id="f-privacy" type="checkbox" name="privacy" value="동의" required autocomplete="off"><span>개인정보 수집·이용에 동의합니다.</span></label>
+   <details class="pv"><summary>레벨테스트와 상담에만 사용하며, 상담 종료 후 1년 이내에 파기합니다. <u>자세히</u></summary><p><b>항목</b> 학생 이름, 학년, 학교(유치원) 이름, 학부모 연락처, 희망 수업, 예약 시간, 신청 경로(포스터)<br><b>목적</b> 레벨테스트 예약과 안내, 상담<br><b>보유 기간</b> 상담 종료 후 1년<br>동의를 거부하실 수 있으며, 이 경우 신청이 제한됩니다. <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a></p></details>
+   <div class="go" id="f-go"><span class="bad" id="f-bad" role="alert" hidden></span><button class="btn royal" type="submit">신청하기</button><p id="f-next"></p></div>
   </form></section>
 </div></div>
 </main>
@@ -75,6 +75,6 @@
 </div></footer>
 <nav class="tab" aria-label="하단 메뉴"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>홈</a><a href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4.5V11c0 5.2-3.6 9.7-9 11-5.4-1.3-9-5.8-9-11V6.5L12 2zm0 4.2L7 8.6V11c0 3.4 2 6.5 5 7.7 3-1.2 5-4.3 5-7.7V8.6l-5-2.4z"/></svg>리그 소개</a><a href="/curriculum/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h11a2 2 0 012 2v16a1 1 0 01-1 1H6a3 3 0 01-3-3V5a3 3 0 013-3zm0 15a1 1 0 000 2h11v-2H6zM8 6v2h7V6H8z"/></svg>교육 과정</a><a href="/apply/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>입학 안내</a><a href="/login/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>로그인</a></nav>
 <script>(()=>{const t=document.querySelector(".tab");let y=scrollY;addEventListener("scroll",()=>{const n=scrollY;if(Math.abs(n-y)<8)return;t.classList.toggle("down",n>y&&n>120);y=n},{passive:true});if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in-v");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});document.querySelectorAll(".sec>.in>*,.rep .in>*,.pg section>*,.cta .in>*,.cards>*,.es").forEach(e=>{if(e.getBoundingClientRect().top>innerHeight*.92){e.classList.add("rv");io.observe(e)}})}})();</script>
-<script src="/form.js?v=09e869a3" defer></script>
+<script src="/form.js?v=3bf36aba" defer></script>
 </body>
 </html>
