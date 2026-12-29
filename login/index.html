@@ -81,7 +81,7 @@ input[readonly]{background:var(--panel);border-color:var(--rule)}
 <script>
 (async()=>{const $=i=>document.getElementById(i),f=$('f'),b=$('b'),m=$('m');
 addEventListener('hashchange',()=>location.reload());
-const nx=new URLSearchParams(location.search).get('next'),home=me=>me.role==='teacher'&&!me.google&&nx!=='/guide/'?'/staff/classes/':me.role!=='parent'&&['/staff/','/guide/'].includes(nx)?nx:League.home(me);
+const nx=new URLSearchParams(location.search).get('next'),home=me=>me.role==='teacher'&&!me.google&&nx!=='/guide/'&&nx!=='/staff/leveltest/'?'/staff/classes/':me.role!=='parent'&&['/staff/','/guide/','/staff/leveltest/'].includes(nx)?nx:League.home(me);
 $('eye').onclick=()=>{const v=$('pw').type==='password';[$('pw'),$('pw2')].forEach(i=>i.type=v?'text':'password');$('eye').textContent=v?'숨기기':'보기';$('eye').setAttribute('aria-pressed',v)};
 $('pw').addEventListener('keyup',e=>{$('caps').hidden=!(e.getModifierState&&e.getModifierState('CapsLock'))});
 const say=(t,ok)=>{m.textContent=t;m.className='msg'+(ok?' ok':'');m.hidden=!t};

@@ -107,6 +107,8 @@ const IC={desk:'<path d="M3 5h18v15H3zM3 10h18M8 2v5M16 2v5M8 14h3M8 17h6"/>',ma
 const SAY={desk:['League Desk','Calendar, attendance'+(me.role==='admin'?', money':'')],calendar:['Google Calendar','Meetings only']};
 const tile=l=>'<a class="tile'+(l.k==='desk'?' main':'')+'" href="'+esc(kr(l.u))+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">'+(IC[l.k]||IC.drive)+'</svg><span><b>'+esc((SAY[l.k]||[l.t])[0])+'</b><span>'+esc((SAY[l.k]||[0,l.d])[1])+'</span></span>'+(l.k==='desk'?'<em>Open</em>':'')+'</a>';
 const grp=(t,L)=>L.length?'<h2 class="gh">'+t+'</h2><div class="tiles">'+L.map(tile).join('')+'</div>':'';
+// level test scores: a page of this website, for the teacher who typed them and for the yes of an admin
+IC.scores='<path d="M5 3h14v18H5zM8.5 12.5l2.5 2.5 4.5-5"/>';r.links.push({k:'scores',t:'Level test scores',d:me.role==='admin'?'Say yes to the level, send the result':'Type the scores of the children you tested',u:'/staff/leveltest/'});
 $('tiles').innerHTML=grp('Every day',r.links.filter(l=>!l.admin))+grp('Admins only',r.links.filter(l=>l.admin));
 $('main').hidden=false;
 if(me.role!=='admin')return;

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Level test scores | League Academy</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#002366">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--blue:#002366;--ink:#131B2E;--line:#D5DEEB;--red:#B42318;--pale:#EEF2F8;--gold:#F0BE52;--green:#1B6B3A}
+*{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 1.1rem;min-height:3.4rem;border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:center;gap:.55rem;font-family:Georgia,"Times New Roman",serif;color:var(--blue);font-size:1.12rem;letter-spacing:.14em;line-height:1}
+.mark img{height:2.2rem;width:auto}.mark small{display:block;font-size:.53rem;letter-spacing:.34em;margin-top:.22rem}
+.who{position:relative}#me{display:flex;align-items:center;gap:.6rem;border:0;background:none;padding:.3rem 0;min-height:2.75rem;min-width:2.75rem;justify-content:flex-end}
+#av{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:600;font-size:.95rem}
+#mn{position:absolute;right:0;top:calc(100% + .3rem);z-index:9;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 40px rgba(0,20,60,.22);padding:.35rem;width:max-content;max-width:80vw}
+#mn p{margin:0;padding:.55rem .8rem;border-bottom:1px solid var(--line)}#mn a{display:block;padding:.7rem .8rem;border-radius:7px;color:var(--ink);text-decoration:none}#mn a:hover{background:#E4ECF8}
+main{max-width:44rem;margin:0 auto;padding:0 1rem 7rem}
+.say{padding:3rem .4rem;text-align:center;font-size:1.1rem;margin:0}.say button,.say a{display:block;margin:1.2rem auto 0}
+.b,.g{border:1px solid #B9C6DA;border-radius:8px;background:#fff;padding:.55rem 1.1rem;min-height:2.9rem;color:var(--blue);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.b{background:var(--blue);border-color:var(--blue);color:#fff}.g:hover{background:var(--pale)}.b:disabled,.g:disabled{opacity:.45;cursor:default}
+h1{font-size:1.55rem;font-weight:700;letter-spacing:-.015em;margin:1.1rem 0 .2rem;line-height:1.2}
+h2{font-size:1.08rem;font-weight:700;margin:0 0 .5rem;color:var(--blue)}
+.sub{margin:0 0 .6rem}.hint{margin:.1rem 0 .7rem;font-size:.95rem}
+.back{display:inline-flex;align-items:center;gap:.3rem;border:0;background:none;color:var(--blue);font-weight:600;padding:.9rem .2rem .2rem;min-height:2.75rem}
+/* the list */
+.grp{margin-top:1.3rem}.grp h2{display:flex;align-items:baseline;gap:.5rem}.grp h2 small{font-weight:600;font-size:.9rem;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr auto;gap:.1rem .8rem;align-items:center;width:100%;text-align:left;border:1px solid #B9C6DA;border-radius:10px;background:#fff;padding:.7rem .9rem;margin-top:.5rem;min-height:4rem}
+.row:hover{background:#F5F8FC}.row:disabled{background:#F6F7F9;cursor:default}
+.row .wh{font-size:.95rem;font-variant-numeric:tabular-nums}.row .nm{font-weight:700;font-size:1.12rem}.row .nm i{font-style:normal;font-weight:500;font-size:.98rem;margin-left:.45rem}
+.row .st{grid-row:1 / span 2;grid-column:2;font-weight:600;font-size:.95rem;border-radius:999px;padding:.25rem .7rem;background:var(--pale);color:var(--blue);white-space:nowrap}
+.row .st.do{background:var(--blue);color:#fff}.row .st.ok{background:#E3F1E7;color:var(--green)}.row .st.wait{background:#FDF1D3;color:#6B4C0C}
+.none{margin:.5rem 0 0}
+/* a card of the form */
+.card{border:1px solid #B9C6DA;border-radius:12px;padding:1rem 1rem 1.1rem;margin-top:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.7rem}
+label{display:block;font-weight:600;font-size:.95rem}
+select,input[type=text],input[type=number],textarea{display:block;width:100%;margin-top:.3rem;border:1px solid #8FA0BA;border-radius:8px;background:#fff;padding:.55rem .7rem;min-height:2.9rem;font-weight:400;font-size:1rem}
+textarea{min-height:5rem;resize:vertical;line-height:1.45}
+.tq{margin:.2rem 0 .7rem 1.2rem;padding:0}.tq li{margin-bottom:.3rem}
+.ra{margin:0 0 .9rem;padding:.7rem .85rem;background:var(--pale);border-radius:8px}.ra b{display:block;font-size:.9rem;color:var(--blue)}
+.iv{margin-top:.75rem}.iv>b{display:block;margin-bottom:.3rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.chip{border:1px solid #8FA0BA;border-radius:8px;background:#fff;min-width:2.9rem;min-height:2.9rem;padding:0 .6rem;font-weight:600;font-variant-numeric:tabular-nums}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}.chip.sg{box-shadow:inset 0 -4px 0 var(--gold)}
+.stp{margin:.3rem 0 0;font-size:.95rem;min-height:1.35rem}
+.route{margin:.8rem 0 0;padding:.65rem .85rem;background:#FDF4DE;border-radius:8px}.route button{margin:.5rem 0 0;display:flex}
+.qg{margin-top:.9rem}.qg .gt{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .6rem;margin-bottom:.35rem}.qg .gt span{font-size:.92rem}.qg .gt em{font-style:normal;font-weight:600;margin-left:auto;font-size:.92rem}
+.qs{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+.qb{border:1px solid #8FA0BA;border-radius:8px;background:#fff;min-height:3.1rem;padding:.2rem 0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.qb b{font-size:1.05rem}.qb i{font-style:normal;font-size:.85rem}
+.qb.x{background:#FBE3E0;border-color:var(--red);color:var(--red)}.qb.x b{text-decoration:line-through}
+.er{padding:.8rem 0 .2rem;border-top:1px solid var(--line)}.er:first-child{border-top:0;padding-top:.2rem}
+.el{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.35rem}.el span{font-size:.92rem}
+.num{width:4.6rem!important;margin-top:0!important;text-align:center;font-weight:600}.num.two{border:2px solid var(--blue)}
+.ck{display:flex;align-items:flex-start;gap:.6rem;margin-top:.9rem;font-weight:500}.ck input{width:1.35rem;height:1.35rem;margin:.05rem 0 0;flex:none;accent-color:var(--blue)}
+.warn{margin:.8rem 0 0;padding:.65rem .85rem;background:#FBE3E0;border-radius:8px;color:#7A1A12;font-weight:600}
+.note{margin:.8rem 0 0;padding:.65rem .85rem;background:var(--pale);border-radius:8px}
+.done{margin-top:1rem;padding:.9rem 1rem;background:#E3F1E7;border-radius:12px}.done b{color:var(--green)}.done p{margin:.3rem 0 0}
+/* the line that stays at the bottom */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid #B9C6DA;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom))}
+.bar>div{max-width:42rem;margin:0 auto;display:flex;align-items:center;gap:.7rem}.bar p{margin:0;flex:1;font-size:.95rem;font-weight:600}.bar .b,.bar .g{flex:none}
+/* the result, for the director */
+.tot{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.4rem 1.4rem}.tot .big b{font-size:2.9rem;font-weight:700;color:var(--blue);line-height:1;font-variant-numeric:tabular-nums}.tot .big span{font-weight:600;margin-left:.3rem}
+.pts{display:flex;gap:1.1rem}.pts div span{display:block;font-size:.88rem;font-weight:600}.pts b{font-size:1.25rem;color:var(--blue)}.pts i{display:block;font-style:normal;font-size:.82rem}
+.band{margin:.7rem 0 0;font-weight:700}.flags{margin:.5rem 0 0 1.1rem;padding:0}.flags li{margin-bottom:.25rem}
+.sug{margin:.2rem 0 .7rem}.kv{margin:.7rem 0 0}.kv b{font-weight:600}
+details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointer;min-height:2.4rem;display:flex;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:'';flex:none;width:.5rem;height:.5rem;margin:0 .65rem 0 .15rem;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}details[open]>summary::before{transform:rotate(45deg);margin-top:-.2rem}details label{margin-top:.7rem}details.grp{margin-top:1.3rem}details.grp summary h2{margin:0}
+#pv{display:block;width:100%;max-width:24rem;height:auto;margin:.8rem auto 0;border:1px solid var(--line);border-radius:10px}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+#print{display:none}
+@media print{body>*:not(#print){display:none!important}#print{display:block}#print img{display:block;width:100%;page-break-after:always}@page{size:A4;margin:0}}
+@media (min-width:44rem){.qs{grid-template-columns:repeat(5,4.2rem)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark"><img src="/img/crest.svg" alt=""><span>LEAGUE<small>ACADEMY</small></span></div>
+  <div class="who" hidden><button type="button" id="me" aria-haspopup="true" aria-expanded="false"><span id="nm"></span><i id="av"></i></button>
+    <div id="mn" hidden><p id="em"></p><a href="/staff/" id="hm">Staff page</a><a href="/" id="out">Sign out</a></div></div>
+</header>
+<main id="main"><p class="say">Loading the level tests…</p></main>
+<div id="print" aria-hidden="true"></div>
+<script src="/auth.js"></script>
+<script>
+/* League level test: the sums. No words for families and no looks here.
+   K is the paper's keys.json, D the kit's data (levels, classes, rules). Works in the browser and in node.
+   The writing is scored on the rows of the paper itself (keys.json, forms.X.gN.writing): four rows for the short writing of Papers 1 and 2,
+   the six parts of the essay on Papers 3 to 5. */
+(function (root) {
+  'use strict';
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+  const half = (n) => Math.round(n * 2) / 2;
+  const PARTS = ['Hook', 'Bridge', 'Thesis', 'Body', 'Conclusion', 'Language'];
+  /* the writing of one paper. A key file from before the evening of 29 December 2026 has one essay rubric for every paper */
+  const writing = (P, K) => P.writing || { kind: 'essay', rows: K.essay.rubric.map((r) => ({ name: r.part, points: r.max, says: r.says, times: r.part === 'Body' ? 3 : 1 })), rubricTotal: K.essay.rubricTotal, points: K.points.essay, floor: K.essay.floor };
+  /* the numbers a teacher types: one for each row, and one for each reason where a row is scored three times. steps: [points, what earns them] */
+  const boxes = (W, D) => W.rows.reduce((out, r, i) => { const t = r.times || 1, steps = r.steps ? r.steps.map((s) => [s.points, s.says]) : (D && D.STEPS && D.STEPS[r.name]) || []; for (let k = 0; k < t; k++) out.push({ row: i, part: r.name, label: t > 1 ? `Reason ${k + 1}` : r.name, max: r.points / t, steps }); return out; }, []);
+  const fit = (e, n) => Array.from({ length: n }, (_, i) => Math.max(0, +(e && e[i]) || 0));
+  /* one reader's numbers, row by row. Where there is too little to judge, Language stops at 10:
+     an essay of fewer than five sentences, which the teacher ticks; on Papers 1 and 2 one sentence only, which the score for Sentences says by itself. */
+  function rows(e, W, B, ticked, D) {
+    const v = W.rows.map(() => 0); B.forEach((b, i) => { v[b.row] += Math.min(e[i], b.max); });
+    const li = W.rows.findIndex((r) => r.name === 'Language'), one = D.ONE_SENTENCE; let short = false, cap = null;
+    if (W.kind === 'essay') { short = !!ticked; cap = D.SHORT_LANGUAGE; }
+    else if (one) { const si = W.rows.findIndex((r) => r.name === one.row), st = si < 0 ? null : W.rows[si].steps; short = !!st && st.length > 1 && v[si] <= st[1].points; cap = one.language; }
+    if (short && li >= 0 && cap != null) v[li] = Math.min(v[li], cap);
+    return { v, short };
+  }
+  function score(rec, K, D) {
+    const P = K.forms[rec.form][rec.paper], Q = P.questions, w = rec.wrong || [], W = writing(P, K), B = boxes(W, D);
+    const got = (q) => (w[q.n - 1] ? 0 : q.points);
+    const vq = Q.filter((q) => q.part === 'vocabulary'), rq = Q.filter((q) => q.part === 'reading');
+    const vocab = sum(vq.map(got)), reading = sum(rq.map(got));
+    const A = rows(fit(rec.essay, B.length), W, B, rec.short, D), A2 = rec.essay2 ? rows(fit(rec.essay2, B.length), W, B, rec.short, D) : null, a = A.v, b = A2 ? A2.v : null;
+    const parts = a.map((v, i) => (b ? half((v + b[i]) / 2) : v));
+    const rubric = b ? Math.round((sum(a) + sum(b)) / 2) : sum(a);
+    const essay = rubric * W.points / W.rubricTotal, total = vocab + reading + essay;
+    const at = (t) => { let k = 0; D.BAND_FROM.forEach((f, i) => { if (t >= f) k = i; }); return k; };
+    let band = at(total);
+    const capped = band > 1 && essay < W.floor; if (capped) band = 1;
+    const nextFrom = D.BAND_FROM[at(total) + 1], under = nextFrom ? nextFrom - total : null;
+    const near = !capped && under !== null && under > 0 && under <= D.NEAR;
+    const iv = rec.iv && rec.iv.every((m) => m >= 1) ? rec.iv : null;   // the talk goes by the school grade, not by the paper
+    const lifted = near && !!b && !!iv && iv.every((m) => m >= 3);
+    if (lifted) band += 1;
+    const skills = Object.entries(K.reading.countedAs).map(([name, list]) => { const of = rq.filter((q) => list.includes(q.skill)); return { key: name, got: of.filter((q) => !w[q.n - 1]).length, max: of.length, lost: sum(of.map((q) => q.points - got(q))) }; });
+    const ep = W.rows.map((r, i) => ({ key: r.name, got: parts[i], max: r.points, lost: (r.points - parts[i]) * W.points / W.rubricTotal }));
+    const vo = { key: 'Vocabulary', got: vq.filter((q) => !w[q.n - 1]).length, max: vq.length, lost: K.points.vocabulary - vocab };
+    const all = [vo, ...skills, ...ep];
+    const best = all.reduce((x, y) => (y.got / y.max > x.got / x.max ? y : x)), next = all.reduce((x, y) => (y.lost > x.lost ? y : x));
+    const suggested = D.LEVEL[rec.paper][band], level = rec.chosen || suggested;
+    return { vocab, reading, rubric, essay, total, band, capped, near, under, nextFrom, needSecond: near && !b, lifted, iv, skills, parts: ep, vo, best, next, perfect: next.lost === 0, suggested, level, overruled: !!rec.chosen && rec.chosen !== suggested, right: { vocab: vo.got, reading: rq.filter((q) => !w[q.n - 1]).length }, paper: P, writing: W, boxes: B, rubricTotal: W.rubricTotal, short: A.short || !!(A2 && A2.short) };
+  }
+  const blank = (K) => ({ id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: '', grade: '', date: '', form: 'A', paper: 'g1', teacher: '', wrong: Array(30).fill(false), essay: boxes(writing(K.forms.A.g1, K)).map(() => 0), essay2: null, short: false, iv: [0, 0, 0], chosen: 0, why: '', comment: '', tip: '', extra: '', price: '', first: '' });
+  root.LT = { score, blank, PARTS, sum, writing, boxes };
+  if (typeof module !== 'undefined') module.exports = root.LT;
+})(typeof window !== 'undefined' ? window : globalThis);
+;
+/* League level test: every Korean word a family reads on the result. The names and the tips for home are those of the
+   parents' report of 27 December 2026 (settings.js there); the lines on levels, classes and the interview are new. */
+(function (root) {
+  'use strict';
+  const jong = (w) => { const c = w.charCodeAt(w.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 > 0; };
+  const NUM_JONG = { 1: true, 2: false, 3: true, 4: false, 5: false, 6: true, 7: true, 8: true, 9: false }; // 일 이 삼 사 오 육 칠 팔 구
+  const KO = {
+    iga: (w) => w + (jong(w) ? '이' : '가'),
+    lvEun: (n) => `Level ${n}${NUM_JONG[n] ? '은' : '는'}`,
+    names: {
+      Vocabulary: ['어휘', '단어의 뜻과 쓰임을 압니다'],
+      'Main idea and details': ['중심 내용과 세부 정보', '글이 무엇을 말하는지 찾습니다'],
+      Sequence: ['순서 파악', '일이 일어난 순서를 압니다'],
+      'Context clues': ['문맥으로 뜻 파악', '모르는 단어의 뜻을 앞뒤 문장에서 찾습니다'],
+      Inference: ['추론과 결론', '글에 바로 쓰이지 않은 뜻을 읽습니다'],
+      Hook: ['첫 문장', '읽고 싶게 시작합니다'],
+      Bridge: ['연결 문장', '첫 문장과 주제문을 잇습니다'],
+      Thesis: ['주제문', '의견과 이유 세 가지를 밝힙니다'],
+      Body: ['본론', '이유마다 예시로 뒷받침합니다'],
+      Conclusion: ['결론', '의견을 다시 정리해 마칩니다'],
+      Language: ['언어 사용', '문법, 철자, 단어를 바르게 씁니다'],
+      // Papers 1 and 2: the short writing
+      Answer: ['질문에 답하기', '묻는 말에 알맞게 답합니다'],
+      Sentences: ['문장 쓰기', '뜻이 통하는 문장을 씁니다'],
+      Reasons: ['이유 쓰기', '왜 그런지 이유를 씁니다'],
+    },
+    tips: {
+      Vocabulary: ['단어의 뜻부터 넓힙니다.', '새 단어를 배우면 그 단어로 한 문장을 말해 보게 해 주세요.'],
+      'Main idea and details': ['글의 중심 내용부터 잡습니다.', '책을 읽은 뒤 “한 문장으로 말하면 무슨 이야기야?”라고 물어봐 주세요.'],
+      Sequence: ['일의 순서부터 잡습니다.', '책을 읽은 뒤 “처음에는? 그다음에는? 마지막에는?”이라고 물어봐 주세요.'],
+      Inference: ['글 속에 숨은 뜻부터 읽습니다.', '책을 읽다가 한 번 멈추고 “왜 그랬을까? 어떻게 알았어?”라고 물어봐 주세요.'],
+      'Context clues': ['모르는 단어의 뜻을 짐작하는 연습부터 합니다.', '모르는 단어가 나오면 사전을 찾기 전에 앞뒤 문장을 다시 읽게 해 주세요.'],
+      Hook: ['첫 문장부터 다듬습니다.', '좋아하는 책의 첫 문장을 함께 읽고, 왜 재미있는지 이야기해 주세요.'],
+      Bridge: ['첫 문장과 주제문을 잇는 연습부터 합니다.', '의견을 말하기 전에 배경을 한 문장으로 먼저 말하게 해 주세요.'],
+      Thesis: ['주제문부터 또렷하게 씁니다.', '의견을 말할 때 “이유 세 가지는 뭐야?”라고 물어봐 주세요.'],
+      Body: ['본론에 예시를 더합니다.', '아이가 이유를 말하면 “예를 들면?”이라고 한 번 더 물어봐 주세요.'],
+      Conclusion: ['글을 맺는 연습부터 합니다.', '이야기를 마칠 때 “그래서 하고 싶은 말은?”이라고 물어봐 주세요.'],
+      Language: ['문장을 바르게 쓰는 연습부터 합니다.', '쓴 글을 소리 내어 읽으며 틀린 곳을 스스로 찾게 해 주세요.'],
+      Answer: ['질문에 맞는 답부터 씁니다.', '글을 쓰기 전에 “무엇을 묻는 질문이야?”라고 먼저 물어봐 주세요.'],
+      Sentences: ['문장을 하나씩 늘려 갑니다.', '오늘 있었던 일을 영어 문장 세 개로 말해 보게 해 주세요.'],
+      Reasons: ['이유를 덧붙이는 연습부터 합니다.', '아이가 좋아하는 것을 말하면 “왜?”라고 한 번 더 물어봐 주세요.'],
+    },
+    marks: {
+      'Understands the questions': ['질문 이해', ['한국어 설명이나 여러 번의 반복이 필요합니다', '다시 말해 주거나 천천히 말하면 이해합니다', '보통 속도의 질문을 이해합니다', '이어지는 질문까지 모두 이해합니다']],
+      'Answers in sentences': ['문장으로 답하기', ['단어로 답합니다', '짧은 말로 답하고, 도와주면 한 문장을 말합니다', '완전한 문장으로 답합니다', '여러 문장을 이어 말하고 이유도 스스로 덧붙입니다']],
+      'Reads aloud': ['소리 내어 읽기', ['글자를 하나씩 소리 내어 읽습니다', '단어마다 끊어서 읽습니다', '의미 단위로 읽고 실수가 적습니다', '뜻을 살려 자연스럽게 읽습니다']],
+    },
+    area: { reading: '글을 읽고 내용을 이해합니다', writing: '자기 생각을 글로 씁니다' },
+    writingTitle: (n) => `글쓰기 ${['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟'][n] || n} 항목`,
+    talk: '시작할 반은 상담에서 함께 정합니다.',
+    ask: '자세한 결과가 궁금하시면 편하게 말씀해 주세요.',
+    grade: (g) => (g ? (g[0] === '초' ? '초등 ' : '중등 ') + g.slice(1) + '학년' : ''),
+    date: (iso) => { const m = /^(\d+)-(\d+)-(\d+)$/.exec(iso || ''); return m ? `${+m[1]}년 ${+m[2]}월 ${+m[3]}일` : ''; },
+    day: (d) => `${d.getMonth() + 1}월 ${d.getDate()}일(${'일월화수목금토'[d.getDay()]})`,
+    num: (n) => (Math.round(n * 2) / 2).toString(),
+  };
+  root.KO = KO; if (typeof module !== 'undefined') module.exports = KO;
+})(typeof window !== 'undefined' ? window : globalThis);
+;
+/* League level test: from a child's scores to what the family reads. One place for it, so that the score screen in the office
+   and the scores page on the website make the same result. K is the paper's keys.json, D the kit's data, KO the Korean words.
+   No looks here (mom.js draws) and no sums (core.js adds up). Works in the browser and in node. */
+(function (root) {
+  'use strict';
+  const GRADES = ['초1', '초2', '초3', '초4', '초5', '초6', '중1', '중2', '중3'], PAPERS = ['g1', 'g2', 'g3', 'g4', 'g5'];
+  const iso = (s) => { const m = /^(\d+)-(\d+)-(\d+)$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+  const paperFor = (g) => PAPERS[Math.min(4, Math.max(0, GRADES.indexOf(g)))];
+  function make(K, D, KO) {
+    const classOf = (lv) => D.CLASSES.find((c) => lv >= c.from && lv <= c.to);
+    // The talk comes before the paper and goes by the school grade. Its three marks say whether the paper fits.
+    const talkOf = (rec) => { const g = rec.grade ? paperFor(rec.grade) : rec.paper; return D.INTERVIEW[g] ? g : null; };
+    function route(rec) {
+      const g = talkOf(rec); if (!g || !rec.iv.every((m) => m >= 1)) return null;
+      const i = PAPERS.indexOf(g), to = rec.iv.every((m) => m <= D.ROUTE.low) ? Math.max(0, i - 1) : rec.iv.every((m) => m >= D.ROUTE.high) ? Math.min(PAPERS.length - 1, i + 1) : i;
+      return { paper: PAPERS[to], step: to - i };
+    }
+    // the first class the child can come to: the first day of that class after the test, and never before the opening
+    function firstClass(rec, cls) {
+      let d = iso(D.OPENING); const t = iso(rec.date); if (t) { const n = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1); if (n > d) d = n; }
+      for (let i = 0; i < 14; i++) { if (cls.weekdays.includes(d.getDay())) return KO.day(d); d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); } return '';
+    }
+    // x: what is not in the record: { shield, photo (pictures), retest, contact (lines under every result) }
+    function model(rec, r, x) {
+      x = x || {};
+      const s = (v) => String(v == null ? '' : v).trim(), nm = (p) => KO.names[p.key][0], ratio = (p) => p.got / p.max;
+      const talk = rec.paper === 'g1' && r.band === 0 && !rec.chosen, cls = talk ? null : classOf(r.level);
+      const tag = (p) => (p.key === r.best.key && ratio(p) >= 0.5 ? { tag: '가장 잘한 부분' } : p.key === r.next.key && !r.perfect ? { tag: '다음 목표', gold: true } : {});
+      const row = (p) => Object.assign({ name: nm(p), what: KO.names[p.key][1], ratio: ratio(p) }, tag(p));
+      const tip = KO.tips[r.next.key], rt = s(x.retest), ivn = K.interview.rows;
+      // one strength, and only a true one: the best part of the paper when at least half of it is right, otherwise the best mark of the talk when it is 3 or 4
+      const top = r.iv ? r.iv.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0])[0] : null;
+      const good = r.perfect ? { title: '모든 영역', text: '모든 문제를 맞혔습니다.' }
+        : ratio(r.best) >= 0.5 ? { title: nm(r.best), text: KO.names[r.best.key][1] + '.' }
+        : top && top[0] >= 3 ? { title: KO.marks[ivn[top[1]]][0], text: KO.marks[ivn[top[1]]][1][top[0] - 1] + '.' } : null;
+      return {
+        shield: x.shield || null, name: s(rec.name), gradeLine: [KO.grade(rec.grade), KO.date(rec.date)].filter(Boolean).join(' · '),
+        talk, levelName: talk ? '상담 후 배정' : `Level ${r.level}`, heroNote: talk ? KO.talk : '',
+        offer: cls ? { title: cls.name, rows: [['수업', `${cls.days} ${cls.time}`], ['첫 수업', s(rec.first) || firstClass(rec, cls)]], more: [s(rec.extra), s(rec.price)].filter(Boolean) } : null,
+        good, step: r.perfect ? null : { title: tip[0], text: s(rec.tip) || tip[1] },
+        areas: [{ name: '어휘', what: KO.names.Vocabulary[1], ratio: r.vo.got / r.vo.max }, { name: '독해', what: KO.area.reading, ratio: r.right.reading / (r.paper.questions.length - r.vo.max) }, { name: '글쓰기', what: KO.area.writing, ratio: r.rubric / r.rubricTotal }],
+        reading: r.skills.map(row), essay: r.parts.map(row), writingTitle: KO.writingTitle(r.parts.length),
+        iv: r.iv ? ivn.map((n, i) => ({ name: KO.marks[n][0], what: KO.marks[n][1][r.iv[i] - 1], dots: r.iv[i] })) : null,
+        photo: x.photo || null, comment: s(rec.comment),
+        foot: [KO.ask, rt ? `다음 레벨테스트는 ${rt}입니다.` : '', s(x.contact)].filter(Boolean),
+      };
+    }
+    return { classOf, talkOf, route, firstClass, model };
+  }
+  root.LTM = { make, GRADES, PAPERS, paperFor, iso };
+  if (typeof module !== 'undefined') module.exports = root.LTM;
+})(typeof window !== 'undefined' ? window : globalThis);
+;
+/* League level test: the result a family sees, drawn on a canvas so that every phone and computer makes the same picture.
+   One set of blocks, three layouts:
+   - phone: ONE screen for KakaoTalk (780 wide): the level, the class, the first day, one strength, one next step. No points.
+   - detail: the areas as bars, for the talk or when a family asks. No points either: the numbers stay with the teachers.
+   - a4: both on one printed sheet, the child's essay page as page 2.
+   Solid fills only. Fonts are the page's own (Pretendard, Noto Serif KR, Crimson Text, Graduate).
+   The score screen carries Pretendard whole. The website serves it in many small pieces under the name "Pretendard Variable":
+   ready(m) fetches exactly the pieces that the texts of this result need, because a canvas does not fetch a font by itself. */
+(function (root) {
+  'use strict';
+  const C = { royal: '#002366', gold: '#F0BE52', gink: '#6B4C0C', ink: '#0E1D40', line: '#D5DDEB', t1: '#F4F7FC', t2: '#E6EDF8', t2b: '#D8E3F4', t3: '#C9D7EF', t4: '#A9BFE4', bar: '#2F56A6', gt: '#FDF4DE', white: '#FFFFFF' };
+  const SANS = 'Pretendard, "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif', SERIF = '"Noto Serif KR", Pretendard, "Pretendard Variable", serif', NUM = '"Crimson Text", "Noto Serif KR", serif', GRAD = 'Graduate, Pretendard, "Pretendard Variable", serif';
+  let SEEN = null;   // while it is a set, every text that is measured or drawn is noted in it
+  const F = (w, px, fam) => `${w} ${px}px ${fam || SANS}`;
+  const FONTS = [F(400, 30), F(600, 30), F(700, 30), F(600, 52, SERIF), F(600, 140, NUM), F(400, 28, GRAD)];
+  function G(ctx, dry) {
+    const g = { ctx, dry };
+    g.w = (s, font) => { if (SEEN) SEEN.add(String(s)); ctx.font = font; return ctx.measureText(s).width; };
+    g.t = (s, x, y, font, color, align) => { if (SEEN) SEEN.add(String(s)); if (dry) return; ctx.font = font; ctx.fillStyle = color || C.ink; ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y); };
+    g.wrap = (s, font, max) => { // Korean breaks at spaces only; a word wider than the line breaks inside
+      ctx.font = font; const out = []; if (SEEN) SEEN.add(String(s));
+      for (const para of String(s).split('\n')) {
+        let cur = '';
+        for (const word of para.split(/\s+/).filter(Boolean)) {
+          const tryS = cur ? cur + ' ' + word : word;
+          if (ctx.measureText(tryS).width <= max) { cur = tryS; continue; }
+          if (cur) out.push(cur);
+          cur = word;
+          while (ctx.measureText(cur).width > max) { let k = cur.length - 1; while (k > 1 && ctx.measureText(cur.slice(0, k)).width > max) k--; out.push(cur.slice(0, k)); cur = cur.slice(k); }
+        }
+        out.push(cur);
+      }
+      return out;
+    };
+    g.para = (s, x, y, font, lh, max, color) => { const L = g.wrap(s, font, max); L.forEach((l, i) => g.t(l, x, y + lh * i, font, color)); return L.length * lh; };
+    g.rr = (x, y, w, h, r, fill, corners) => { if (dry) return; const c = corners || [r, r, r, r]; ctx.beginPath(); ctx.moveTo(x + c[0], y); ctx.lineTo(x + w - c[1], y); ctx.arcTo(x + w, y, x + w, y + c[1], c[1]); ctx.lineTo(x + w, y + h - c[2]); ctx.arcTo(x + w, y + h, x + w - c[2], y + h, c[2]); ctx.lineTo(x + c[3], y + h); ctx.arcTo(x, y + h, x, y + h - c[3], c[3]); ctx.lineTo(x, y + c[0]); ctx.arcTo(x, y, x + c[0], y, c[0]); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); };
+    g.rect = (x, y, w, h, fill) => { if (dry) return; ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); };
+    return g;
+  }
+  /* the blocks: each draws at (x, y) in width w and returns its height */
+  const B = {
+    header: (m) => (g, x, y, w) => {
+      if (!g.dry && m.shield) g.ctx.drawImage(m.shield, x, y, 60, 62);
+      g.t('LEAGUE ACADEMY', x + 78, y + 27, F(400, 28, GRAD), C.royal); g.t('레벨테스트 결과', x + 78, y + 58, F(500, 24), C.ink);
+      g.t(m.name, x + w, y + 27, F(700, 32), C.ink, 'right'); g.t(m.gradeLine, x + w, y + 58, F(500, 24), C.ink, 'right');
+      g.rect(x, y + 96, w, 2, C.line); return 98;
+    },
+    // what a mother looks for first: the level, the class, its days and the first day
+    hero: (m) => (g, x, y, w) => {
+      const p = 44, iw = w - 2 * p, lab = F(700, 27), big = m.talk ? F(700, 64) : F(600, 140, NUM), bl = m.talk ? 84 : 128, vf = F(600, 33), col = 170;
+      const bigL = m.talk ? g.wrap(m.levelName, big, iw) : [m.levelName], sub = m.heroNote ? g.wrap(m.heroNote, F(400, 30), iw) : [];
+      const title = m.offer ? g.wrap(m.offer.title, F(700, 42), iw) : [], rows = m.offer ? m.offer.rows.map(([k, v]) => [k, g.wrap(v, vf, iw - col)]) : [], more = m.offer ? m.offer.more.reduce((a, s) => a.concat(g.wrap(s, F(500, 30), iw)), []) : [];
+      const h = p + 30 + 6 + bigL.length * bl + (sub.length ? 14 + sub.length * 44 : 0) + (m.offer ? 34 + 2 + 34 + 30 + 10 + title.length * 56 + 8 + rows.reduce((a, r) => a + r[1].length * 46 + 12, 0) + (more.length ? 6 + more.length * 44 : 0) : 0) + p - 12;
+      g.rr(x, y, w, h, 32, C.royal); let cy = y + p;
+      g.t(m.talk ? '배정 반' : '배정 레벨', x + p, cy + 24, lab, C.gold); cy += 30 + 6;
+      bigL.forEach((l, i) => g.t(l, x + p, cy + (m.talk ? 62 : 106) + i * bl, big, C.white)); cy += bigL.length * bl;
+      if (sub.length) { cy += 14; sub.forEach((l, i) => g.t(l, x + p, cy + 32 + i * 44, F(400, 30), C.white)); cy += sub.length * 44; }
+      if (m.offer) {
+        cy += 34; g.rect(x + p, cy, iw, 2, C.bar); cy += 2 + 34;
+        g.t('배정 반', x + p, cy + 24, lab, C.gold); cy += 30 + 10;
+        title.forEach((l, i) => g.t(l, x + p, cy + 42 + i * 56, F(700, 42), C.white)); cy += title.length * 56 + 8;
+        rows.forEach(([k, L]) => { g.t(k, x + p, cy + 34, F(600, 27), C.gold); L.forEach((l, i) => g.t(l, x + p + col, cy + 34 + i * 46, vf, C.white)); cy += L.length * 46 + 12; });
+        if (more.length) { cy += 6; more.forEach((l, i) => g.t(l, x + p, cy + 32 + i * 44, F(500, 30), C.white)); }
+      }
+      return h;
+    },
+    // one thing, said once: a small label, a title, one or two lines
+    card: (label, c, fill, ink) => (g, x, y, w) => {
+      const p = 40, ty = y + p, t1 = g.wrap(c.title, F(600, 42, SERIF), w - 2 * p), t2 = g.wrap(c.text, F(400, 31), w - 2 * p), h = p + 34 + 14 + t1.length * 58 + 6 + t2.length * 47 + p - 8;
+      g.rr(x, y, w, h, 32, fill); g.t(label, x + p, ty + 26, F(700, 27), ink);
+      t1.forEach((l, i) => g.t(l, x + p, ty + 34 + 14 + 44 + i * 58, F(600, 42, SERIF), C.ink)); t2.forEach((l, i) => g.t(l, x + p, ty + 34 + 14 + t1.length * 58 + 6 + 34 + i * 47, F(400, 31), C.ink));
+      return h;
+    },
+    title: (s, sub) => (g, x, y, w) => { let h = g.para(s, x, y + 50, F(600, 48, SERIF), 64, w, C.royal); if (sub) { h += 12; h += g.para(sub, x, y + h + 32, F(400, 29), 42, w, C.ink); } return h; },
+    rows: (title, list, note) => (g, x, y, w) => {
+      let h = 0; g.t(title, x, y + 34, F(700, 36), C.royal); if (note) g.t(note, x + g.w(title, F(700, 36)) + 20, y + 34, F(400, 26), C.ink); h += 58;
+      list.forEach((r) => {
+        g.rect(x, y + h, w, 2, C.line); const ry = y + h + 22; g.t(r.name, x, ry + 32, F(600, 30), C.ink);
+        if (r.tag) g.t(r.tag, x + g.w(r.name, F(600, 30)) + 16, ry + 31, F(700, 23), r.gold ? C.gink : C.royal);
+        const right = x + w;
+        if (r.dots) { for (let i = 0; i < 4; i++) { if (!g.dry) { g.ctx.beginPath(); g.ctx.arc(right - 13 - (3 - i) * 36, ry + 22, 12, 0, Math.PI * 2); g.ctx.fillStyle = i < r.dots ? C.royal : C.t3; g.ctx.fill(); } } }
+        const wl = g.wrap(r.what, F(400, 27), w - (r.dots ? 170 : 0)); wl.forEach((l, i) => g.t(l, x, ry + 72 + i * 38, F(400, 27), C.ink));
+        let rh = 22 + 46 + wl.length * 38 + 6;
+        if (!r.dots) { g.rr(x, y + h + rh + 6, w, 20, 10, C.t2); const bw = Math.max(0, Math.min(1, r.ratio)) * w; if (bw > 0) g.rr(x, y + h + rh + 6, Math.max(bw, 20), 20, 10, C.bar); rh += 26; }
+        h += rh + 24;
+      });
+      return h - 8;
+    },
+    photo: (m) => (g, x, y, w) => { g.t('아이가 쓴 글', x, y + 34, F(700, 36), C.royal); const ih = Math.round(w * m.photo.height / m.photo.width); g.rect(x, y + 58, w, ih + 4, C.line); if (!g.dry) g.ctx.drawImage(m.photo, x + 2, y + 60, w - 4, ih); return 58 + ih + 4; },
+    note: (m) => (g, x, y, w) => { const p = 40, L = g.wrap(m.comment, F(400, 31), w - 2 * p), h = p + 34 + 12 + L.length * 47 + p - 10; g.rr(x, y, w, h, 32, C.t1); g.t('선생님 의견', x + p, y + p + 26, F(700, 27), C.royal); L.forEach((l, i) => g.t(l, x + p, y + p + 34 + 12 + 33 + i * 47, F(400, 31), C.ink)); return h; },
+    foot: (m) => { const fn = (g, x, y, w) => { let h = 0; m.foot.forEach((s) => { h += g.para(s, x, y + h + 30, F(400, 27), 40, w, C.ink); }); return h; }; fn.tag = 'foot'; return fn; },
+  };
+  const scratch = () => G(document.createElement('canvas').getContext('2d'), true);
+  const one = (m) => { const L = [[0, B.hero(m)]]; if (m.good) L.push([28, B.card('가장 잘한 부분', m.good, C.t1, C.royal)]); if (m.step) L.push([28, B.card('다음 한 걸음', m.step, C.gt, C.gink)]); if (m.comment) L.push([28, B.note(m)]); if (m.foot.length) L.push([36, B.foot(m)]); return L; };
+  const more = (m) => { const L = [[0, B.rows('세 영역', m.areas)], [64, B.rows('독해 네 영역', m.reading)], [64, B.rows(m.writingTitle, m.essay)]]; if (m.iv) L.push([64, B.rows('인터뷰', m.iv, '배정에 참고만 합니다')]); return L; };
+  function tall(m, L, top) {
+    const W = 780, x = 40, w = 700, d = scratch(); let y = 48 + B.header(m)(d, x, 0, w) + top;
+    const hs = L.map(([gap, fn]) => { const h = fn(d, x, 0, w); y += gap + h; return h; }); const Ht = Math.ceil(y + 48);
+    const c = document.createElement('canvas'); c.width = W; c.height = Ht; const g = G(c.getContext('2d'), false); g.rect(0, 0, W, Ht, C.white);
+    y = 48; y += B.header(m)(g, x, y, w) + top; L.forEach(([gap, fn], i) => { y += gap; fn(g, x, y, w); y += hs[i]; });
+    return c;
+  }
+  // ONE screen: what a mother wants to know, and nothing to add up or compare
+  const phone = (m) => tall(m, one(m), 32);
+  const ONE_SCREEN = 1690;   // 780 wide and this tall is a phone screen held upright; a longer picture has to be scrolled
+  // the details, for the talk or when the family asks: bars, no points
+  function detail(m) { const L = [[0, B.title('자세한 결과')]].concat(more(m).map(([gap, fn], i) => [i ? gap : 44, fn])); if (m.photo) L.push([64, B.photo(m)]); return tall(m, L, 44); }
+  // One printed sheet. Left: the level and the class, the strength, the next step, the three areas, the comment. Right: reading, writing, interview.
+  // A second page comes only for the child's own essay page, or when a very long comment pushes something over.
+  function a4(m) {
+    const S = 0.9, W = Math.round(1900 / S), Ht = Math.round(2687 / S), w = 760, gut = 110, x0 = Math.round((W - 2 * w - gut) / 2), cols = [x0, x0 + w + gut];
+    const topY = 165, bottom = Ht - 175, d = scratch(), pages = [], rest = [];
+    const left = one(m).filter(([, fn]) => fn.tag !== 'foot').map(([gap, fn], i) => [i ? Math.max(gap, 40) : 0, fn]), all = more(m);
+    left.splice(left.length - (m.comment ? 1 : 0), 0, [56, all[0][1]]);
+    if (m.foot.length) left.push([36, B.foot(m)]);
+    const right = all.slice(1).map(([gap, fn], i) => [i ? gap : 0, fn]);
+    let page = null;
+    const open = () => { const c = document.createElement('canvas'); c.width = 1900; c.height = 2687; const ctx = c.getContext('2d'); ctx.scale(S, S); const g = G(ctx, false); g.rect(0, 0, W, Ht, C.white); const hh = B.header(m)(g, cols[0], topY, 2 * w + gut); pages.push(c); page = { g, y0: topY + hh + 60 }; };
+    const fill = (list, x) => { let y = page.y0, over = false; list.forEach(([gap, fn]) => { const h = fn(d, 0, 0, w), at = y === page.y0 ? y : y + gap; if (over || at + h > bottom) { over = true; rest.push([gap, fn]); return; } fn(page.g, x, at, w); y = at + h; }); };
+    open(); fill(left, cols[0]); fill(right, cols[1]);
+    if (rest.length || m.photo) {
+      open(); let col = 0, y = page.y0;
+      rest.forEach(([gap, fn]) => { const h = fn(d, 0, 0, w); let at = y === page.y0 ? y : y + gap; if (at + h > bottom && y !== page.y0) { if (col === 0 && !m.photo) col = 1; else { open(); col = 0; } y = page.y0; at = y; } fn(page.g, cols[col], at, w); y = at + h; });
+      if (m.photo) {
+        const alone = !rest.length, room = alone ? 2 * w + gut : w, ratio = m.photo.height / m.photo.width, pw = Math.min(room, Math.floor((bottom - page.y0 - 62) / ratio));
+        if (!alone && col === 1) open();
+        B.photo(m)(page.g, alone ? cols[0] + Math.round((room - pw) / 2) : cols[1], page.y0, pw);
+      }
+    }
+    pages.forEach((c, i) => { const ctx = c.getContext('2d'), g = G(ctx, false); g.t(`${m.name} · 레벨테스트 결과`, cols[0], Ht - 92, F(400, 24), C.ink); g.t(`${i + 1} / ${pages.length}`, cols[1] + w, Ht - 92, F(400, 24), C.ink, 'right'); });
+    return pages;
+  }
+  // every text the three layouts of this result would draw
+  function texts(m) {
+    SEEN = new Set(['0123456789 / ·']);
+    try { const d = scratch(); B.header(m)(d, 0, 0, 700); one(m).concat(more(m)).forEach(([, fn]) => fn(d, 0, 0, 700)); B.title('자세한 결과')(d, 0, 0, 700); d.t(`${m.name} · 레벨테스트 결과`, 0, 0, F(400, 24)); d.t('아이가 쓴 글', 0, 0, F(700, 36)); return Array.from(SEEN).join(' '); } finally { SEEN = null; }
+  }
+  const ready = (m) => { const t = m ? texts(m) : '가Level 0'; return Promise.all(FONTS.map((f) => document.fonts.load(f, t))).then(() => document.fonts.ready); };
+  root.MOM = { phone, detail, a4, ready, texts, C, ONE_SCREEN };
+})(window);
+</script>
+<script>
+/* Level test scores, behind the website's sign-in (/login/).
+   A teacher sees the level tests of their own classes page and types the scores of those children.
+   An owner or the director sees every level test, says yes to the level, and gets the picture for the family.
+   This page holds no answers, no questions, no level table and no names. All of that comes from the sign-in program after signing in,
+   stays in memory, and is gone when the page closes. Only numbers that were typed and not saved yet are kept on the device, until they are saved. */
+(function () {
+  'use strict';
+  const LT = window.LT, KO = window.KO, LTM = window.LTM, MOM = window.MOM, League = window.League;
+  const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const IN = '/login/?next=/staff/leveltest/', DRAFT = 'league.lvt.d.', FOOT = 'league.lvt.foot', FILES = '/staff/leveltest/f/';
+  const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  // a day is a text, 2026-12-29, and is read without any time zone: the days are the days of Seoul wherever the phone is
+  const dayName = (d) => { const t = new Date(d + 'T00:00:00Z'); return isNaN(t) ? String(d) : `${WD[t.getUTCDay()]} ${t.getUTCDate()} ${MO[t.getUTCMonth()]}`; };
+  const when = (t) => [dayName(t.date), t.start, t.room].filter(Boolean).join(' · ');
+  // 2026-12-29 16:10, the program's clock in Seoul, said as a person would
+  const at = (x) => { const m = /^(\d{4}-\d\d-\d\d) (\d\d:\d\d)$/.exec(String(x || '')); return m ? `${dayName(m[1])}, ${m[2]}` : String(x || ''); };
+  const opt = (list, v, f) => list.map((x) => `<option value="${esc(x)}"${x === v ? ' selected' : ''}>${esc(f ? f(x) : x)}</option>`).join('');
+  const clamp = (v, max) => Math.max(0, Math.min(max, Math.round(+v || 0)));
+  const ls = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* a private window: kept until the page closes */ } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) { /* nothing to remove */ } },
+    keys() { try { return Object.keys(localStorage); } catch (e) { return []; } },
+  };
+  const drafts = () => ls.keys().filter((k) => k.indexOf(DRAFT) === 0);
+  // numbers that were typed and never saved go after two weeks: by then the test has left the teacher's list
+  drafts().forEach((k) => { const d = ls.get(k); if (!d || !(d.at > Date.now() - 14 * 864e5)) ls.del(k); });
+
+  let ME = null, K = null, D = null, M = null, TESTS = [], NOW = '', LOADED = 0;
+  let view = 'load', cur = null, rec = null, dirty = false, receipt = null, sending = false;
+  let Y = null, base = null, sug = '', photo = null, shield = null, picture = null, drawn = 0, assets = null, notice = '';
+
+  const call = (o) => Promise.race([League.call(Object.assign({ token: League.token() }, o)), new Promise((_, no) => setTimeout(() => no(new Error('no answer')), 45000))]);
+  const admin = () => ME.role === 'admin';
+  const paperName = (g) => K.forms.A[g].name || K.forms.A[g].grade;
+  const writingOf = (r) => LT.writing(K.forms[r.form][r.paper], K), boxesOf = (r) => LT.boxes(writingOf(r), D);
+
+  /* ---------- the record of one child ---------- */
+  // another paper can have another writing: then the numbers typed for the old one mean nothing any more
+  function setPaper(r, g, f) {
+    const k0 = writingOf(r).kind; if (g) r.paper = g; if (f) r.form = f;
+    const n = boxesOf(r).length, zero = () => Array(n).fill(0), no = () => Array(n).fill(false);
+    if (n !== r.essay.length || k0 !== writingOf(r).kind) { r.essay = zero(); r.tb = no(); if (r.essay2) { r.essay2 = zero(); r.tb2 = no(); } }
+    if (writingOf(r).kind !== 'essay') r.short = false;
+    return r;
+  }
+  function fromServer(t) {
+    const s = t.s, e = s.essay.split(',').map(Number), e2 = s.essay2 ? s.essay2.split(',').map(Number) : null;
+    return { grade: LTM.GRADES.includes(t.grade) ? t.grade : '', paper: s.paper, form: s.form, pick: true, wrong: s.wrong.split('').map((c) => c === '1'), essay: e, tb: e.map(() => true), essay2: e2, tb2: e2 ? e2.map(() => true) : null, short: !!s.short, iv: s.iv.split('').map(Number), note: s.note || '' };
+  }
+  function blank(t) {
+    const g = LTM.GRADES.includes(t.grade) ? t.grade : '', r = { grade: g, paper: LTM.paperFor(g || LTM.GRADES[0]), form: 'A', pick: false, wrong: [], essay: [], tb: [], essay2: null, tb2: null, short: false, iv: [0, 0, 0], note: '' };
+    r.wrong = K.forms[r.form][r.paper].questions.map(() => false); const n = boxesOf(r).length; r.essay = Array(n).fill(0); r.tb = Array(n).fill(false); return r;
+  }
+  function okRec(r) {
+    try {
+      const P = r && K.forms[r.form] && K.forms[r.form][r.paper]; if (!P) return false; const n = boxesOf(r).length, arr = (a, len) => Array.isArray(a) && a.length === len;
+      return arr(r.wrong, P.questions.length) && arr(r.essay, n) && arr(r.tb, n) && arr(r.iv, 3) && (!r.essay2 || arr(r.essay2, n) && arr(r.tb2, n)) && typeof r.note === 'string';
+    } catch (e) { return false; }
+  }
+  // typed, not saved: kept on this device together with the saving it started from. A later saving from another device wins over it.
+  const stamp = () => (cur.s ? cur.s.at : '');
+  const keep = () => { dirty = true; receipt = null; ls.set(DRAFT + cur.key, { at: Date.now(), base: stamp(), rec }); status(); const rc = $('#rc'); if (rc) rc.innerHTML = ''; };
+  const hasDraft = (t) => { const d = ls.get(DRAFT + t.key); return !!(d && d.base === (t.s ? t.s.at : '')); };
+
+  /* ---------- loading ---------- */
+  function fail() { view = 'fail'; $('#main').innerHTML = '<p class="say">The level tests could not be loaded.<button type="button" class="b" id="again">Try again</button></p>'; }
+  async function load(quiet) {
+    if (!League.token()) { location.replace(IN); return false; }
+    let r; try { r = await call(K ? { action: 'lvt', kit: '0' } : { action: 'lvt' }); } catch (e) { r = null; }
+    if (r && r.ok) {
+      ME = r.me; NOW = r.now; TESTS = r.tests; LOADED = Date.now();
+      if (r.kit) { K = r.kit.K; D = r.kit.D; M = LTM.make(K, D, KO); }
+      head(); return true;
+    }
+    if (r && r.error === 'signin') { League.drop(); location.replace(IN); return false; }
+    if (r && r.error === 'role') { location.replace('/my/'); return false; }
+    if (!quiet) fail();
+    return false;
+  }
+  function head() {
+    $('.who').hidden = false; $('#nm').textContent = ME.name; $('#av').textContent = String(ME.name || '?').trim().charAt(0).toUpperCase(); $('#em').textContent = ME.id;
+    if (!admin()) { const h = $('#hm'); h.textContent = 'My classes'; h.setAttribute('href', '/staff/classes/'); }
+  }
+  function go(v, key) { const h = v ? `#${v}=${encodeURIComponent(key)}` : ''; if ((location.hash || '') === h) route(); else if (h) location.hash = h; else { history.pushState(null, '', location.pathname + location.search); route(); } }
+  function route() {
+    const m = /^#([te])=(.+)$/.exec(location.hash || ''); let key = ''; try { key = m ? decodeURIComponent(m[2]) : ''; } catch (e) { key = ''; }
+    const t = key ? TESTS.find((x) => x.key === key) : null;
+    document.body.classList.remove('busy'); window.scrollTo(0, 0);
+    if (!t) { cur = null; rec = null; view = 'list'; return list(); }
+    if (admin() && m[1] === 't' && t.s) { view = 'result'; cur = t; return result(); }
+    view = 'form'; return openForm(t);
+  }
+
+  /* ---------- the list ---------- */
+  function list() {
+    const today = NOW.slice(0, 10), a = admin();
+    const d14 = new Date(today + 'T00:00:00Z'); d14.setUTCDate(d14.getUTCDate() - 14); const back = d14.toISOString().slice(0, 10);
+    // title, which tests, newest first, folded
+    const G = a ? [['Waiting for your yes', (t) => t.s && !t.s.yes, 0, 0], ['Yes said, not sent to the family yet', (t) => t.s && t.s.yes && !t.s.sent, 0, 0], ['No scores yet', (t) => !t.s && t.open && t.date >= back, 1, 0], ['Coming', (t) => !t.s && !t.open, 0, 0],
+      ['Sent to the family', (t) => t.s && t.s.sent, 1, 1], ['Older than two weeks, no scores', (t) => !t.s && t.open && t.date < back, 1, 1]]
+      : [['Today', (t) => t.date === today, 0, 0], ['Earlier', (t) => t.date < today, 1, 0], ['Coming', (t) => t.date > today, 0, 0]];
+    const state = (t) => {
+      if (hasDraft(t) && (a || !(t.s && t.s.locked))) return ['wait', 'Not saved yet'];   // after the director's yes a teacher's late numbers count for nothing
+      if (a) return !t.s ? (t.open ? ['', 'No scores'] : ['', dayName(t.date)]) : !t.s.yes ? ['do', 'Say yes'] : !t.s.sent ? ['wait', 'Send'] : ['ok', 'Sent'];
+      return !t.s ? (t.open ? ['do', 'Type the scores'] : ['', 'On the day']) : t.s.locked ? ['ok', 'Yes said'] : ['ok', 'Saved'];
+    };
+    const line = (t) => {
+      const st = state(t), lv = a && t.s ? (t.s.yes ? (t.s.yes === 'talk' ? 'after a talk' : 'Level ' + t.s.yes) : t.s.level === 'talk' ? 'a talk first, by the score' : `Level ${t.s.level} by the score`) : '';
+      return `<button type="button" class="row" data-key="${esc(t.key)}"><span class="wh">${esc(when(t))}${a && t.teacher ? ' · ' + esc(t.teacher) : ''}</span><span class="nm">${esc(t.name)}<i>${esc([t.grade, lv].filter(Boolean).join(' · '))}</i></span><span class="st ${st[0]}">${esc(st[1])}</span></button>`;
+    };
+    const html = G.map(([title, f, newest, folded]) => {
+      let L = TESTS.filter(f); if (newest) L = L.slice().reverse();
+      if (!L.length) return title === 'Today' ? '<div class="grp"><h2>Today</h2><p class="none">No level test on your calendar today.</p></div>' : '';
+      const rows = L.map(line).join('');
+      return folded ? `<details class="grp"><summary><h2>${title}<small>${L.length}</small></h2></summary>${rows}</details>` : `<div class="grp"><h2>${title}<small>${L.length}</small></h2>${rows}</div>`;
+    }).join('');
+    $('#main').innerHTML = `<h1>Level tests</h1><p class="sub">${a ? 'The scores a teacher has typed wait here for your yes. Then the picture for the family is ready.' : 'The children you test. Type the scores after the visit: the director sees them and tells the family the level.'}</p>${html || '<p class="say">No level test in these weeks.</p>'}`;
+  }
+
+  /* ---------- the form: a teacher types the scores ---------- */
+  function openForm(t) {
+    cur = t; receipt = null; sending = false;
+    const d = ls.get(DRAFT + t.key), locked = !!(t.s && t.s.locked) && !admin();
+    if (d && d.base === stamp() && okRec(d.rec) && !locked) { rec = d.rec; dirty = true; } else { if (d) ls.del(DRAFT + t.key); rec = t.s ? fromServer(t) : blank(t); dirty = false; }
+    form();
+  }
+  const chips = (i, steps) => steps.map((s) => `<button type="button" class="chip" data-e="${i}" data-v="${s[0]}" title="${esc(s[1])}">${s[0]}</button>`).join('');
+  function form() {
+    const t = cur, a = admin(), locked = !!(t.s && t.s.locked) && !a, P = K.forms[rec.form][rec.paper], Q = P.questions, W = writingOf(rec), B = boxesOf(rec), essay = W.kind === 'essay', talk = M.talkOf(rec), two = a || !!(t.s && t.s.second) || !!rec.essay2, groups = [];
+    K.vocabulary.forEach((v) => groups.push([`Words: ${v.group}`, `${v.pointsEach} point${v.pointsEach > 1 ? 's' : ''} each`, Q.filter((q) => q.n >= v.firstQuestion && q.n <= v.lastQuestion)]));
+    P.passages.forEach((p) => groups.push([`Reading ${p.n}: ${p.title}`, `${K.reading.pointsEach} points each`, Q.filter((q) => q.n >= p.firstQuestion && q.n <= p.lastQuestion)]));
+    $('#main').innerHTML = `<button type="button" class="back" data-go="${a && t.s ? 't' : ''}">‹ ${a && t.s ? 'The result' : 'All level tests'}</button>
+<h1>${esc(t.name)}</h1><p class="sub">${esc(when(t))}</p>
+${locked ? '<p class="warn">The director has said yes to the level. Only she can change the scores now.</p>' : !t.open ? '<p class="note">The scores can be saved from the day of the test.</p>' : ''}
+<div id="rc"></div>
+<section class="card"><h2>The child</h2><div class="grid"><label>School grade<select id="f-grade"><option value="">Choose</option>${opt(LTM.GRADES, rec.grade)}</select></label></div>${rec.grade ? '' : '<p class="stp">Choose the school grade first. The talk and the paper follow from it.</p>'}</section>
+${!rec.grade ? '' : `${talk ? `<section class="card"><h2>The talk, before the paper</h2><p class="hint">About ten minutes, while the child is fresh. No points. It shows which paper fits.</p>
+<ol class="tq">${D.INTERVIEW[talk].map((q) => `<li>${esc(q)}</li>`).join('')}</ol><p class="ra"><b>The child reads aloud</b>${esc(D.READ_ALOUD[talk])}</p>
+${K.interview.rows.map((n, i) => `<div class="iv"><b>${esc(n)}</b><div class="chips">${[1, 2, 3, 4].map((v) => `<button type="button" class="chip" data-iv="${i}" data-v="${v}" title="${esc(D.MARKS[n][v - 1])}">${v}</button>`).join('')}</div><p class="stp" data-ivs="${i}"></p></div>`).join('')}
+<div class="route" id="route" hidden></div></section>` : ''}
+<section class="card"><h2>The paper</h2><div class="grid"><label>Paper<select id="f-paper">${opt(LTM.PAPERS, rec.paper, paperName)}</select></label><label>Form<select id="f-form">${opt(Object.keys(K.forms), rec.form)}</select></label></div></section>
+<section class="card"><h2>Questions 1 to ${Q.length}</h2><p class="hint"><b>${esc(paperName(rec.paper))}, Form ${esc(rec.form)}</b>, as on the cover of the child’s paper. Tap each number the child got wrong. The letter is the right answer.</p>
+${groups.map(([title, pts, qs]) => `<div class="qg"><div class="gt"><b>${esc(title)}</b><span>${pts}</span><em data-count="${qs[0].n}-${qs[qs.length - 1].n}"></em></div><div class="qs">${qs.map((q) => `<button type="button" class="qb" data-q="${q.n}" aria-pressed="false"><b>${q.n}</b><i>${esc(q.answer)}</i></button>`).join('')}</div></div>`).join('')}</section>
+<section class="card"><h2>The writing</h2><p class="hint">${esc(P.prompt)}</p>
+${B.map((b, i) => `<div class="er"><div class="el"><b>${esc(b.label)}</b><span>out of ${b.max}</span></div><div class="chips">${chips(i, b.steps)}<input class="num" type="number" inputmode="numeric" min="0" max="${b.max}" data-e="${i}" value="${rec.tb[i] ? rec.essay[i] : ''}" aria-label="${esc(b.label)}, your number">${rec.essay2 ? `<input class="num two" type="number" inputmode="numeric" min="0" max="${b.max}" data-e2="${i}" value="${rec.tb2[i] ? rec.essay2[i] : ''}" aria-label="${esc(b.label)}, the second teacher’s number">` : ''}</div><p class="stp" data-st="${i}"></p></div>`).join('')}
+${essay ? `<label class="ck"><input type="checkbox" id="f-short"${rec.short ? ' checked' : ''}><span>Fewer than ${D.SHORT} sentences in all. Language counts ${D.SHORT_LANGUAGE} at most.</span></label>` : `<p class="stp">With one sentence only, Language counts ${D.ONE_SENTENCE.language} at most. That is counted by itself.</p>`}
+${two ? `<label class="ck"><input type="checkbox" id="f-two"${rec.essay2 ? ' checked' : ''}><span>A second teacher has read the writing. Type that teacher’s numbers into the boxes with the dark edge. The two are averaged.</span></label>` : ''}</section>
+<section class="card"><h2>For the director</h2><label>A note, when there is something she should know<textarea id="f-note" maxlength="600" rows="3">${esc(rec.note)}</textarea></label></section>`}
+<div class="bar"><div class="warn" id="msg" role="alert" hidden></div><div><p id="status"></p>${locked ? '' : '<button type="button" class="b" id="b-save">Save</button>'}</div></div>`;
+    if (locked) $$('#main select, #main input, #main textarea, #main .chip, #main .qb').forEach((e) => { e.disabled = true; });
+    refresh();
+  }
+  function refresh() {
+    if (!rec.grade) return status();                     // nothing but the grade is on the page yet
+    $$('.qb').forEach((b) => { const x = !!rec.wrong[+b.dataset.q - 1]; b.classList.toggle('x', x); b.setAttribute('aria-pressed', x); });
+    $$('[data-count]').forEach((e) => { const [a, z] = e.dataset.count.split('-').map(Number); let n = 0; for (let q = a; q <= z; q++) if (!rec.wrong[q - 1]) n++; e.textContent = `${n} of ${z - a + 1} right`; });
+    boxesOf(rec).forEach((b, i) => { const v = rec.essay[i], st = b.steps.find((s) => s[0] === v); $(`[data-st="${i}"]`).textContent = rec.tb[i] ? (st ? st[1] : 'Between two steps.') : ''; $$(`.chip[data-e="${i}"]`).forEach((c) => c.classList.toggle('on', rec.tb[i] && +c.dataset.v === v)); });
+    K.interview.rows.forEach((n, i) => { $$(`.chip[data-iv="${i}"]`).forEach((c) => c.classList.toggle('on', +c.dataset.v === rec.iv[i])); const e = $(`[data-ivs="${i}"]`); if (e) e.textContent = rec.iv[i] ? D.MARKS[n][rec.iv[i] - 1] : ''; });
+    const box = $('#route'), rt = M.route(rec);
+    if (box) {
+      box.hidden = !rt;
+      if (rt) box.innerHTML = rt.paper === rec.paper ? `The talk says <b>${esc(paperName(rt.paper))}</b>. That is the paper chosen below.` : `The talk says <b>${esc(paperName(rt.paper))}</b>${rt.step < 0 ? ', one paper lower' : rt.step > 0 ? ', one paper higher' : ''}. Chosen below: ${esc(paperName(rec.paper))}.${started() ? ' Scores are typed already, so nothing is changed.' : `<button type="button" class="g" data-route="${rt.paper}">Use ${esc(paperName(rt.paper))}</button>`}`;
+    }
+    status();
+  }
+  const started = () => rec.wrong.some(Boolean) || rec.tb.some(Boolean);
+  // while nothing is typed and nobody chose a paper by hand, the paper follows the school grade and the talk
+  function follow() { if (rec.pick || started()) return false; const rt = M.route(rec), g = rt ? rt.paper : LTM.paperFor(rec.grade || LTM.GRADES[0]); if (g === rec.paper) return false; setPaper(rec, g); return true; }
+  function status() {
+    const e = $('#status'); if (!e) return;
+    if (view === 'form') { e.textContent = sending ? 'Saving…' : dirty ? 'Not saved yet.' : cur.s ? `Saved ${cur.s.at.slice(0, 10) === NOW.slice(0, 10) ? 'at ' + cur.s.at.slice(11) : 'on ' + dayName(cur.s.at.slice(0, 10))}.` : 'Nothing typed yet.'; const b = $('#b-save'); if (b) b.disabled = sending || !cur.open; }
+  }
+  function say(list) { const m = $('#msg'); if (!m) return; m.hidden = !list.length; m.innerHTML = list.map(esc).join('<br>'); }
+  function problems() {
+    const m = [], n = rec.iv.filter(Boolean).length;
+    if (!rec.grade) return ['Choose the school grade.'];   // nothing else is on the page yet
+    if (n && n < 3) m.push('Tap all three marks of the talk, or none.');
+    if (rec.tb.some((x) => !x)) m.push('Give a number for every row of the writing. A row with nothing in it is 0.');
+    if (rec.essay2 && rec.tb2.some((x) => !x)) m.push('The second teacher’s numbers are not complete. Type all of them, or take the tick away.');
+    return m;
+  }
+  const WHY = { test: 'This level test is not on your calendar any more. Ask the office.', early: 'The scores can be saved from the day of the test.', locked: 'The director has said yes to the level. Only she can change the scores now.', busy: 'The program is busy for a moment. Press Save again.', form: 'Something is not filled in as the program expects. Load the page again and try once more.', role: 'This login cannot do that.', why: 'Write one line why the level differs from the score.', yes: 'Say yes to the level first.' };
+  function refused(r) {
+    if (!r) return say(['No answer from the program. What you typed is kept on this device: try again in a moment.']);
+    if (r.error === 'signin') { League.drop(); return say(['Your sign-in has run out. What you typed is kept on this device. Sign in again, come back to this page and press the button once more.']); }
+    say([WHY[r.error] || 'That did not work. Try again in a moment.']);
+  }
+  async function save() {
+    if (sending) return; const m = problems(); if (m.length) return say(m);
+    say([]); sending = true; status(); const r0yes = cur.s && cur.s.yes;
+    const wrong = rec.wrong.map((x) => (x ? 1 : 0)).join(''), essay = rec.essay.join(','), essay2 = rec.essay2 ? rec.essay2.join(',') : '', iv = rec.iv.join('');
+    let r; try { r = await call({ action: 'lvtsave', key: cur.key, grade: rec.grade, paper: rec.paper, form: rec.form, wrong, essay, essay2, short: rec.short ? '1' : '', iv, note: rec.note }); } catch (e) { r = null; }
+    sending = false;
+    if (!r || !r.ok) { refused(r); return status(); }
+    ls.del(DRAFT + cur.key); dirty = false;
+    cur.s = Object.assign({}, cur.s || {}, { paper: rec.paper, form: rec.form, wrong, essay, essay2, short: rec.short ? 1 : 0, iv, note: rec.note.trim(), at: r.at, locked: cur.s && cur.s.locked ? 1 : 0 });
+    if (r.second) cur.s.second = 1; else delete cur.s.second;
+    cur.grade = rec.grade;
+    if (admin()) {
+      const key = cur.key, had = !!r0yes; await load(true); const t2 = TESTS.find((x) => x.key === key) || cur;
+      if (Y && Y.key === key) Y.level = '';                // the level is read again from the new scores; the words typed for the family stay
+      if (had && t2.s && !t2.s.yes) notice = 'The corrected scores name another level, so your yes was taken back. Look at the level and say yes again.';
+      return go('t', t2.key);
+    }
+    receipt = r; form(); showReceipt(); window.scrollTo(0, 0);
+  }
+  function showReceipt() {
+    const r = receipt, rc = $('#rc'); if (!r || !rc) return; const s = r.said || {};
+    rc.innerHTML = `<div class="done" role="status"><b>Saved at ${esc(String(r.at).slice(11))}.</b><p>${esc(paperName(rec.paper))}, Form ${esc(rec.form)} · Words ${s.words} of ${s.wordsOf} right · Reading ${s.reading} of ${s.readingOf} right · Writing ${s.writing} of ${s.writingOf}.</p><p>The director sees the scores now and tells the family the level.</p>${r.second ? '<p><b>Close to a border.</b> The total is 1 to 3 points under the next band. Ask a second teacher to read the writing, tick the box under the writing and type that teacher’s numbers.</p>' : ''}</div>`;
+  }
+
+  /* ---------- the result: the director's yes and the family's picture ---------- */
+  function result() {
+    const t = cur, s = t.s; rec = fromServer(t); sending = false;
+    base = LT.score(Object.assign({}, rec, { chosen: 0 }), K, D); sug = rec.paper === 'g1' && base.band === 0 ? 'talk' : String(base.suggested);
+    const say0 = s.say || {};
+    if (!Y || Y.key !== t.key) { Y = { key: t.key, level: s.yes || sug, why: s.why || '', comment: say0.comment || '', tip: say0.tip || '', first: say0.first || '', extra: say0.extra || '', price: say0.price || '', dirty: false }; photo = null; }
+    if (!Y.level) { Y.level = s.yes || sug; Y.why = s.why || ''; }
+    const P = K.forms[rec.form][rec.paper], cls = sug === 'talk' ? null : M.classOf(base.suggested), flags = [], foot = ls.get(FOOT) || {};
+    if (String(s.level) !== sug || String(s.total) !== String(base.total)) flags.push('This page and the program count differently. Load the page again before you say yes.');
+    if (base.needSecond) flags.push(`${KO.num(base.under)} under ${base.nextFrom}. A second teacher should read the writing before the yes.`);
+    if (base.near && !base.needSecond && !base.lifted) flags.push(`Still ${KO.num(base.under)} under ${base.nextFrom} after the second reading.`);
+    if (base.lifted) flags.push(`Lifted over ${base.nextFrom} by the talk.`);
+    if (base.band === 3 && D.LEVEL[rec.paper][3] === D.LEVEL[rec.paper][2]) flags.push('90 or more: the top of this paper. The level named is the least. The next paper on another day, or the first two weeks of class, show whether it is one more.');
+    if (sug === 'talk') flags.push(`Under ${D.BAND_FROM[1]} on ${paperName('g1')}. Talk with the family before a class is named.`);
+    if (base.short) flags.push(base.writing.kind === 'essay' ? `A short essay: Language counts ${D.SHORT_LANGUAGE} at most.` : `One sentence only: Language counts ${D.ONE_SENTENCE.language} at most.`);
+    const iv = rec.iv.every((x) => x >= 1) ? K.interview.rows.map((n, i) => `${esc(n)} ${rec.iv[i]}`).join(' · ') : '';
+    const band = (P.bands || [])[Math.min(base.band, 3)];
+    $('#main').innerHTML = `<button type="button" class="back" data-go="">‹ All level tests</button>
+<h1>${esc(t.name)}</h1><p class="sub">${esc([t.grade, when(t), t.teacher].filter(Boolean).join(' · '))}</p>
+${notice ? `<p class="warn">${esc(notice)}</p>` : ''}
+<section class="card"><h2>The scores</h2>
+<div class="tot"><div class="big"><b>${KO.num(base.total)}</b><span>/ 100</span></div><div class="pts"><div><span>Words</span><b>${KO.num(base.vocab)}</b> / ${K.points.vocabulary}</div><div><span>Reading</span><b>${KO.num(base.reading)}</b> / ${K.points.reading}</div><div><span>Writing</span><b>${KO.num(base.essay)}</b> / ${base.writing.points}<i>rubric ${base.rubric} / ${base.rubricTotal}</i></div></div></div>
+<p class="band">${esc([band && band.name, `${paperName(rec.paper)}, Form ${rec.form}`].filter(Boolean).join(' · '))}</p>
+${flags.length ? `<ul class="flags">${flags.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+${iv ? `<p class="kv"><b>The talk:</b> ${iv}</p>` : ''}${s.note ? `<p class="kv"><b>The teacher’s note:</b> ${esc(s.note)}</p>` : ''}
+<p class="kv">Typed by ${esc(s.byName || s.by)}, ${esc(at(s.at))}.</p>
+<div class="acts"><button type="button" class="g" data-go="e">Change the scores, or add a second reading</button></div></section>
+<section class="card"><h2>The level</h2>
+<p class="sug">${cls ? `The score suggests <b>Level ${base.suggested}</b>: <span lang="ko">${esc(cls.name)}</span>, ${esc(cls.en)}.` : 'The score names no level: the class is found in a talk with the family.'}</p>
+<div class="chips" id="lv">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" class="chip${String(n) === sug ? ' sg' : ''}" data-lv="${n}">${n}</button>`).join('')}${sug === 'talk' ? '<button type="button" class="chip sg" data-lv="talk">After a talk</button>' : ''}</div>
+<label id="whyw" style="margin-top:.8rem" hidden><span id="whyl"></span><input type="text" id="y-why" maxlength="200" value="${esc(Y.why)}" autocomplete="off"></label></section>
+<section class="card"><h2>For the family</h2>
+<label>Teacher’s comment, in Korean. Empty: the picture has none.<textarea id="y-comment" maxlength="400" rows="3" placeholder="두세 문장: 잘한 점 하나, 다음 목표 하나.">${esc(Y.comment)}</textarea></label>
+<details><summary>More words on the picture</summary>
+<label>One thing to do at home. Empty: the line below.<textarea id="y-tip" maxlength="200" rows="2">${esc(Y.tip)}</textarea></label><p class="stp" id="tipauto"></p>
+<label>First class. Empty: the date below.<input type="text" id="y-first" maxlength="200" value="${esc(Y.first)}" autocomplete="off"></label><p class="stp" id="offerauto"></p>
+<label>One more line under the class<input type="text" id="y-extra" maxlength="200" value="${esc(Y.extra)}" autocomplete="off"></label>
+<label>Price line. Empty until the price is settled.<input type="text" id="y-price" maxlength="200" value="${esc(Y.price)}" autocomplete="off"></label>
+<label>Line under every result made on this device, such as League’s phone number<input type="text" id="y-contact" maxlength="80" value="${esc(foot.contact || '')}" autocomplete="off"></label>
+<label>Photo of the writing page, for the details and the A4 sheet. It is not kept.<input type="file" id="y-photo" accept="image/*"></label></details>
+<img id="pv" alt="The result as the family sees it" hidden><p class="stp" id="pvnote">Making the picture…</p>
+<div class="acts" id="acts"></div>
+<label class="ck" id="sentw" hidden><input type="checkbox" id="y-sent"><span>Sent to the family</span></label></section>
+<div class="bar"><div class="warn" id="msg" role="alert" hidden></div><div><p id="status"></p><span id="bb"></span></div></div>`;
+    notice = ''; refreshResult(); draw();
+  }
+  // the level she is about to say yes to, as the sums understand it: 0 = the level of the score
+  const chosen = () => (Y.level === 'talk' ? 0 : sug === 'talk' ? +Y.level : +Y.level === base.suggested ? 0 : +Y.level);
+  function modelNow() {
+    const foot = ls.get(FOOT) || {}, r0 = Object.assign({}, rec, { chosen: chosen(), name: cur.name, date: cur.date, comment: Y.comment, tip: Y.tip, first: Y.first, extra: Y.extra, price: Y.price });
+    return { rec: r0, r: LT.score(r0, K, D), x: { shield, photo, contact: foot.contact || '' } };
+  }
+  const same = () => { const s = cur.s, y = s.say || {}; return !!s.yes && !Y.dirty && s.yes === Y.level && ['comment', 'tip', 'first', 'extra', 'price'].every((k) => (y[k] || '') === Y[k].trim()) && (s.why || '') === (Y.level === sug ? '' : Y.why.trim()); };
+  function refreshResult() {
+    const s = cur.s, ok = same(), lvName = Y.level === 'talk' ? 'a talk first' : 'Level ' + Y.level;
+    $$('#lv .chip').forEach((c) => c.classList.toggle('on', c.dataset.lv === Y.level));
+    const differs = Y.level !== sug; $('#whyw').hidden = !differs; $('#whyl').textContent = differs ? `One line why ${lvName} and not ${sug === 'talk' ? 'a talk first' : 'Level ' + sug}` : '';
+    const m = modelNow(), tip = KO.tips[m.r.next.key]; $('#tipauto').textContent = m.r.perfect ? '' : `${tip[0]} ${tip[1]}`;
+    const c2 = Y.level === 'talk' ? null : M.classOf(+Y.level); $('#offerauto').textContent = c2 ? `${c2.name} · ${c2.days} ${c2.time} · 첫 수업 ${M.firstClass(m.rec, c2)}` : 'No class on this result: it says that the class is decided in a talk.';
+    $('#status').textContent = sending ? 'Saving…' : ok ? `Yes: ${lvName} · ${at(s.yesAt)}` : s.yes ? 'Changed since your yes. Say yes again.' : 'The family has not been told yet.';
+    $('#bb').innerHTML = ok ? '<button type="button" class="b" id="b-share">Share the picture</button>' : `<button type="button" class="b" id="b-yes"${sending ? ' disabled' : ''}>Yes: ${esc(lvName)}</button>`;
+    $('#acts').innerHTML = ok ? '<button type="button" class="g" id="b-pic">Save the picture</button><button type="button" class="g" id="b-detail">Save the details</button><button type="button" class="g" id="b-print">Print on A4</button><button type="button" class="g" id="b-back">Take the yes back</button>' : '';
+    $('#sentw').hidden = !ok; $('#y-sent').checked = !!s.sent;
+  }
+  // the fonts of the picture and the shield are fetched only here, on the director's device
+  function getAssets() {
+    if (!assets) assets = new Promise((done) => {
+      let n = 3; const one = () => { if (!--n) done(); };
+      ['/fonts/pretendard.css', FILES + 'fonts.css'].forEach((h) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; l.onload = one; l.onerror = one; document.head.appendChild(l); });
+      const im = new Image(); im.onload = () => { shield = im; one(); }; im.onerror = one; im.src = FILES + 'shield.svg';
+    });
+    return assets;
+  }
+  async function made() { await getAssets(); const m = modelNow(), md = M.model(m.rec, m.r, m.x); await MOM.ready(md); return md; }
+  async function draw() {
+    const n = ++drawn; let md; try { md = await made(); } catch (e) { md = null; }
+    if (n !== drawn || view !== 'result') return; const im = $('#pv'), note = $('#pvnote'); if (!im) return;
+    if (!md) { note.textContent = 'The picture could not be made. Load the page again.'; return; }
+    picture = MOM.phone(md); im.src = picture.toDataURL('image/png'); im.hidden = false;
+    note.textContent = picture.height > MOM.ONE_SCREEN ? 'The picture is longer than one phone screen. A shorter comment brings it back to one screen.' : 'This is what the family gets: one screen, no points.';
+  }
+  let later = 0; const drawSoon = () => { clearTimeout(later); later = setTimeout(draw, 350); };
+  const fileName = (what) => `레벨테스트 ${what} - ${String(cur.name).trim()}.png`;
+  const blobOf = (c) => new Promise((res) => c.toBlob(res, 'image/png'));
+  function down(b, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+  async function share() {
+    const md = await made(); picture = MOM.phone(md); const b = await blobOf(picture), f = window.File ? new File([b], fileName('결과'), { type: 'image/png' }) : null;
+    if (f && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch (e) { /* closed without sharing */ } } else down(b, fileName('결과'));
+  }
+  async function savePic(detail) { const md = await made(), c = detail ? MOM.detail(md) : MOM.phone(md); down(await blobOf(c), fileName(detail ? '자세한 결과' : '결과')); }
+  async function printA4() {
+    const md = await made(), pages = MOM.a4(md), box = $('#print'); box.innerHTML = '';
+    await Promise.all(pages.map((c) => new Promise((res) => { const im = new Image(); im.onload = res; im.onerror = res; im.src = c.toDataURL('image/png'); box.appendChild(im); })));
+    window.print();
+  }
+  async function yes(back) {
+    if (sending) return;
+    if (!back && Y.level !== sug && !Y.why.trim()) { say([WHY.why]); const w = $('#y-why'); if (w) w.focus(); return; }
+    say([]); sending = true; refreshResult();
+    const p = back ? { action: 'lvtyes', key: cur.key, yes: '' } : { action: 'lvtyes', key: cur.key, yes: Y.level, why: Y.level === sug ? '' : Y.why, comment: Y.comment, tip: Y.tip, first: Y.first, extra: Y.extra, price: Y.price };
+    let r; try { r = await call(p); } catch (e) { r = null; }
+    sending = false;
+    if (!r || !r.ok) { refused(r); return refreshResult(); }
+    const s = cur.s; s.yes = r.yes; s.yesAt = r.yesAt; s.sent = r.sent || ''; s.locked = r.yes ? 1 : 0; s.yesBy = r.yes ? ME.id : '';
+    if (r.yes) { s.why = Y.level === sug ? '' : Y.why.trim(); s.say = {}; ['comment', 'tip', 'first', 'extra', 'price'].forEach((k) => { if (Y[k].trim()) s.say[k] = Y[k].trim(); }); }
+    Y.dirty = false; refreshResult();
+  }
+  async function sent(on) {
+    let r; try { r = await call({ action: 'lvtyes', key: cur.key, only: 'sent', sent: on ? '1' : '0' }); } catch (e) { r = null; }
+    if (!r || !r.ok) { refused(r); $('#y-sent').checked = !!cur.s.sent; return; }
+    cur.s.sent = r.sent || ''; say([]);
+  }
+
+  /* ---------- tapping and typing ---------- */
+  document.addEventListener('click', (ev) => {
+    const mn = $('#mn'), meB = ev.target.closest('#me');
+    if (meB) { mn.hidden = !mn.hidden; meB.setAttribute('aria-expanded', String(!mn.hidden)); return; }
+    if (!ev.target.closest('#mn') && !mn.hidden) { mn.hidden = true; $('#me').setAttribute('aria-expanded', 'false'); }
+    if (ev.target.closest('#out')) { ev.preventDefault(); drafts().forEach(ls.del); ls.del(FOOT); League.out(); return; }
+    const b = ev.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
+    if (b.id === 'again') { $('#main').innerHTML = '<p class="say">Loading the level tests…</p>'; return void load().then((ok) => { if (ok) route(); }); }
+    if (d.key !== undefined) return go(admin() && (TESTS.find((x) => x.key === d.key) || {}).s ? 't' : 'e', d.key);
+    if (d.go !== undefined) return d.go ? go(d.go, cur.key) : go('');
+    if (view === 'form') {
+      if (d.q) { rec.wrong[+d.q - 1] = !rec.wrong[+d.q - 1]; keep(); refresh(); }
+      else if (d.e !== undefined && d.v !== undefined) { rec.essay[+d.e] = +d.v; rec.tb[+d.e] = true; $(`input[data-e="${d.e}"]`).value = d.v; keep(); refresh(); }
+      else if (d.iv !== undefined) { rec.iv[+d.iv] = rec.iv[+d.iv] === +d.v ? 0 : +d.v; keep(); if (follow()) form(); else refresh(); }
+      else if (d.route) { setPaper(rec, d.route); rec.pick = true; keep(); form(); }
+      else if (b.id === 'b-save') save();
+    } else if (view === 'result') {
+      if (d.lv) { Y.level = d.lv; Y.dirty = true; refreshResult(); drawSoon(); }
+      else if (b.id === 'b-yes') yes(false);
+      else if (b.id === 'b-back') yes(true);
+      else if (b.id === 'b-share') share();
+      else if (b.id === 'b-pic') savePic(false);
+      else if (b.id === 'b-detail') savePic(true);
+      else if (b.id === 'b-print') printA4();
+    }
+  });
+  document.addEventListener('input', (ev) => {
+    const t = ev.target, id = t.id;
+    if (view === 'form') {
+      if (id === 'f-note') { rec.note = t.value; keep(); }
+      else if (t.dataset.e !== undefined) { const i = +t.dataset.e; rec.tb[i] = t.value !== ''; rec.essay[i] = clamp(t.value, +t.max); keep(); refresh(); }
+      else if (t.dataset.e2 !== undefined && rec.essay2) { const i = +t.dataset.e2; rec.tb2[i] = t.value !== ''; rec.essay2[i] = clamp(t.value, +t.max); keep(); }
+    } else if (view === 'result') {
+      const k = { 'y-why': 'why', 'y-comment': 'comment', 'y-tip': 'tip', 'y-first': 'first', 'y-extra': 'extra', 'y-price': 'price' }[id];
+      if (k) { Y[k] = t.value; Y.dirty = true; refreshResult(); if (k !== 'why') drawSoon(); }
+      else if (id === 'y-contact') { ls.set(FOOT, { contact: t.value.trim() }); drawSoon(); }
+    }
+  });
+  document.addEventListener('change', (ev) => {
+    const t = ev.target, id = t.id;
+    if (view === 'form') {
+      if (id === 'f-grade') { rec.grade = t.value; follow(); keep(); form(); }
+      else if (id === 'f-paper') { setPaper(rec, t.value); rec.pick = true; keep(); form(); }
+      else if (id === 'f-form') { setPaper(rec, null, t.value); keep(); form(); }
+      else if (id === 'f-short') { rec.short = t.checked; keep(); }
+      else if (id === 'f-two') { const n = rec.essay.length; rec.essay2 = t.checked ? Array(n).fill(0) : null; rec.tb2 = t.checked ? Array(n).fill(false) : null; keep(); form(); }
+      else if (t.dataset.e !== undefined) t.value = rec.tb[+t.dataset.e] ? rec.essay[+t.dataset.e] : '';
+      else if (t.dataset.e2 !== undefined && rec.essay2) t.value = rec.tb2[+t.dataset.e2] ? rec.essay2[+t.dataset.e2] : '';
+    } else if (view === 'result') {
+      if (id === 'y-sent') sent(t.checked);
+      else if (id === 'y-photo') { const f = t.files && t.files[0]; if (!f) { photo = null; return; } const im = new Image(); im.onload = () => { photo = im; }; im.src = URL.createObjectURL(f); }
+    }
+  });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { $('#mn').hidden = true; $('#me').setAttribute('aria-expanded', 'false'); } });
+  // the address after # says which child is open. A step back or forward changes it, and that alone is listened to: listening to the history as well would draw every page twice.
+  window.addEventListener('hashchange', () => { if (ME) route(); });
+  // back on the list after a while: the list is read again, so a yes or a saving from another device shows
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && ME && view === 'list' && Date.now() - LOADED > 60000) load(true).then((ok) => { if (ok && view === 'list') list(); }); });
+  load().then((ok) => { if (ok) route(); });
+})();
+</script>
+</body>
+</html>
