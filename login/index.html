@@ -62,7 +62,7 @@ input[readonly]{background:var(--panel);border-color:var(--rule)}
 <div id="again" hidden><label for="pw2">새 비밀번호 한 번 더</label><input id="pw2" type="password" autocomplete="new-password"></div>
 <p class="msg" id="m" role="alert" hidden></p>
 <button class="go" id="b" type="submit">로그인</button>
-<div class="help" id="h"><p><b>처음이신가요?</b><br>학원에서 보내드린 링크를 열어 비밀번호를 만드세요.</p><p><b>비밀번호를 잊으셨나요?</b><br>학원에 새 링크를 요청해 주세요.</p><p><a href="/p/">샘플 리포트 보기 →</a></p></div>
+<div class="help" id="h"><p><b>처음이신가요?</b><br>학원에서 보내드린 링크를 열어 비밀번호를 만드세요.</p><p><b>비밀번호를 잊으셨나요?</b><br>학원에 새 링크를 요청해 주세요.</p><p><b>League 선생님이신가요?</b><br><a href="/login/new/">Teachers: make your account →</a></p><p><a href="/p/">샘플 리포트 보기 →</a></p></div>
 </form>
 </div>
 </main>
@@ -81,11 +81,11 @@ input[readonly]{background:var(--panel);border-color:var(--rule)}
 <script>
 (async()=>{const $=i=>document.getElementById(i),f=$('f'),b=$('b'),m=$('m');
 addEventListener('hashchange',()=>location.reload());
-const nx=new URLSearchParams(location.search).get('next'),home=me=>me.role!=='parent'&&['/staff/','/guide/'].includes(nx)?nx:League.home(me);
+const nx=new URLSearchParams(location.search).get('next'),home=me=>me.role==='teacher'&&!me.google&&nx!=='/guide/'?'/staff/classes/':me.role!=='parent'&&['/staff/','/guide/'].includes(nx)?nx:League.home(me);
 $('eye').onclick=()=>{const v=$('pw').type==='password';[$('pw'),$('pw2')].forEach(i=>i.type=v?'text':'password');$('eye').textContent=v?'숨기기':'보기';$('eye').setAttribute('aria-pressed',v)};
 $('pw').addEventListener('keyup',e=>{$('caps').hidden=!(e.getModifierState&&e.getModifierState('CapsLock'))});
 const say=(t,ok)=>{m.textContent=t;m.className='msg'+(ok?' ok':'');m.hidden=!t};
-const E={wrong:'아이디 또는 비밀번호가 맞지 않습니다.',locked:'여러 번 틀려서 잠시 잠겼습니다. 15분 뒤에 다시 시도해 주세요.',invite:'이 링크는 이미 사용했거나 기간이 지났습니다. 학원에 새 링크를 요청해 주세요.',short:'비밀번호는 8자 이상으로 정해 주세요.',busy:'잠시 후 다시 시도해 주세요.'};
+const E={wrong:'아이디 또는 비밀번호가 맞지 않습니다.',locked:'여러 번 틀려서 잠시 잠겼습니다. 15분 뒤에 다시 시도해 주세요.',invite:'이 링크는 이미 사용했거나 기간이 지났습니다. 학원에 새 링크를 요청해 주세요.',short:'비밀번호는 8자 이상으로 정해 주세요.',busy:'잠시 후 다시 시도해 주세요.',waiting:'학원의 승인을 기다리고 있습니다. The academy has not said yes yet.'};
 const net='연결이 되지 않았습니다. 잠시 후 다시 시도해 주세요.';
 let inv=null;const h=/^#invite=([a-z0-9._-]{2,30})\.([0-9a-f]{24})$/.exec(location.hash);
 if(h){try{const r=await League.call({action:'check',id:h[1],code:h[2]});
@@ -99,7 +99,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();say('');
   if(inv){if(pw.length<8)return say(E.short);if(pw!==$('pw2').value)return say('두 비밀번호가 서로 다릅니다.')}
   const t=b.textContent;b.disabled=true;b.textContent='확인하는 중…';
   try{const r=await League.call(inv?{action:'setup',id:inv.id,code:inv.code,pw}:{action:'login',id,pw});
-    if(r.ok){League.keep(r.token);history.replaceState(null,'','/login/');location.replace(home(r.me));return}
+    if(r.ok){League.keep(r.token,r.days);history.replaceState(null,'','/login/');location.replace(home(r.me));return}
     say(E[r.error]||net)}catch(_){say(net)}
   b.disabled=false;b.textContent=t})})();
 </script>

@@ -51,13 +51,18 @@ label{display:block;font:700 .92rem/1.2 var(--body);color:var(--ink)}
 .link p{font-weight:600;color:var(--ink)}.link pre{margin:12px 0 0;padding:16px;background:var(--ice);font:400 .95rem/1.6 var(--body);white-space:pre-wrap;word-break:break-all;color:var(--ink)}.link div{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .err{margin-top:14px;padding:13px 16px;border-left:4px solid var(--red);background:#FBF1F1;color:#7A1F1F;font-weight:600}
 .empty{padding:22px 12px;color:var(--muted)}
+.wait{margin:22px 0 34px;padding:22px;border-left:4px solid var(--gold);background:#fff;box-shadow:0 0 0 1px var(--silver)}.wait h3{font:700 1.15rem/1.3 var(--body);color:var(--royal)}
+.wr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto auto;gap:12px;align-items:end;margin-top:16px;padding-top:16px;border-top:1px solid var(--silver)}.wr b{color:var(--ink)}.wr small{display:block;color:var(--muted);font-size:.92em}
+.wr .num{display:inline-block;margin-top:6px;padding:6px 10px;background:#FCF2D9;color:#7A5200;font:600 .92rem/1 var(--body)}.wr .num b{color:inherit;font-size:1.15em;letter-spacing:.08em}
+.wr input,td input{display:block;width:100%;height:50px;margin-top:8px;padding:0 13px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font:400 1rem/1 var(--body)}td input{display:inline-block;width:150px;height:40px;margin:0 6px 0 0}
+.st.waiting{background:#FCF2D9;color:#7A5200}.tie{display:block;margin-top:2px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:.92em;text-align:left;text-decoration:underline;text-underline-offset:3px}.tie:hover{color:var(--royal)}.tie.none{color:var(--red)}
 [hidden]{display:none!important}
 @media(max-width:1100px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add .pri{grid-column:1/-1}}
-@media(max-width:1000px){.tile,.add,.link,.tile.main{border-radius:18px}.tile.main{border-bottom:0}.pri,.sm,.tile.main em,.add input,.add select,.lh input,.link pre{border-radius:12px}.st{border-radius:8px}}
+@media(max-width:1000px){.tile,.add,.link,.wait,.tile.main{border-radius:18px}.wr input,td input{border-radius:12px}.tile.main{border-bottom:0}.pri,.sm,.tile.main em,.add input,.add select,.lh input,.link pre{border-radius:12px}.st{border-radius:8px}}
 @media(max-width:700px){.sh{gap:16px}.sh a,.sh button{font-size:14px}.hd .wm b{font-size:21px}.hd-logo img{width:36px;height:auto}main{padding-top:28px}
  .tiles{gap:10px}.tile{flex-direction:column;gap:10px;padding:18px 16px}.tile b{font-size:1.02rem}.tile span span{font-size:.88rem}
  .tile.main{flex-direction:row;flex-wrap:wrap;gap:14px;padding:22px 20px}.tile.main>span{flex:1}.tile.main svg{width:36px;height:36px}.tile.main b{font-size:1.45rem}.tile.main em{flex:1 0 100%;text-align:center}
- .add{grid-template-columns:minmax(0,1fr);padding:20px 16px}.lh{display:block}.lh input{width:100%;margin-top:10px}
+ .add{grid-template-columns:minmax(0,1fr);padding:20px 16px}.wr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wr>div:first-child,.wr>label{grid-column:1/-1}.wait{padding:20px 16px}.lh{display:block}.lh input{width:100%;margin-top:10px}
  table,tbody,tr,td{display:block}thead{display:none}tr{position:relative;padding:16px 0;border-bottom:1px solid var(--silver)}td{padding:0;border:0}td:nth-child(2){margin-top:2px}td:nth-child(3){display:inline-block;color:var(--muted);margin:2px 8px 0 0}td:nth-child(4){position:absolute;right:0;top:16px}td:nth-child(5){display:inline-block;color:var(--muted)}td:nth-child(5):not(:empty)::before{content:"Last in "}td.a{display:flex;gap:8px;margin-top:10px;text-align:left}td.a .sm{height:44px}.link .pri{flex:1 1 100%}}
 </style>
 </head>
@@ -71,12 +76,14 @@ label{display:block;font:700 .92rem/1.2 var(--body);color:var(--ink)}
 <div id="tiles"></div>
 <section id="adm" hidden>
 <h2>Website logins</h2>
-<p class="note">Add a person, then send them the message. They choose their own password.</p>
+<div class="wait" id="wt" hidden><h3>Waiting for your yes</h3><p class="note">A teacher made this login alone. Say yes only if the teacher has told you the same number.</p><div id="wl"></div></div>
+<datalist id="tn"></datalist>
+<p class="note">Add a person, then send them the message. They choose their own password. A teacher can also make the login alone, at leagueacademy.kr/login/new.</p>
 <form class="add" id="add">
 <div><label for="ar">Who</label><select id="ar"><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select></div>
 <div><label for="ai">ID they will type</label><input id="ai" autocapitalize="none" spellcheck="false" placeholder="letters and numbers" autocomplete="off" maxlength="30" required></div>
 <div><label for="an">Name shown</label><input id="an" required></div>
-<div id="acw"><label for="ac">Child</label><input id="ac"></div>
+<div id="acw"><label for="ac" id="acl">Child</label><input id="ac"></div>
 <button class="pri" type="submit">Make link</button>
 </form>
 <p class="err" id="err" role="alert" hidden></p>
@@ -90,7 +97,8 @@ label{display:block;font:700 .92rem/1.2 var(--body);color:var(--ink)}
 (async()=>{const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let r=null;try{r=await League.me()}catch(_){}
 if(!r||r.me.role==='parent'){location.replace(r?'/my/':'/login/?next=/staff/');return}
-const me=r.me;$('out').onclick=()=>League.out();
+const me=r.me;if(me.role==='teacher'&&!r.links.length){location.replace('/staff/classes/');return}
+$('out').onclick=()=>League.out();
 // League moved to leagueacademy.kr on 23 Dec: open every tile with that address
 const kr=t=>String(t).replace(/leagueacademy\.co\.kr/g,'leagueacademy.kr');
 $('hi').textContent='Hello, '+me.name.split(' ')[0];$('g').textContent=kr(me.google);
@@ -103,31 +111,38 @@ $('tiles').innerHTML=grp('Every day',r.links.filter(l=>!l.admin))+grp('Admins on
 $('main').hidden=false;
 if(me.role!=='admin')return;
 $('adm').hidden=false;
-const WHO={parent:'Parent',teacher:'Teacher',admin:'Admin'},ST={active:'Active',invited:'Link not used yet',expired:'Link expired'};
+const WHO={parent:'Parent',teacher:'Teacher',admin:'Admin'},ST={active:'Active',invited:'Link not used yet',expired:'Link expired',waiting:'Waiting for your yes'};
 const err=t=>{$('err').textContent=t||'';$('err').hidden=!t};
-const E={id:'Use 2 to 30 letters, numbers, dots or dashes for the ID.',role:'Choose who this login is for.',self:'You cannot remove your own login.',signin:'Your session ended. Sign in again.'};
+const E={id:'Use 2 to 30 letters, numbers, dots or dashes for the ID.',role:'Choose who this login is for.',self:'You cannot remove your own login.',signin:'Your session ended. Sign in again.',busy:'Too many at once. Try again in a minute.'};
 const api=async o=>{const x=await League.call(Object.assign({token:League.token()},o));if(!x.ok){err(E[x.error]||'That did not work. Try again in a moment.');if(x.error==='signin')location.replace('/login/?next=/staff/')}return x};
 const when=s=>s?new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
 let link='',all=[];
-const show=(x,fresh)=>{const a=all.find(v=>v.id===x.id),parent=fresh?$('ar').value==='parent':!a||a.role==='parent';link=location.origin+'/login/#invite='+x.id+'.'+x.code;
+const show=(x,fresh)=>{const a=all.find(v=>v.id===x.id),role=fresh?$('ar').value:a?a.role:'parent',parent=role==='parent';link=location.origin+'/login/#invite='+x.id+'.'+x.code;
   $('lkt').textContent=(fresh?'Send this to ':'New link for ')+x.id+'. It works once, for '+x.days+' days.';
-  $('msg').textContent='안녕하세요, 리그아카데미입니다.\n아래 링크를 열어 비밀번호를 만들어 주세요.\n'+(parent?'로그인하시면 아이의 에세이와 점수를 볼 수 있습니다.':'로그인하시면 직원 화면이 열립니다.')+'\n\n아이디: '+x.id+'\n'+link+'\n\n링크는 '+x.days+'일 동안 한 번만 쓸 수 있습니다.';
+  $('msg').textContent=role==='teacher'?'Hello, this is League Academy.\nOpen the link below and choose your password.\nAfter that you sign in at leagueacademy.kr/login and see your own classes.\n\nID: '+x.id+'\n'+link+'\n\nThe link works once, for '+x.days+' days.':'안녕하세요, 리그아카데미입니다.\n아래 링크를 열어 비밀번호를 만들어 주세요.\n'+(parent?'로그인하시면 아이의 에세이와 점수를 볼 수 있습니다.':'로그인하시면 직원 화면이 열립니다.')+'\n\n아이디: '+x.id+'\n'+link+'\n\n링크는 '+x.days+'일 동안 한 번만 쓸 수 있습니다.';
   $('lk').hidden=false;$('cp').textContent='Copy message';$('cl').textContent='Copy link only';$('lk').scrollIntoView({block:'center'})};
-const draw=()=>{const q=$('fq').value.trim().toLowerCase(),L=all.filter(a=>!q||[a.id,a.name,a.child,WHO[a.role]].join(' ').toLowerCase().includes(q));$('cnt').textContent=q?L.length+' of '+all.length:all.length;
-  $('rows').innerHTML=L.map(a=>'<tr><td><b>'+esc(a.id)+'</b></td><td>'+esc(a.name)+(a.child&&a.child!=='sample'?' <small>'+esc(a.child)+'</small>':'')+'</td><td>'+WHO[a.role]+'</td><td><span class="st '+a.state+'">'+ST[a.state]+'</span></td><td>'+when(a.lastLogin)+'</td><td class="a"><button class="sm" data-new="'+esc(a.id)+'">'+(a.state==='active'?'Reset password':'New link')+'</button>'+(a.id===me.id?'':'<button class="sm rm" data-rm="'+esc(a.id)+'">Remove</button>')+'</td></tr>').join('')||'<tr><td colspan="6" class="empty">No login matches that.</td></tr>'};
+const when2=s=>s?new Date(s).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}):'';
+const tie=a=>a.role!=='teacher'||a.google?'':a.id===EDIT?'<br><input list="tn" value="'+esc(a.sees||a.teacher)+'" aria-label="Name on the calendar" data-as="'+esc(a.id)+'"><button class="sm" data-yes="'+esc(a.id)+'">Save</button>':'<button type="button" class="tie'+(a.sees?'':' none')+'" data-tie="'+esc(a.id)+'">'+(a.sees?'sees the classes of '+esc(a.sees):'no classes under this name yet')+'</button>';
+let EDIT='';
+const draw=()=>{const W=all.filter(a=>a.state==='waiting'),A=all.filter(a=>a.state!=='waiting');$('wt').hidden=!W.length;
+  $('wl').innerHTML=W.map(a=>'<div class="wr"><div><b>'+esc(a.name)+'</b><small>ID '+esc(a.id)+(a.asked?' · asked '+when2(a.asked):'')+'</small><span class="num">Number <b>'+esc(a.word)+'</b></span></div><label>Sees the classes of<input list="tn" value="'+esc(a.sees||a.guess||'')+'" placeholder="name on the calendar" data-as="'+esc(a.id)+'"></label><button class="pri" type="button" data-yes="'+esc(a.id)+'">Yes</button><button class="sm rm" type="button" data-rm="'+esc(a.id)+'">No</button></div>').join('');
+  const q=$('fq').value.trim().toLowerCase(),L=A.filter(a=>!q||[a.id,a.name,a.child,WHO[a.role]].join(' ').toLowerCase().includes(q));$('cnt').textContent=q?L.length+' of '+A.length:A.length;
+  $('rows').innerHTML=L.map(a=>'<tr><td><b>'+esc(a.id)+'</b></td><td>'+esc(a.name)+(a.child&&a.child!=='sample'?' <small>'+esc(a.child)+'</small>':'')+tie(a)+'</td><td>'+WHO[a.role]+'</td><td><span class="st '+a.state+'">'+ST[a.state]+'</span></td><td>'+when(a.lastLogin)+'</td><td class="a"><button class="sm" data-new="'+esc(a.id)+'">'+(a.state==='active'?'Reset password':'New link')+'</button>'+(a.id===me.id?'':'<button class="sm rm" data-rm="'+esc(a.id)+'">Remove</button>')+'</td></tr>').join('')||'<tr><td colspan="6" class="empty">No login matches that.</td></tr>'};
 $('fq').oninput=draw;
-async function list(){const x=await api({action:'accounts'});if(!x.ok)return;all=x.accounts;draw()}
+async function list(){const x=await api({action:'accounts'});if(!x.ok)return;all=x.accounts;$('tn').innerHTML=(x.teachers||[]).map(n=>'<option value="'+esc(n)+'">').join('');draw()}
 // a button that asks to be pressed again goes back to normal after five seconds
 const arm=(b,t)=>{if(b.classList.contains('warn'))return true;const o=b.textContent;b.classList.add('warn');b.textContent=t;setTimeout(()=>{if(b.isConnected){b.classList.remove('warn');b.textContent=o}},5000);return false};
-$('ar').onchange=()=>{$('acw').hidden=$('ar').value!=='parent'};
+$('ar').onchange=()=>{const v=$('ar').value;$('acw').hidden=v==='admin';$('acl').textContent=v==='teacher'?'Name on the calendar':'Child';if(v==='teacher')$('ac').setAttribute('list','tn');else $('ac').removeAttribute('list')};
 $('ai').oninput=()=>{const i=$('ai'),v=i.value.toLowerCase().replace(/\s/g,'');if(v!==i.value)i.value=v};
 $('add').addEventListener('submit',async e=>{e.preventDefault();err('');
   if(!/^[a-z0-9._-]{2,30}$/.test($('ai').value)){err(E.id);$('ai').focus();return}
   if(all.some(a=>a.id===$('ai').value)){err('That ID is taken. Use the New link button beside it, or choose another ID.');$('ai').focus();return}
   const b=e.target.querySelector('.pri');b.disabled=true;
-  const x=await api({action:'invite',role:$('ar').value,id:$('ai').value,name:$('an').value,child:$('ac').value});b.disabled=false;
-  if(x.ok){show(x,true);e.target.reset();$('acw').hidden=false;list()}});
-$('rows').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;err('');
+  const tch=$('ar').value==='teacher',x=await api({action:'invite',role:$('ar').value,id:$('ai').value,name:$('an').value,child:tch?'':$('ac').value,teacher:tch?$('ac').value:''});b.disabled=false;
+  if(x.ok){show(x,true);e.target.reset();$('ar').onchange();list()}});
+$('adm').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.closest('#add')||b.closest('#lk'))return;err('');
+  if(b.dataset.tie){EDIT=b.dataset.tie;draw();const i=document.querySelector('td input[data-as]');if(i){i.focus();i.select()}return}
+  if(b.dataset.yes){const i=[...document.querySelectorAll('[data-as]')].find(v=>v.dataset.as===b.dataset.yes);b.disabled=true;const x=await api({action:'approve',id:b.dataset.yes,teacher:i?i.value:''});b.disabled=false;if(x.ok){EDIT='';list()}return}
   if(b.dataset.new){if(!arm(b,b.textContent==='New link'?'Make a new link?':'Reset it?'))return;const x=await api({action:'invite',id:b.dataset.new});if(x.ok){show(x,false);list()}}
   if(b.dataset.rm){if(!arm(b,'Really remove?'))return;const x=await api({action:'remove',id:b.dataset.rm});if(x.ok)list()}});
 const copy=(b,t)=>async()=>{const v=t();try{await navigator.clipboard.writeText(v)}catch(_){const a=document.createElement('textarea');a.value=v;document.body.append(a);a.select();document.execCommand('copy');a.remove()}$(b).textContent='Copied'};

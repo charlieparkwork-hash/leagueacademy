@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My classes | League Academy</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#002366">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--blue:#002366;--ink:#131B2E;--line:#D5DEEB;--red:#D63931}
+*{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 1.4rem;min-height:3.4rem;border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:center;gap:.55rem;font-family:Georgia,"Times New Roman",serif;color:var(--blue);font-size:1.12rem;letter-spacing:.14em;line-height:1}
+.mark img{height:2.2rem;width:auto}.mark small{display:block;font-size:.53rem;letter-spacing:.34em;margin-top:.22rem}
+.who{position:relative}#me{display:flex;align-items:center;gap:.6rem;border:0;background:none;padding:.3rem 0;min-height:2.75rem;min-width:2.75rem;justify-content:flex-end}#me:hover #nm{text-decoration:underline;text-underline-offset:.25rem}
+#av{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:600;font-size:.95rem}
+#mn{position:absolute;right:0;top:calc(100% + .3rem);z-index:9;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 40px rgba(0,20,60,.22);padding:.35rem;width:max-content;max-width:80vw}
+#mn p{margin:0;padding:.55rem .8rem;border-bottom:1px solid var(--line)}#mn a{display:block;padding:.7rem .8rem;border-radius:7px;color:var(--ink);text-decoration:none}#mn a:hover{background:#E4ECF8}
+.say{padding:3rem 1.4rem;text-align:center;font-size:1.1rem;margin:0}.say button,.say a{display:block;margin:1.2rem auto 0}
+.b,.g{border:1px solid #B9C6DA;border-radius:8px;background:#fff;padding:.5rem 1rem;min-height:2.6rem;color:var(--blue);font-weight:600}.b{background:var(--blue);border-color:var(--blue);color:#fff}.g:hover{background:#EEF2F8}
+/* the line above the calendar */
+.bar{display:flex;align-items:center;gap:.7rem;padding:.9rem 1.4rem .7rem}
+.bar h1{font-size:1.6rem;font-weight:700;letter-spacing:-.015em;margin:0;line-height:1.2}.bar .rg{font-size:1.05rem;margin-top:.25rem}.bar .sp{flex:1}
+.ar{border:1px solid #B9C6DA;border-radius:8px;background:#fff;width:2.75rem;height:2.75rem;font-size:1.35rem;line-height:1;color:var(--blue);flex:none;padding:0 0 .15rem}.ar:hover{background:#EEF2F8}.ar:disabled{opacity:.3;cursor:default;background:#fff}
+.sg{display:flex;background:#E6EBF3;border-radius:8px;padding:3px}.sg button{border:0;background:none;border-radius:6px;padding:.45rem .9rem}.sg button[aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 2px rgba(15,15,15,.18)}
+.off{color:var(--red);font-weight:600}
+/* a class: the time first and largest, the room at the end of its line, then the class, then the children */
+.k0{--p:#EDEDEB;--c:#91918E}.k1{--p:#D3E5EF;--c:#337EA9}.k2{--p:#E1EFE6;--c:#448361}.k3{--p:#FBECC8;--c:#CB912F}.k4{--p:#F5DFE8;--c:#C14C8A}.k5{--p:#E8DEEE;--c:#9065B0}
+.c{background:var(--p);border-left:.4rem solid var(--c);border-radius:8px;padding:.6rem .8rem .7rem}
+.c .l{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 .4rem}.c .t{font-weight:700;font-size:1.2rem;color:var(--blue);font-variant-numeric:tabular-nums}
+.c .n{font-weight:700}.c .ks{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem}.c .ks span{background:#fff;border-radius:5px;padding:.08rem .45rem}
+.c .gs{font-weight:600}
+/* phone: the week from top to bottom */
+.list{padding:0 1rem 2.5rem;max-width:40rem;margin:0 auto}.day{margin-top:1.1rem}.day h2{display:flex;align-items:center;gap:.6rem;font-size:1.05rem;font-weight:600;margin:0 0 .45rem;min-height:1.9rem}
+.day.now h2 b{background:var(--red);color:#fff;border-radius:7px;padding:.12rem .55rem}.day.now h2{color:var(--red)}.day h2 b{font-weight:700}
+.day .c+.c{margin-top:.5rem}.day p{margin:.3rem 0}
+/* laptop and tablet: the hours down the left, one column a day */
+.grid{display:grid;grid-template-columns:3.9rem repeat(7,minmax(0,1fr));border:solid var(--line);border-width:1px 0;margin-bottom:1.5rem}
+.hd{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #B9BFCB;padding:.4rem .5rem .45rem;border-left:1px solid #B9BFCB;min-width:0}.hd.z{border-left:0;z-index:4}
+.hd .d{display:flex;align-items:center;gap:.4rem;font-size:1rem}.hd .d b{font-size:1.45rem;font-weight:600;line-height:1.25}.hd.now .d{color:var(--red);font-weight:600}.hd.now .d b{background:var(--red);color:#fff;border-radius:6px;padding:0 .4rem}
+.hd p{margin:.1rem 0 0;font-size:.9rem;line-height:1.3}
+.hr{text-align:right;padding:.2rem .5rem 0 0;font-size:.85rem;font-weight:700;color:var(--blue);border-top:1px solid #DADAD7;white-space:nowrap}.hrs .hr:first-child,.col i:first-child{border-top-color:transparent}
+.col{position:relative;border-left:1px solid #B9BFCB}.col i{display:block;border-top:1px solid #DADAD7}
+.col .c{position:absolute;border-left:0;border-top:3px solid var(--c);border-radius:6px;padding:.3rem .45rem .35rem;overflow:hidden;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 28%,transparent);font-size:.95rem}
+.col .c .t{font-size:1.1rem}.col .c .ks{gap:.22rem;margin-top:.25rem}.col .c .ks span{padding:.02rem .35rem}
+/* the month */
+.mo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:solid var(--line);border-width:1px 0;margin-bottom:1.5rem}.mo>span{padding:.4rem .6rem;font-weight:600}
+.md{border:0;border-top:1px solid #DADAD7;border-left:1px solid #DADAD7;background:none;text-align:left;padding:.35rem .4rem .5rem;min-height:6.2rem;min-width:0;display:flex;flex-direction:column;gap:.2rem}.md:nth-child(7n+1){border-left:0}.md:hover{background:#F5F8FC}
+.md>b{align-self:flex-start;font-size:1.05rem;padding:0 .3rem;border-radius:6px;font-weight:600}.md.now>b{background:var(--red);color:#fff}.md .off{font-size:.88rem;padding:0 .3rem}
+.md em{font-style:normal;font-size:.9rem;background:var(--p);border-left:3px solid var(--c);border-radius:3px;padding:.08rem .35rem}.md em b{color:var(--blue)}.md.o>b{font-weight:400}
+.note{padding:0 1.4rem .7rem;margin:0}
+/* only for the owners, who look at it with a teacher's eyes */
+#eyes{background:#FFF1C9;padding:.6rem 1.4rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem}#eyes .sg{background:#EBD9A4}#eyes a{color:var(--blue);margin-left:auto}
+@media(max-width:699px){header{padding:0 1rem}.bar{padding:.9rem 1rem .2rem;gap:.5rem}.bar h1{font-size:1.5rem}#nm{display:none}.note{padding:.5rem 1rem 0}#eyes{padding:.6rem 1rem}#eyes .sg{flex-wrap:wrap}#eyes .sg button{min-height:2.6rem}#eyes a{margin:0;padding:.65rem 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark"><img src="/img/crest.svg" alt=""><span>LEAGUE<small>ACADEMY</small></span></div>
+  <div class="who" hidden><button type="button" id="me" aria-haspopup="true" aria-expanded="false"><span id="nm"></span><i id="av"></i></button>
+    <div id="mn" hidden><p id="em"></p><a href="/" id="out">Sign out</a></div></div>
+</header>
+<div id="eyes" hidden></div>
+<main id="main"><p class="say">Loading your classes…</p></main>
+<script src="/auth.js"></script>
+<script>
+'use strict';
+/* A teacher's own calendar, after signing in at /login/. It only shows: the website's sign-in program sends this teacher's classes and nothing else, so there is nothing hidden in here.
+   Made from League Desk's page for teachers by build_classes.py: change it there, then make this file again.
+   Phone: the week as a list. Tablet and laptop: the week with its hours, or a month. */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+/* a day is a text, 2026-12-29, and is counted without any time zone: a teacher who looks at it from abroad sees the days of Seoul */
+const utc=d=>new Date(d+'T00:00:00Z'),plus=(d,n)=>{const t=utc(d);t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)},dow=d=>(utc(d.slice(0,10)).getUTCDay()+6)%7,monday=d=>plus(d,-dow(d));
+const num=d=>+d.slice(8),mon=d=>MO[+d.slice(5,7)-1],mins=t=>t.slice(0,2)*60+ +t.slice(3),t12=t=>(t.slice(0,2)%12||12)+t.slice(2),half=t=>t<'12'?'AM':'PM';
+const range=a=>{const z=plus(a,6);return mon(a).slice(0,3)+' '+num(a)+' – '+(mon(a)===mon(z)?'':mon(z).slice(0,3)+' ')+num(z)};
+const nCls=n=>n+(n===1?' class':' classes');
+/* the time of a class in words: the end only where somebody typed one */
+const span=c=>!c.start?'No time yet':!c.end?t12(c.start)+' '+half(c.start):t12(c.start)+(half(c.start)===half(c.end)?'':' '+half(c.start))+' – '+t12(c.end)+' '+half(c.end);
+/* the colours of the kinds of classes, as on the owners' calendar. Which kind a class is, the server says (c.k) */
+const HUE={blue:['#D3E5EF','#337EA9'],teal:['#CDEDEA','#2B8F8C'],green:['#E1EFE6','#448361'],lime:['#E9F0C4','#7C8F24'],yellow:['#FBECC8','#CB912F'],orange:['#FADEC9','#D0732A'],pink:['#F5DFE8','#C14C8A'],purple:['#E8DEEE','#9065B0'],indigo:['#DADFFB','#5A68C4'],brown:['#EADDD3','#8A6246'],grey:['#EDEDEB','#91918E']};
+
+let D=null,GOT=0,WHO='',WEEK='',MONTH='',VIEW='week',BUSY=0,OLD=false,LAST='',SOON=0;
+const now=()=>new Date(utc(D.now.slice(0,10)).getTime()+mins(D.now.slice(11))*6e4+Date.now()-GOT).toISOString().slice(0,16).replace('T',' '),today=()=>now().slice(0,10);
+const on=d=>D.classes.filter(c=>c.date===d&&!c.off),gone=d=>D.classes.filter(c=>c.date===d&&c.off),days=a=>[0,1,2,3,4,5,6].map(i=>plus(a,i));
+const wide=()=>innerWidth>699;
+
+/* ---------- one class ---------- */
+const kids=c=>c.kids.length?`<div class="ks">${c.kids.map(k=>`<span>${esc(k)}</span>`).join('')}</div>`:c.free?'<div>Not booked yet</div>':c.count?`<div>${c.count===1?'1 child':c.count+' children'}</div>`:'';
+const card=(c,time)=>`<div class="c k${c.k}"><div class="l"><span class="t">${time}</span>${c.room?`<span>${esc(c.room)}</span>`:''}</div><div class="n">${esc(c.name)}${c.guess?' <span class="gs">(teacher ?)</span>':''}</div>${kids(c)}</div>`;
+/* what stands beside a day: a day off, a class that does not take place */
+const offs=d=>D.days.filter(x=>x.date===d).map(x=>x.cls?`${esc(x.name||'Class')}: no class`:'Day off'+(x.name?' · '+esc(x.name):''));
+const goneT=c=>`Cancelled: ${c.start?t12(c.start)+' ':''}${esc(c.name)}`;
+
+/* ---------- the week on a phone ---------- */
+function list(W){
+  const t=today(),S=W.map(d=>{const L=on(d),O=offs(d),X=gone(d);if(!L.length&&!O.length&&!X.length&&d!==t)return '';
+    return `<section class="day${d===t?' now':''}"><h2><b>${WD[dow(d)]} ${num(d)}</b>${d===t?'Today':''}</h2>${O.map(o=>`<p class="off">${o}</p>`).join('')}${L.map(c=>card(c,span(c))).join('')||(O.length||X.length?'':'<p>No classes today.</p>')}${X.map(c=>`<p>${goneT(c)}</p>`).join('')}</section>`}).join('');
+  return `<div class="list">${S}</div>`}
+
+/* ---------- the week on a laptop or a tablet ---------- */
+/* two classes at one time stand side by side */
+function lanes(L){const out=[];let C=[],end=-1;const shut=()=>{const n=Math.max(1,...C.map(x=>x.i+1));C.forEach(x=>{x.n=n;out.push(x)});C=[]};
+  L.forEach(c=>{const s=mins(c.start),e=c.end?Math.max(mins(c.end),s+20):s+60;if(s>=end)shut();let i=0;while(C.some(x=>x.i===i&&x.e>s))i++;C.push({c,s,e,i});end=Math.max(C.length>1?end:0,e)});shut();return out}
+function grid(W){
+  const t=today(),B=W.map(d=>lanes(on(d).filter(c=>c.start))),all=B.flat();
+  let lo=Math.floor(Math.min(...all.map(x=>x.s))/60),hi=Math.ceil(Math.max(...all.map(x=>x.e))/60);if(!all.length){lo=14;hi=20}if(hi-lo<6)lo=Math.max(0,Math.min(lo,24-6)),hi=lo+6;
+  const H=Array.from({length:hi-lo},(_,i)=>lo+i);
+  return `<div class="grid" data-lo="${lo}" data-n="${hi-lo}"><div class="hd z"></div>${W.map(d=>`<div class="hd${d===t?' now':''}"><div class="d">${WD[dow(d)]} <b>${num(d)}</b></div>${offs(d).map(o=>`<p class="off">${o}</p>`).join('')}${gone(d).map(c=>`<p>${goneT(c)}</p>`).join('')}${on(d).filter(c=>!c.start).map(c=>`<p>No time yet: ${esc(c.name)}</p>`).join('')}</div>`).join('')}
+    <div class="hrs">${H.map(h=>`<div class="hr">${h%12||12} ${h<12?'AM':'PM'}</div>`).join('')}</div>${B.map(L=>`<div class="col">${H.map(()=>'<i></i>').join('')}${L.map(x=>card(x.c,x.c.end?t12(x.c.start)+' – '+t12(x.c.end):t12(x.c.start)).replace('<div ',`<div data-s="${x.s}" data-e="${x.e}" style="left:calc(${x.i*100/x.n}% + 2px);width:calc(${100/x.n}% - 4px)" title="${esc(span(x.c)+', '+x.c.name+(x.c.room?', '+x.c.room:'')+(x.c.kids.length?': '+x.c.kids.join(', '):''))}" `)).join('')}</div>`).join('')}</div>`}
+/* the hours fill the window, and are never so low that a class does not fit into its box */
+function fit(){const g=$('.grid');if(!g)return;const lo=+g.dataset.lo*60,all=g.dataset.n*60,C=[...g.querySelectorAll('.col .c')].map(e=>{e.style.height='auto';return {e,s:+e.dataset.s,d:e.dataset.e-e.dataset.s,h:e.offsetHeight}}),
+  room=innerHeight-g.getBoundingClientRect().top-scrollY-g.querySelector('.hd').offsetHeight-26,m=Math.min(4,Math.max(.95,room/all,...C.map(x=>(x.h+3)/x.d)));
+  g.querySelectorAll('.hr,.col i').forEach(e=>e.style.height=60*m+'px');C.forEach(x=>{x.e.style.top=(x.s-lo)*m+1+'px';x.e.style.height=Math.max(x.d*m-3,x.h)+'px'})}
+
+/* ---------- a month, on a laptop or a tablet: press a day and its week opens ---------- */
+function month(){const a=monday(MONTH+'-01'),t=today();let L=[];for(let d=a;d.slice(0,7)<=MONTH||L.length%7;d=plus(d,1))L.push(d);
+  return `<div class="mo">${WD.map(w=>`<span>${w}</span>`).join('')}${L.map(d=>`<button type="button" class="md${d.slice(0,7)===MONTH?'':' o'}${d===t?' now':''}" data-day="${d}" aria-label="${WD[dow(d)]} ${mon(d)} ${num(d)}, ${nCls(on(d).length)}"><b>${num(d)}</b>${offs(d).map(o=>`<span class="off">${o}</span>`).join('')}${on(d).map(c=>`<em class="k${c.k}">${c.start?`<b>${t12(c.start)}</b> `:''}${esc(c.name)}</em>`).join('')}</button>`).join('')}</div>`}
+
+/* ---------- everything ---------- */
+function draw(){
+  if(!D)return;const m=$('#main'),t=today(),w0=monday(t),mo=VIEW==='month'&&wide(),W=days(WEEK),k=Math.round((utc(WEEK)-utc(w0))/6048e5),far=n=>Math.abs(n)+' weeks '+(n<0?'ago':'from now');
+  $('.who').hidden=false;$('#nm').textContent=D.name||'';$('#av').textContent=(D.name||D.email||'?')[0].toUpperCase();$('#me').setAttribute('aria-label','Signed in as '+D.email);$('#em').textContent=D.email;
+  owners(mo?null:W);
+  if(!D.id){m.innerHTML=`<p class="say">No classes stand under your name yet.<br>Please tell the League office. Then open this page again.<button type="button" class="b" data-again>Try again</button></p>`;return}
+  const any=W.some(d=>D.classes.some(c=>c.date===d)||offs(d).length),h1=mo?mon(MONTH+'-01')+' '+MONTH.slice(0,4):k===0?'This week':k===1?'Next week':k===-1?'Last week':range(WEEK),sub=mo?'':Math.abs(k)<2?range(WEEK):far(k);
+  const first=mo?MONTH<=D.from.slice(0,7):WEEK<=D.from,here=mo?MONTH===t.slice(0,7):!k;
+  m.innerHTML=`<div class="bar"><div><h1>${h1}</h1>${sub?`<div class="rg">${sub}</div>`:''}</div><span class="sp"></span>${here?'':'<button type="button" class="g" data-go="0">Today</button>'}<button type="button" class="ar" data-go="-1" aria-label="Earlier"${first?' disabled':''}>‹</button><button type="button" class="ar" data-go="1" aria-label="Later">›</button>${wide()?`<div class="sg">${['week','month'].map(v=>`<button type="button" data-v="${v}" aria-pressed="${VIEW===v}">${v==='week'?'Week':'Month'}</button>`).join('')}</div>`:''}</div>
+    ${OLD?`<p class="note off">This is how it was at ${t12(D.now.slice(11))} ${half(D.now.slice(11))}${D.now.slice(0,10)===t?'':' on '+WD[dow(D.now)]+' '+num(D.now.slice(0,10))}. It did not load again: the internet may be down.</p>`:''}${mo?month():!any?`<p class="say">${k>0?'Nothing is planned for you yet.':k?'You had no classes.':'No classes this week.'}</p>`:wide()?grid(W):list(W)}`;
+  fit()}
+/* the yellow line is for the owners only: whose calendar this is, and what nobody has confirmed yet */
+function owners(W){const e=$('#eyes');e.hidden=!D.team;if(!D.team)return;const L=W?W.flatMap(on):[],g=L.filter(c=>c.guess).length,X=(D.left||[]).filter(c=>W&&W.includes(c.date));
+  e.innerHTML=`<span>What each teacher sees:</span><div class="sg">${D.team.map(t=>`<button type="button" data-who="${esc(t.id)}" aria-pressed="${t.id===D.id}">${esc(t.name)}</button>`).join('')}</div>${g?`<span><b>${g} of ${nCls(L.length)}</b> in this week ${g===1?'is':'are'} only a guess: nobody has said yet who teaches ${g===1?'it':'them'}.</span>`:''}${X.length?`<span>Left out, at the same time as another class: ${X.map(c=>WD[dow(c.date)]+' '+t12(c.start)+' '+esc(c.name)).join(', ')}.</span>`:''}<a href="https:\/\/leagueacademy.kr/desk/" target="_top">Back to League Desk</a>`}
+/* it opens on this week; when everything in it is over, on the next one with classes in it */
+function opening(){const t=today(),w=monday(t),n=now(),left=days(w).flatMap(on).some(c=>c.date+' '+(c.end||c.start||'23:59')>n);return !left&&days(plus(w,7)).flatMap(on).length?plus(w,7):w}
+function got(a){if(!a)return failed();clearTimeout(SOON);const same=JSON.stringify(Object.assign({},a,{now:a.now.slice(0,10)}));D=a;GOT=Date.now();if(!WEEK){WEEK=opening();MONTH=WEEK.slice(0,7)}
+  if(OLD||same!==LAST){OLD=false;LAST=same;const O=Object.fromEntries((a.colours||'').split(' ').map(p=>p.split('=')).filter(p=>HUE[p[1]]));let s=$('#hues');if(!s){s=document.createElement('style');s.id='hues';document.head.append(s)}s.textContent=Object.keys(O).map(k=>`.${k}{--p:${HUE[O[k]][0]};--c:${HUE[O[k]][1]}}`).join('');draw()}}
+function failed(e){if(D){if(!OLD){OLD=true;draw()}clearTimeout(SOON);SOON=setTimeout(()=>{if(!document.hidden)load()},3e4);return}const t=String(e&&e.message||'');$('#main').innerHTML=`<p class="say">${/Team list|Sign in/.test(t)?esc(t.replace(/^.*?Error: /,'')):'Your classes did not load. The internet may be down.'}<button type="button" class="b" data-again>Try again</button></p>`}
+/* one question at a time; one that got no answer in 45 seconds counts as lost, and its answer is not used any more */
+const IN='/login/?next=/staff/classes/';
+function load(){if(BUSY)return;const tk=League.token();if(!tk){location.replace(IN);return}const n=BUSY=Date.now()+Math.random(),end=f=>a=>{if(BUSY!==n)return;BUSY=0;clearTimeout(stop);f(a)},stop=setTimeout(end(failed),45e3);
+  League.call({action:'classes',token:tk}).then(end(r=>{if(r&&r.ok){r.cal.email=r.me.id;if(!r.cal.name)r.cal.name=r.me.name;return got(r.cal)}if(r&&r.error==='signin'){League.drop();location.replace(IN);return}if(r&&r.error==='role'){location.replace('/staff/');return}failed()}),end(failed))}
+
+document.addEventListener('click',e=>{const q=k=>e.target.closest('['+k+']');let b;
+  const mn=$('#mn'),menu=e.target.closest('#me')&&mn.hidden;mn.hidden=!menu;$('#me').setAttribute('aria-expanded',String(!!menu));
+  if(q('data-again')){$('#main').innerHTML='<p class="say">Loading your classes…</p>';D=null;WEEK=LAST='';load();return}
+  if((b=q('data-who'))){WHO=b.dataset.who;BUSY=0;load();return}
+  if((b=q('data-v'))){if(b.dataset.v===VIEW)return;VIEW=b.dataset.v;if(VIEW==='month')MONTH=(days(WEEK).includes(today())?today():plus(WEEK,3)).slice(0,7);else if(!days(WEEK).some(d=>d.slice(0,7)===MONTH))WEEK=monday(MONTH===today().slice(0,7)?today():MONTH+'-01');draw();return $(`[data-v=${VIEW}]`).focus()}
+  if((b=q('data-day'))){WEEK=monday(b.dataset.day);VIEW='week';draw();scrollTo(0,0);return}
+  if((b=q('data-go'))){const n=+b.dataset.go,mo=VIEW==='month'&&wide();if(mo){const M=n?plus(MONTH+(n<0?'-01':'-28'),n<0?-1:4).slice(0,7):today().slice(0,7);MONTH=M}else WEEK=n?plus(WEEK,7*n):monday(today());draw();scrollTo(0,0);const f=$(`[data-go="${n}"]`);if(f&&!f.disabled)f.focus()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#mn').hidden=true});
+$('#out').addEventListener('click',e=>{e.preventDefault();League.out()});
+{let t=0,w=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(wide()!==w){w=wide();draw()}else fit()},120)});w=wide()}
+/* what the director changes is here a few minutes later, and at once when somebody comes back to the page. After a refresh that failed it tries again every half minute */
+setInterval(()=>{if(!document.hidden)load()},3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-GOT>6e4)load()});
+load();
+</script>
+</body>
+</html>
