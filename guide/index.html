@@ -14,7 +14,10 @@
 <link rel="stylesheet" href="/site.css?v=610bf301">
 <link rel="stylesheet" href="/ui.css?v=6c817563">
 <script src="/ui.js?v=ecdbb498" defer></script>
+<script src="/lang.js?v=ab65a15a"></script>
 <style>
+/* Korean or English (lang.js): on the right at the top of the blue field, as on the sign-in page */
+.gd .ph [data-lang]{position:absolute;z-index:2;top:16px;right:-9px}.gd .ph [data-l]{color:#C9D3E6}.gd .ph [data-lang] [aria-pressed=true]{color:#fff}
 .gd .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
 .gd .cards a{background:var(--ice);padding:22px 20px 24px;text-decoration:none}.gd .cards a:hover{background:var(--silver)}
 .gd .cards b{display:block;color:var(--royal);font:700 18px/1.3 var(--head)}
@@ -47,7 +50,7 @@ document.documentElement.classList.remove('gate')})();
  <div class="hd-ut"><a class="hd-cta" href="/apply/#form">레벨테스트 신청</a><a class="hd-login" href="/login/">로그인</a><button class="hd-menu" type="button" aria-expanded="false" aria-controls="mnu" aria-label="전체 메뉴"><i></i><i></i><i></i></button></div>
 </div><nav class="mnu" id="mnu" aria-label="전체 메뉴" hidden><div><a href="/about/"><b>리그 소개</b></a><a href="/about/#philosophy">Our Philosophy</a><a href="/about/#roadmap">Roadmap</a></div><div><a href="/curriculum/"><b>교육 과정</b></a><a href="/curriculum/#curriculum">Curriculum</a><a href="/curriculum/#prep">League Prep</a><a href="/curriculum/#system">Parent Portal</a></div><div><a href="/apply/"><b>입학 안내</b></a><a href="/apply/">입학 절차</a><a href="/apply/#timetable">2월 시간표</a><a href="/apply/#fee">교습비</a><a href="/apply/#faq">자주 묻는 질문</a><a href="/apply/#form">레벨테스트 신청</a></div><div><a href="/notice/"><b>공지 사항</b></a><a href="/notice/opening/">개원 안내</a><a href="/notice/level-test/">레벨테스트 안내</a><a href="/seminar/">설명회 신청</a></div><div><a href="/login/"><b>로그인</b></a><a href="/p/">샘플 리포트</a><a href="/refund/">환불 규정</a><a href="/privacy/">개인정보처리방침</a></div></nav></header>
 <main id="main" tabindex="-1" class="gd">
-<div class="ph"><div class="in"><h1>운영 안내</h1><p>2026년 12월 27일 기준</p></div></div>
+<div class="ph"><div class="in"><div data-lang></div><h1>운영 안내</h1><p>2026년 12월 30일 기준</p></div></div>
 <nav class="jump" aria-label="이 페이지 안에서 이동"><div class="in"><a href="#at">한눈에</a><a href="#desk">League Desk</a><a href="#login">로그인 만들기</a><a href="#rules">꼭 알아야 할 것</a><a href="#ws">Workspace</a><a href="#state">된 것과 남은 것</a></div></nav>
 <div class="pg"><div class="in">
 
@@ -81,16 +84,16 @@ document.documentElement.classList.remove('gate')})();
 
  <section id="login"><h2>학부모 · 선생님 로그인 만들기</h2>
   <ol class="steps">
-   <li><a href="/staff/">직원 화면 열기</a><small>Website logins (관리자만)</small></li>
-   <li>아이디와 이름 입력<small>영문 소문자와 숫자</small></li>
-   <li>Copy message<small>안내 문구가 함께 복사됩니다</small></li>
-   <li>카카오톡으로 보내기<small>받은 분이 비밀번호를 직접 만듭니다</small></li>
+   <li><a href="/staff/">직원 화면 열기</a><small>관리자만</small></li>
+   <li>이름 고르기<small>선생님은 맨 위의 ‘선생님 링크 복사’에서 이름을 누릅니다. 학부모님은 ‘홈페이지 아이디’에 아이디와 이름을 입력합니다.</small></li>
+   <li>메시지 복사<small>안내 문구와 링크가 함께 복사됩니다</small></li>
+   <li>카카오톡에 붙여 넣기<small>받은 분이 비밀번호를 직접 만듭니다</small></li>
   </ol></section>
 
  <section id="rules"><h2>꼭 알아야 할 것</h2>
   <ul class="must">
    <li><b>수업 일정은 League Desk 캘린더 하나만 씁니다.</b> Google Calendar는 회의용입니다.</li>
-   <li><b>초대 링크는 14일 동안 한 번만 열립니다.</b> 비밀번호를 잊으면 새 링크를 만들어 보냅니다.</li>
+   <li><b>링크로는 14일 안에 한 번 비밀번호를 만듭니다.</b> 비밀번호를 잊으면 새 링크를 만들어 보냅니다.</li>
    <li><b>에세이는 두 번 채점합니다.</b> First Draft와 Final Draft 모두 100점 만점, 같은 루브릭입니다.</li>
    <li><b>돈 정보는 원장과 관리자만 봅니다.</b> 선생님 화면에는 Money가 없습니다.</li>
    <li><b>교재비는 학원 청구서에 넣지 않습니다.</b> 학원 청구서는 교습비만 다룹니다.</li>

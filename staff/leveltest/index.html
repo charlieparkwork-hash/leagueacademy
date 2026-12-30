@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#002366">
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/lang.js?v=ab65a15a"></script>
 <style>
 :root{--blue:#002366;--ink:#131B2E;--line:#D5DEEB;--red:#B42318;--pale:#EEF2F8;--gold:#F0BE52;--green:#1B6B3A}
 *{box-sizing:border-box}
@@ -18,7 +19,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 header{display:flex;align-items:center;justify-content:space-between;padding:0 1.1rem;min-height:3.4rem;border-bottom:1px solid var(--line)}
 .mark{display:flex;align-items:center;gap:.55rem;font-family:Georgia,"Times New Roman",serif;color:var(--blue);font-size:1.12rem;letter-spacing:.14em;line-height:1}
 .mark img{height:2.2rem;width:auto}.mark small{display:block;font-size:.53rem;letter-spacing:.34em;margin-top:.22rem}
-.who{position:relative}#me{display:flex;align-items:center;gap:.6rem;border:0;background:none;padding:.3rem 0;min-height:2.75rem;min-width:2.75rem;justify-content:flex-end}
+[data-lang]{margin-left:auto}.who{position:relative;margin-left:.75rem}#me{display:flex;align-items:center;gap:.6rem;border:0;background:none;padding:.3rem 0;min-height:2.75rem;min-width:2.75rem;justify-content:flex-end}
 #av{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:600;font-size:.95rem}
 #mn{position:absolute;right:0;top:calc(100% + .3rem);z-index:9;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 40px rgba(0,20,60,.22);padding:.35rem;width:max-content;max-width:80vw}
 #mn p{margin:0;padding:.55rem .8rem;border-bottom:1px solid var(--line)}#mn a{display:block;padding:.7rem .8rem;border-radius:7px;color:var(--ink);text-decoration:none}#mn a:hover{background:#E4ECF8}
@@ -34,7 +35,7 @@ h2{font-size:1.08rem;font-weight:700;margin:0 0 .5rem;color:var(--blue)}
 .grp{margin-top:1.3rem}.grp h2{display:flex;align-items:baseline;gap:.5rem}.grp h2 small{font-weight:600;font-size:.9rem;color:var(--ink)}
 .row{display:grid;grid-template-columns:1fr auto;gap:.1rem .8rem;align-items:center;width:100%;text-align:left;border:1px solid #B9C6DA;border-radius:10px;background:#fff;padding:.7rem .9rem;margin-top:.5rem;min-height:4rem}
 .row:hover{background:#F5F8FC}.row:disabled{background:#F6F7F9;cursor:default}
-.row .wh{font-size:.95rem;font-variant-numeric:tabular-nums}.row .nm{font-weight:700;font-size:1.12rem}.row .nm i{font-style:normal;font-weight:500;font-size:.98rem;margin-left:.45rem}
+.row .wh span{white-space:nowrap}.row .wh{text-wrap:balance;font-size:.95rem;font-variant-numeric:tabular-nums}.row .nm{font-weight:700;font-size:1.12rem}.row .nm i{font-style:normal;font-weight:500;font-size:.98rem;margin-left:.45rem}
 .row .st{grid-row:1 / span 2;grid-column:2;font-weight:600;font-size:.95rem;border-radius:999px;padding:.25rem .7rem;background:var(--pale);color:var(--blue);white-space:nowrap}
 .row .st.do{background:var(--blue);color:#fff}.row .st.ok{background:#E3F1E7;color:var(--green)}.row .st.wait{background:#FDF1D3;color:#6B4C0C}
 .none{margin:.5rem 0 0}
@@ -77,17 +78,19 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
 .acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
 #print{display:none}
 @media print{body>*:not(#print){display:none!important}#print{display:block}#print img{display:block;width:100%;page-break-after:always}@page{size:A4;margin:0}}
+@media (max-width:699px){#nm{display:none}}@media (max-width:359px){.mark span{display:none}}
 @media (min-width:44rem){.qs{grid-template-columns:repeat(5,4.2rem)}}
 </style>
 </head>
 <body>
 <header>
   <div class="mark"><img src="/img/crest.svg" alt=""><span>LEAGUE<small>ACADEMY</small></span></div>
-  <div class="who" hidden><button type="button" id="me" aria-haspopup="true" aria-expanded="false"><span id="nm"></span><i id="av"></i></button>
-    <div id="mn" hidden><p id="em"></p><a href="/staff/" id="hm">Staff page</a><a href="/" id="out">Sign out</a></div></div>
+  <div data-lang></div>
+  <div class="who" hidden><button type="button" id="me" aria-haspopup="true" aria-expanded="false"><span id="nm" translate="no"></span><i id="av" translate="no"></i></button>
+    <div id="mn" hidden><p id="em" translate="no"></p><a href="/staff/" id="hm">Staff page</a><a href="/" id="out">Sign out</a></div></div>
 </header>
 <main id="main"><p class="say">Loading the level tests…</p></main>
-<div id="print" aria-hidden="true"></div>
+<div id="print" aria-hidden="true" translate="no"></div>
 <script src="/auth.js"></script>
 <script>
 /* League level test: the sums. No words for families and no looks here.
@@ -508,7 +511,7 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
     };
     const line = (t) => {
       const st = state(t), lv = a && t.s ? (t.s.yes ? (t.s.yes === 'talk' ? 'after a talk' : 'Level ' + t.s.yes) : t.s.level === 'talk' ? 'a talk first, by the score' : `Level ${t.s.level} by the score`) : '';
-      return `<button type="button" class="row" data-key="${esc(t.key)}"><span class="wh">${esc(when(t))}${a && t.teacher ? ' · ' + esc(t.teacher) : ''}</span><span class="nm">${esc(t.name)}<i>${esc([t.grade, lv].filter(Boolean).join(' · '))}</i></span><span class="st ${st[0]}">${esc(st[1])}</span></button>`;
+      return `<button type="button" class="row" data-key="${esc(t.key)}"><span class="wh">${[dayName(t.date), t.start, t.room, a && t.teacher].map((x, i) => x ? [esc(x), i] : 0).filter(Boolean).map(([x, i], k, A) => `<span${i === 3 ? ' translate="no"' : ''}>${x}${k < A.length - 1 ? ' ·' : ''}</span>`).join(' ')}</span><span class="nm"><span translate="no">${esc(t.name)}</span><i>${esc([t.grade, lv].filter(Boolean).join(' · '))}</i></span><span class="st ${st[0]}">${esc(st[1])}</span></button>`;
     };
     const html = G.map(([title, f, newest, folded]) => {
       let L = TESTS.filter(f); if (newest) L = L.slice().reverse();
@@ -532,7 +535,7 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
     K.vocabulary.forEach((v) => groups.push([`Words: ${v.group}`, `${v.pointsEach} point${v.pointsEach > 1 ? 's' : ''} each`, Q.filter((q) => q.n >= v.firstQuestion && q.n <= v.lastQuestion)]));
     P.passages.forEach((p) => groups.push([`Reading ${p.n}: ${p.title}`, `${K.reading.pointsEach} points each`, Q.filter((q) => q.n >= p.firstQuestion && q.n <= p.lastQuestion)]));
     $('#main').innerHTML = `<button type="button" class="back" data-go="${a && t.s ? 't' : ''}">‹ ${a && t.s ? 'The result' : 'All level tests'}</button>
-<h1>${esc(t.name)}</h1><p class="sub">${esc(when(t))}</p>
+<h1 translate="no">${esc(t.name)}</h1><p class="sub">${esc(when(t))}</p>
 ${locked ? '<p class="warn">The director has said yes to the level. Only she can change the scores now.</p>' : !t.open ? '<p class="note">The scores can be saved from the day of the test.</p>' : ''}
 <div id="rc"></div>
 <section class="card"><h2>The child</h2><div class="grid"><label>School grade<select id="f-grade"><option value="">Choose</option>${opt(LTM.GRADES, rec.grade)}</select></label></div>${rec.grade ? '' : '<p class="stp">Choose the school grade first. The talk and the paper follow from it.</p>'}</section>
@@ -629,13 +632,13 @@ ${two ? `<label class="ck"><input type="checkbox" id="f-two"${rec.essay2 ? ' che
     const iv = rec.iv.every((x) => x >= 1) ? K.interview.rows.map((n, i) => `${esc(n)} ${rec.iv[i]}`).join(' · ') : '';
     const band = (P.bands || [])[Math.min(base.band, 3)];
     $('#main').innerHTML = `<button type="button" class="back" data-go="">‹ All level tests</button>
-<h1>${esc(t.name)}</h1><p class="sub">${esc([t.grade, when(t), t.teacher].filter(Boolean).join(' · '))}</p>
+<h1 translate="no">${esc(t.name)}</h1><p class="sub">${esc([t.grade, when(t), t.teacher].filter(Boolean).join(' · '))}</p>
 ${notice ? `<p class="warn">${esc(notice)}</p>` : ''}
 <section class="card"><h2>The scores</h2>
 <div class="tot"><div class="big"><b>${KO.num(base.total)}</b><span>/ 100</span></div><div class="pts"><div><span>Words</span><b>${KO.num(base.vocab)}</b> / ${K.points.vocabulary}</div><div><span>Reading</span><b>${KO.num(base.reading)}</b> / ${K.points.reading}</div><div><span>Writing</span><b>${KO.num(base.essay)}</b> / ${base.writing.points}<i>rubric ${base.rubric} / ${base.rubricTotal}</i></div></div></div>
 <p class="band">${esc([band && band.name, `${paperName(rec.paper)}, Form ${rec.form}`].filter(Boolean).join(' · '))}</p>
 ${flags.length ? `<ul class="flags">${flags.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
-${iv ? `<p class="kv"><b>The talk:</b> ${iv}</p>` : ''}${s.note ? `<p class="kv"><b>The teacher’s note:</b> ${esc(s.note)}</p>` : ''}
+${iv ? `<p class="kv"><b>The talk:</b> ${iv}</p>` : ''}${s.note ? `<p class="kv"><b>The teacher’s note:</b> <span translate="no">${esc(s.note)}</span></p>` : ''}
 <p class="kv">Typed by ${esc(s.byName || s.by)}, ${esc(at(s.at))}.</p>
 <div class="acts"><button type="button" class="g" data-go="e">Change the scores, or add a second reading</button></div></section>
 <section class="card"><h2>The level</h2>
@@ -650,7 +653,7 @@ ${iv ? `<p class="kv"><b>The talk:</b> ${iv}</p>` : ''}${s.note ? `<p class="kv"
 <label>One more line under the class<input type="text" id="y-extra" maxlength="200" value="${esc(Y.extra)}" autocomplete="off"></label>
 <label>Price line. Empty until the price is settled.<input type="text" id="y-price" maxlength="200" value="${esc(Y.price)}" autocomplete="off"></label>
 <label>Line under every result made on this device, such as League’s phone number<input type="text" id="y-contact" maxlength="80" value="${esc(foot.contact || '')}" autocomplete="off"></label>
-<label>Photo of the writing page, for the details and the A4 sheet. It is not kept.<input type="file" id="y-photo" accept="image/*"></label></details>
+<label>Photo of the writing page, for the details and the A4 sheet. It is not kept.<input type="file" id="y-photo" accept="image/*" style="max-width:100%"></label></details>
 <img id="pv" alt="The result as the family sees it" hidden><p class="stp" id="pvnote">Making the picture…</p>
 <div class="acts" id="acts"></div>
 <label class="ck" id="sentw" hidden><input type="checkbox" id="y-sent"><span>Sent to the family</span></label></section>

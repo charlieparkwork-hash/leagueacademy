@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#002366">
-<title>Make your account | League Academy</title>
+<title>League teachers | League Academy</title>
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <link rel="stylesheet" href="/fonts/pretendard.css">
 <link rel="stylesheet" href="/chrome.css?v=36c4ed7f">
 <link rel="stylesheet" href="/ui.css?v=6c817563">
+<script src="/lang.js?v=ab65a15a"></script>
 <style>
 :root{color-scheme:light;--royal:#002366;--deep:#00194A;--gold:#F0BE52;--goldt:#846018;--ink:#1E1A17;--text:#3A3430;--muted:#6B6760;--rule:#E3E6EC;--panel:#EEF1F7;--kr:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#fff;color:var(--text);font:16px/1.65 var(--kr);word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -29,8 +30,9 @@ form,.done{width:100%;max-width:400px}
 .pwb{position:relative}.pwb input{padding-right:74px}.pwb button{position:absolute;right:2px;bottom:2px;height:48px;padding:0 16px;border:0;background:none;font:700 14px/1 var(--kr);color:var(--royal)}
 h2{font:700 28px/1.2 var(--kr);color:var(--royal)}
 .sub{margin-top:8px;color:var(--muted);font-size:15px}
-label{display:block;margin-top:22px;font:700 14px/1 var(--kr);color:var(--ink)}label small{font-weight:500;color:var(--muted)}
+label{display:block;margin-top:22px;font:700 14px/1.3 var(--kr);color:var(--ink)}
 input{display:block;width:100%;margin-top:9px;height:52px;padding:0 14px;border:1px solid #B9C0CE;background:#fff;color:var(--ink);font-size:17px}
+input[readonly]{background:var(--panel);border-color:var(--rule)}
 input:focus{border-color:var(--royal);outline:2px solid var(--royal);outline-offset:-2px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .go{display:block;width:100%;height:56px;margin-top:28px;border:0;background:var(--royal);color:#fff;font:700 17px/56px var(--kr);text-align:center}
@@ -38,60 +40,95 @@ input:focus{border-color:var(--royal);outline:2px solid var(--royal);outline-off
 .msg{margin-top:18px;padding:12px 14px;border-left:4px solid #9B2C2C;background:#FBF1F1;color:#7A1F1F;font-size:15px}
 .help{margin-top:30px;padding-top:22px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--muted)}.help a{color:var(--royal);font-weight:700}
 .word{margin:18px 0 6px;padding:18px;background:#FCF6E6;border-left:4px solid var(--gold);color:var(--goldt);font:700 44px/1 var(--kr);letter-spacing:.18em}
-.done p{margin-top:12px}.done b{color:var(--ink)}
+.done p{margin-top:12px}.done b{color:var(--ink)}.go.alt{background:#fff;color:var(--royal);border:1.5px solid var(--royal);line-height:53px}.go.alt:hover{background:var(--panel)}#o{font-size:17px}
 [hidden]{display:none!important}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.side{padding:34px max(5vw,20px)}.side i{margin-top:18px}.box{align-items:flex-start}}
-@media(max-width:700px){.sh{gap:16px}.sh a{font-size:14px}.hd .wm b{font-size:21px}.hd-logo img{width:36px;height:auto}}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);align-content:start}.side{padding:34px max(5vw,20px)}.side i{margin-top:18px}.box{align-items:flex-start}}
+.sh [data-lang]{margin-right:-9px}
+@media(max-width:700px){.sh a{display:none}.hd .wm b{font-size:21px}.hd-logo img{width:36px;height:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="hd-in"><a class="hd-logo" href="/" aria-label="League Academy home"><img src="/img/crest.svg" alt="" width="58" height="63"><span class="wm"><b>LEAGUE</b><i>ACADEMY</i></span></a>
-<nav class="sh" aria-label="Sign in"><a href="/">Website</a><a href="/login/">Sign in</a></nav></div></header>
+<nav class="sh" aria-label="Sign in"><a href="/">Website</a><a href="/login/">Sign in</a><div data-lang></div></nav></div></header>
 <main id="main" tabindex="-1">
-<div class="side"><p>League teachers</p><h1>Make your own account.<br>See your own classes.</h1><i></i></div>
+<div class="side"><p>League teachers</p><h1><span id="s1">Your own classes,</span><br><span id="s2">on your phone.</span></h1><i></i></div>
 <div class="box">
-<form id="f" novalidate>
-<h2>Make your account</h2>
-<p class="sub">The academy says yes once. After that you sign in and see when your classes are.</p>
-<label for="nm">Your name</label><input id="nm" name="name" autocomplete="name" maxlength="40" required>
-<label for="id">ID you will type <small>letters and numbers, for example your first name</small></label><input id="id" name="id" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required>
-<label for="pw">Password <small>8 characters or more</small></label><div class="pwb"><input id="pw" name="pw" type="password" autocomplete="new-password" required><button type="button" id="eye" aria-pressed="false" aria-controls="pw">Show</button></div>
-<label for="pw2">Password once more</label><input id="pw2" type="password" autocomplete="new-password" required>
+<p class="sub" id="o" role="status">One moment…</p>
+<form id="f" novalidate hidden>
+<h2 id="t">Make your account</h2>
+<p class="sub" id="s">The academy says yes once. After that you sign in and see when your classes are.</p>
+<div id="fn"><label for="nm">Your name</label><input id="nm" name="name" autocomplete="name" maxlength="40" required></div>
+<label for="id" id="il">ID you will type (letters and numbers)</label><input id="id" name="id" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required>
+<label for="pw" id="pl">Password (8 characters or more)</label><div class="pwb"><input id="pw" name="pw" type="password" autocomplete="new-password" required><button type="button" id="eye" aria-pressed="false" aria-controls="pw">Show</button></div>
+<div id="fa"><label for="pw2" id="p2">Password once more</label><input id="pw2" type="password" autocomplete="new-password" required></div>
 <div class="hp" aria-hidden="true"><label for="co">Company</label><input id="co" name="company" tabindex="-1" autocomplete="off"></div>
 <p class="msg" id="m" role="alert" hidden></p>
 <button class="go" id="b" type="submit">Ask for access</button>
-<div class="help"><p>Already have an account? <a href="/login/">Sign in →</a></p><p>For parents: the academy sends you a link. 학부모님은 학원에서 보내드린 링크로 시작합니다.</p></div>
+<div class="help" id="h"><p><span>Already have an account?</span> <a href="/login/">Sign in →</a></p><p>For parents: the academy sends you a link.</p></div>
 </form>
 <div class="done" id="d" hidden tabindex="-1">
 <h2>One step left</h2>
 <p>Tell the academy this number, so they know it was you:</p>
-<p class="word" id="w"></p>
-<p>As soon as they have said yes, sign in with your ID <b id="di"></b> and your password.</p>
-<a class="go" href="/login/">Go to sign in</a>
+<p class="word" id="w" translate="no"></p>
+<p>Keep this page open. Your classes open here as soon as the academy has said yes.</p>
+<p>Later you sign in with this ID and your password: <b id="di" translate="no"></b></p>
+<a class="go alt" href="/login/">Go to sign in</a>
 </div>
 </div>
 </main>
 <script src="/auth.js"></script>
 <script>
-(()=>{const $=i=>document.getElementById(i),f=$('f'),b=$('b'),m=$('m');
+// For teachers. Three ways in, one page: the personal link from the academy (/login/new/#id.code: only choose a password), the same link again later (straight to the classes,
+// or the password), and a login the teacher makes alone (four digits, and the academy says yes).
+(async()=>{const $=i=>document.getElementById(i),f=$('f'),b=$('b'),m=$('m'),OWN='/staff/classes/',MINE='league.link';
 const say=t=>{m.textContent=t;m.hidden=!t};
-const E={id:'Use 2 to 30 letters or numbers for the ID, and start with a letter.',name:'Please type your name in letters only.',short:'Use 8 characters or more for the password.',weak:'That password is too easy to guess. Please choose another one.',taken:'That ID is taken. Please choose another one.',busy:'Too many requests right now. Please try again in a few minutes.',full:'Too many requests are waiting. Please ask the academy for a link.'};
+const E={id:'Use 2 to 30 letters or numbers for the ID, and start with a letter.',name:'Please type your name in letters only.',short:'Use 8 characters or more for the password.',weak:'That password is too easy to guess. Please choose another one.',taken:'That ID is taken. Please choose another one.',busy:'Too many requests right now. Please try again in a few minutes.',full:'Too many requests are waiting. Please ask the academy for a link.',
+  wrong:'The ID or the password is not right.',locked:'Too many wrong tries. Please try again in 15 minutes.',waiting:'The academy has not said yes yet.'};
+const EASY=/^(?:(.)\1+|1234567(8|89|890)|87654321|password1?|qwertyui(op)?|qwerty123|abcd1234|1q2w3e4r|iloveyou|leagueacademy|league1234)$/i;   // as the sign-in program refuses them for an account of one's own
 const net='No connection. Please try again in a moment.';
+addEventListener('hashchange',()=>location.reload());
 $('eye').onclick=()=>{const v=$('pw').type==='password';[$('pw'),$('pw2')].forEach(i=>i.type=v?'text':'password');$('eye').textContent=v?'Hide':'Show';$('eye').setAttribute('aria-pressed',v)};
 $('id').oninput=()=>{const i=$('id'),v=i.value.toLowerCase().replace(/\s/g,'');if(v!==i.value)i.value=v};
 f.addEventListener('input',()=>say(''));
+const link=/^#([a-z0-9._-]{2,30})\.([0-9a-f]{24})$/.exec(location.hash);
+const get=k=>{try{return localStorage.getItem(k)||''}catch(_){return ''}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+const enter=r=>{League.keep(r.token,r.days);if(link&&r.me.id===link[1])put(MINE,location.hash);location.replace(r.me.role==='teacher'?OWN:League.home(r.me))};
+let way='new',GO='Ask for access';
+const show=w=>{way=w;const own=w==='new',old=w==='in';
+  $('s1').textContent=own?'Your own login,':'Your own classes,';$('s2').textContent=own?'your own classes.':'on your phone.';
+  $('t').textContent=own?'Make your account':old?'Sign in':'Choose a password';
+  $('s').textContent=own?'The academy says yes once. After that you sign in and see when your classes are.':old?'Type your password to see your classes. If you have none or forgot it, ask the academy for a new link.':'From now on you sign in with this ID and this password.';
+  $('fn').hidden=$('h').hidden=!own;$('fa').hidden=old;$('il').textContent=own?'ID you will type (letters and numbers)':'ID';$('pl').textContent=own?'Password (8 characters or more)':old?'Password':'New password (8 characters or more)';$('p2').textContent=own?'Password once more':'New password once more';
+  $('pw').autocomplete=old?'current-password':'new-password';if(!own){$('id').value=link[1];$('id').readOnly=true}
+  GO=own?'Ask for access':old?'Sign in':'Save and see my classes';b.textContent=GO;$('o').hidden=true;f.hidden=false;(own?$('nm'):$('pw')).focus({preventScroll:true})};
+// this phone knows the teacher already: straight to the classes, which look at the sign-in themselves
+if(link&&League.token()&&get(MINE)===location.hash){location.replace(OWN);return}
+if(link){const look=async()=>{try{return await League.call({action:'check',id:link[1],code:link[2]})}catch(_){return null}};
+  const who=League.token()?League.me().catch(()=>null):null,r=await look();
+  if(r&&r.ok)show('link');
+  else{const x=await who;if(x&&x.me.role==='teacher'&&x.me.id===link[1]){put(MINE,location.hash);location.replace(OWN);return}show(r&&r.error==='busy'||!r?'link':'in');if(!r)say(net)}}
+else{if(League.token()){try{const x=await League.me();if(x&&x.me.role==='teacher'){location.replace(OWN);return}}catch(_){}}show('new')}
+// after asking: this page looks by itself whether the academy has said yes, more and more seldom, and only while somebody can see it
+const wait=(id,pw)=>{const from=Date.now();let on=0,going=false;const ask=async()=>{if(going||document.hidden)return;clearTimeout(on);going=true;let r=null;try{r=await League.call({action:'login',id,pw})}catch(_){}going=false;
+    if(r&&r.ok){enter(r);return}if(r&&r.error==='wrong'){$('d').hidden=true;$('o').textContent='This request is closed. Open the link the academy sends you, or ask the academy for one.';$('o').hidden=false;return}   // the academy said no, or sent a link instead
+    const past=Date.now()-from;if(past<3*3600e3)on=setTimeout(ask,past<10*60e3?15e3:60e3)};
+  on=setTimeout(ask,15e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ask()})};
 f.addEventListener('submit',async e=>{e.preventDefault();say('');
   const name=$('nm').value.replace(/\s+/g,' ').trim(),id=$('id').value.trim(),pw=$('pw').value;
-  if(!name){$('nm').focus();return say('Please type your name.')}
-  if(!/^[a-z][a-z0-9._-]{1,29}$/.test(id)){$('id').focus();return say(E.id)}
-  if(pw.length<8){$('pw').focus();return say(E.short)}
-  if(pw!==$('pw2').value){$('pw2').focus();return say('The two passwords are not the same.')}
-  b.disabled=true;b.textContent='Sending…';
-  try{const r=await League.call({action:'signup',name,id,pw,company:$('co').value});
-    if(r.ok){$('w').textContent=r.word||'';$('di').textContent=id;f.hidden=true;$('d').hidden=false;$('d').focus();scrollTo(0,0);return}
+  if(way==='new'){if(!name){$('nm').focus();return say('Please type your name.')}
+    if(!/^[a-z][a-z0-9._-]{1,29}$/.test(id)){$('id').focus();return say(E.id)}}
+  if(way==='in'&&!pw){$('pw').focus();return say('Please type your password.')}
+  if(way!=='in'){if(pw.length<8){$('pw').focus();return say(E.short)}
+    if(EASY.test(pw)||pw.toLowerCase()===id){$('pw').focus();return say(E.weak)}
+    if(pw!==$('pw2').value){$('pw2').focus();return say('The two passwords are not the same.')}}
+  b.disabled=true;b.textContent='One moment…';
+  try{const r=await League.call(way==='link'?{action:'setup',id,code:link[2],pw}:way==='in'?{action:'login',id,pw}:{action:'signup',name,id,pw,company:$('co').value});
+    if(r.ok&&way!=='new'){enter(r);return}
+    if(r.ok){$('w').textContent=r.word||'';$('di').textContent=id;f.hidden=true;$('d').hidden=false;$('d').focus();scrollTo(0,0);wait(id,pw);return}
+    if(r.error==='invite'){b.disabled=false;show('in');return}
     say(E[r.error]||net)}catch(_){say(net)}
-  b.disabled=false;b.textContent='Ask for access'})})();
+  b.disabled=false;b.textContent=GO})})();
 </script>
 </body>
 </html>

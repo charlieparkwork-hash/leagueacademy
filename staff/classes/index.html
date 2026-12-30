@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#002366">
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/lang.js?v=ab65a15a"></script>
 <style>
 :root{--blue:#002366;--ink:#131B2E;--line:#D5DEEB;--red:#D63931}
 *{box-sizing:border-box}
@@ -17,7 +18,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 header{display:flex;align-items:center;justify-content:space-between;padding:0 1.4rem;min-height:3.4rem;border-bottom:1px solid var(--line)}
 .mark{display:flex;align-items:center;gap:.55rem;font-family:Georgia,"Times New Roman",serif;color:var(--blue);font-size:1.12rem;letter-spacing:.14em;line-height:1}
 .mark img{height:2.2rem;width:auto}.mark small{display:block;font-size:.53rem;letter-spacing:.34em;margin-top:.22rem}
-.who{position:relative}#me{display:flex;align-items:center;gap:.6rem;border:0;background:none;padding:.3rem 0;min-height:2.75rem;min-width:2.75rem;justify-content:flex-end}#me:hover #nm{text-decoration:underline;text-underline-offset:.25rem}
+[data-lang]{margin-left:auto}.who{position:relative;margin-left:.75rem}#me{display:flex;align-items:center;gap:.6rem;border:0;background:none;padding:.3rem 0;min-height:2.75rem;min-width:2.75rem;justify-content:flex-end}#me:hover #nm{text-decoration:underline;text-underline-offset:.25rem}
 #av{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:600;font-size:.95rem}
 #mn{position:absolute;right:0;top:calc(100% + .3rem);z-index:9;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 40px rgba(0,20,60,.22);padding:.35rem;width:max-content;max-width:80vw}
 #mn p{margin:0;padding:.55rem .8rem;border-bottom:1px solid var(--line)}#mn a{display:block;padding:.7rem .8rem;border-radius:7px;color:var(--ink);text-decoration:none}#mn a:hover{background:#E4ECF8}
@@ -41,6 +42,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:0 1
 .day .c+.c{margin-top:.5rem}.day p{margin:.3rem 0}
 /* laptop and tablet: the hours down the left, one column a day */
 .grid{display:grid;grid-template-columns:3.9rem repeat(7,minmax(0,1fr));border:solid var(--line);border-width:1px 0;margin-bottom:1.5rem}
+html[lang=ko] .grid{grid-template-columns:4.75rem repeat(7,minmax(0,1fr))}
 .hd{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #B9BFCB;padding:.4rem .5rem .45rem;border-left:1px solid #B9BFCB;min-width:0}.hd.z{border-left:0;z-index:4}
 .hd .d{display:flex;align-items:center;gap:.4rem;font-size:1rem}.hd .d b{font-size:1.45rem;font-weight:600;line-height:1.25}.hd.now .d{color:var(--red);font-weight:600}.hd.now .d b{background:var(--red);color:#fff;border-radius:6px;padding:0 .4rem}
 .hd p{margin:.1rem 0 0;font-size:.9rem;line-height:1.3}
@@ -56,14 +58,16 @@ header{display:flex;align-items:center;justify-content:space-between;padding:0 1
 .note{padding:0 1.4rem .7rem;margin:0}
 /* only for the owners, who look at it with a teacher's eyes */
 #eyes{background:#FFF1C9;padding:.6rem 1.4rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem}#eyes .sg{background:#EBD9A4}#eyes a{color:var(--blue);margin-left:auto}
+@media(max-width:359px){.mark span{display:none}}
 @media(max-width:699px){header{padding:0 1rem}.bar{padding:.9rem 1rem .2rem;gap:.5rem}.bar h1{font-size:1.5rem}#nm{display:none}.note{padding:.5rem 1rem 0}#eyes{padding:.6rem 1rem}#eyes .sg{flex-wrap:wrap}#eyes .sg button{min-height:2.6rem}#eyes a{margin:0;padding:.65rem 0}}
 </style>
 </head>
 <body>
 <header>
   <div class="mark"><img src="/img/crest.svg" alt=""><span>LEAGUE<small>ACADEMY</small></span></div>
-  <div class="who" hidden><button type="button" id="me" aria-haspopup="true" aria-expanded="false"><span id="nm"></span><i id="av"></i></button>
-    <div id="mn" hidden><p id="em"></p><a href="/staff/leveltest/">Level test scores</a><a href="/" id="out">Sign out</a></div></div>
+  <div data-lang></div>
+  <div class="who" hidden><button type="button" id="me" aria-haspopup="true" aria-expanded="false"><span id="nm" translate="no"></span><i id="av" translate="no"></i></button>
+    <div id="mn" hidden><p id="em" translate="no"></p><a href="/staff/leveltest/">Level test scores</a><a href="/" id="out">Sign out</a></div></div>
 </header>
 <div id="eyes" hidden></div>
 <main id="main"><p class="say">Loading your classes…</p></main>
@@ -92,11 +96,12 @@ const on=d=>D.classes.filter(c=>c.date===d&&!c.off),gone=d=>D.classes.filter(c=>
 const wide=()=>innerWidth>699;
 
 /* ---------- one class ---------- */
-const kids=c=>c.kids.length?`<div class="ks">${c.kids.map(k=>`<span>${esc(k)}</span>`).join('')}</div>`:c.free?'<div>Not booked yet</div>':c.count?`<div>${c.count===1?'1 child':c.count+' children'}</div>`:'';
-const card=(c,time)=>`<div class="c k${c.k}"><div class="l"><span class="t">${time}</span>${c.room?`<span>${esc(c.room)}</span>`:''}</div><div class="n">${esc(c.name)}${c.guess?' <span class="gs">(teacher ?)</span>':''}</div>${kids(c)}</div>`;
-/* what stands beside a day: a day off, a class that does not take place */
-const offs=d=>D.days.filter(x=>x.date===d).map(x=>x.cls?`${esc(x.name||'Class')}: no class`:'Day off'+(x.name?' · '+esc(x.name):''));
-const goneT=c=>`Cancelled: ${c.start?t12(c.start)+' ':''}${esc(c.name)}`;
+const kids=c=>c.kids.length?`<div class="ks" translate="no">${c.kids.map(k=>`<span>${esc(k)}</span>`).join('')}</div>`:c.free?'<div>Not booked yet</div>':c.count?`<div>${c.count===1?'1 child':c.count+' children'}</div>`:'';
+const card=(c,time)=>`<div class="c k${c.k}"><div class="l"><span class="t">${time}</span>${c.room?`<span>${esc(c.room)}</span>`:''}</div><div class="n" translate="no">${esc(c.name)}${c.guess?' <span class="gs">(teacher ?)</span>':''}</div>${kids(c)}</div>`;
+/* what stands beside a day: a day off, a class that does not take place. A name is a name in both languages */
+const nm=n=>`<span translate="no">${esc(n)}</span>`;
+const offs=d=>D.days.filter(x=>x.date===d).map(x=>x.cls?`${x.name?nm(x.name):'Class'}: no class`:'Day off'+(x.name?' · '+nm(x.name):''));
+const goneT=c=>`Cancelled: ${c.start?t12(c.start)+' ':''}${nm(c.name)}`;
 
 /* ---------- the week on a phone ---------- */
 function list(W){
@@ -112,7 +117,7 @@ function grid(W){
   const t=today(),B=W.map(d=>lanes(on(d).filter(c=>c.start))),all=B.flat();
   let lo=Math.floor(Math.min(...all.map(x=>x.s))/60),hi=Math.ceil(Math.max(...all.map(x=>x.e))/60);if(!all.length){lo=14;hi=20}if(hi-lo<6)lo=Math.max(0,Math.min(lo,24-6)),hi=lo+6;
   const H=Array.from({length:hi-lo},(_,i)=>lo+i);
-  return `<div class="grid" data-lo="${lo}" data-n="${hi-lo}"><div class="hd z"></div>${W.map(d=>`<div class="hd${d===t?' now':''}"><div class="d">${WD[dow(d)]} <b>${num(d)}</b></div>${offs(d).map(o=>`<p class="off">${o}</p>`).join('')}${gone(d).map(c=>`<p>${goneT(c)}</p>`).join('')}${on(d).filter(c=>!c.start).map(c=>`<p>No time yet: ${esc(c.name)}</p>`).join('')}</div>`).join('')}
+  return `<div class="grid" data-lo="${lo}" data-n="${hi-lo}"><div class="hd z"></div>${W.map(d=>`<div class="hd${d===t?' now':''}"><div class="d">${WD[dow(d)]} <b>${num(d)}</b></div>${offs(d).map(o=>`<p class="off">${o}</p>`).join('')}${gone(d).map(c=>`<p>${goneT(c)}</p>`).join('')}${on(d).filter(c=>!c.start).map(c=>`<p>No time yet: ${nm(c.name)}</p>`).join('')}</div>`).join('')}
     <div class="hrs">${H.map(h=>`<div class="hr">${h%12||12} ${h<12?'AM':'PM'}</div>`).join('')}</div>${B.map(L=>`<div class="col">${H.map(()=>'<i></i>').join('')}${L.map(x=>card(x.c,x.c.end?t12(x.c.start)+' – '+t12(x.c.end):t12(x.c.start)).replace('<div ',`<div data-s="${x.s}" data-e="${x.e}" style="left:calc(${x.i*100/x.n}% + 2px);width:calc(${100/x.n}% - 4px)" title="${esc(span(x.c)+', '+x.c.name+(x.c.room?', '+x.c.room:'')+(x.c.kids.length?': '+x.c.kids.join(', '):''))}" `)).join('')}</div>`).join('')}</div>`}
 /* the hours fill the window, and are never so low that a class does not fit into its box */
 function fit(){const g=$('.grid');if(!g)return;const lo=+g.dataset.lo*60,all=g.dataset.n*60,C=[...g.querySelectorAll('.col .c')].map(e=>{e.style.height='auto';return {e,s:+e.dataset.s,d:e.dataset.e-e.dataset.s,h:e.offsetHeight}}),
@@ -121,7 +126,7 @@ function fit(){const g=$('.grid');if(!g)return;const lo=+g.dataset.lo*60,all=g.d
 
 /* ---------- a month, on a laptop or a tablet: press a day and its week opens ---------- */
 function month(){const a=monday(MONTH+'-01'),t=today();let L=[];for(let d=a;d.slice(0,7)<=MONTH||L.length%7;d=plus(d,1))L.push(d);
-  return `<div class="mo">${WD.map(w=>`<span>${w}</span>`).join('')}${L.map(d=>`<button type="button" class="md${d.slice(0,7)===MONTH?'':' o'}${d===t?' now':''}" data-day="${d}" aria-label="${WD[dow(d)]} ${mon(d)} ${num(d)}, ${nCls(on(d).length)}"><b>${num(d)}</b>${offs(d).map(o=>`<span class="off">${o}</span>`).join('')}${on(d).map(c=>`<em class="k${c.k}">${c.start?`<b>${t12(c.start)}</b> `:''}${esc(c.name)}</em>`).join('')}</button>`).join('')}</div>`}
+  return `<div class="mo">${WD.map(w=>`<span>${w}</span>`).join('')}${L.map(d=>`<button type="button" class="md${d.slice(0,7)===MONTH?'':' o'}${d===t?' now':''}" data-day="${d}" aria-label="${WD[dow(d)]} ${mon(d)} ${num(d)}, ${nCls(on(d).length)}"><b>${num(d)}</b>${offs(d).map(o=>`<span class="off">${o}</span>`).join('')}${on(d).map(c=>`<em class="k${c.k}">${c.start?`<b>${t12(c.start)}</b> `:''}${nm(c.name)}</em>`).join('')}</button>`).join('')}</div>`}
 
 /* ---------- everything ---------- */
 function draw(){
