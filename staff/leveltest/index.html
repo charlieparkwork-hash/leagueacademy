@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#002366">
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/lang.js?v=ab65a15a"></script>
+<script src="/lang.js?v=893610b1"></script>
 <style>
 :root{--blue:#002366;--ink:#131B2E;--line:#D5DEEB;--red:#B42318;--pale:#EEF2F8;--gold:#F0BE52;--green:#1B6B3A}
 *{box-sizing:border-box}
@@ -49,7 +49,7 @@ textarea{min-height:5rem;resize:vertical;line-height:1.45}
 .ra{margin:0 0 .9rem;padding:.7rem .85rem;background:var(--pale);border-radius:8px}.ra b{display:block;font-size:.9rem;color:var(--blue)}
 .iv{margin-top:.75rem}.iv>b{display:block;margin-bottom:.3rem}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
-.chip{border:1px solid #8FA0BA;border-radius:8px;background:#fff;min-width:2.9rem;min-height:2.9rem;padding:0 .6rem;font-weight:600;font-variant-numeric:tabular-nums}
+.chip{border:1px solid #8FA0BA;border-radius:8px;background:#fff;min-width:2.75rem;min-height:2.9rem;padding:0 .45rem;font-weight:600;font-variant-numeric:tabular-nums}
 .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}.chip.sg{box-shadow:inset 0 -4px 0 var(--gold)}
 .stp{margin:.3rem 0 0;font-size:.95rem;min-height:1.35rem}
 .route{margin:.8rem 0 0;padding:.65rem .85rem;background:#FDF4DE;border-radius:8px}.route button{margin:.5rem 0 0;display:flex}
@@ -60,11 +60,22 @@ textarea{min-height:5rem;resize:vertical;line-height:1.45}
 .qb.x{background:#FBE3E0;border-color:var(--red);color:var(--red)}.qb.x b{text-decoration:line-through}
 .er{padding:.8rem 0 .2rem;border-top:1px solid var(--line)}.er:first-child{border-top:0;padding-top:.2rem}
 .el{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.35rem}.el span{font-size:.92rem}
-.num{width:4.6rem!important;margin-top:0!important;text-align:center;font-weight:600}.num.two{border:2px solid var(--blue)}
+.num{width:3.6rem!important;margin-top:0!important;text-align:center;font-weight:600}.num.two{border:2px solid var(--blue)}
 .ck{display:flex;align-items:flex-start;gap:.6rem;margin-top:.9rem;font-weight:500}.ck input{width:1.35rem;height:1.35rem;margin:.05rem 0 0;flex:none;accent-color:var(--blue)}
 .warn{margin:.8rem 0 0;padding:.65rem .85rem;background:#FBE3E0;border-radius:8px;color:#7A1A12;font-weight:600}
 .note{margin:.8rem 0 0;padding:.65rem .85rem;background:var(--pale);border-radius:8px}
 .done{margin-top:1rem;padding:.9rem 1rem;background:#E3F1E7;border-radius:12px}.done b{color:var(--green)}.done p{margin:.3rem 0 0}
+/* the pages the child wrote on */
+.phs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;max-width:26rem}
+.pa,.ps{margin:0;border:1px solid #8FA0BA;border-radius:10px;background:#fff;padding:.6rem}
+.pa{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.2rem;min-height:7.5rem;border-style:dashed;cursor:pointer;color:var(--blue);font-weight:700;position:relative}
+.pa span{font-weight:500;font-size:.92rem;color:var(--ink)}.pa input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
+.pa:hover{background:var(--pale)}.pa:focus-within{outline:3px solid var(--blue);outline-offset:2px}.pa.off{cursor:default;border-style:solid;background:#F6F7F9;color:var(--ink)}
+.ps figcaption{font-weight:700;font-size:.95rem;margin-bottom:.4rem}.ps .see{display:block;width:100%;border:0;padding:0;background:var(--pale);border-radius:6px;overflow:hidden;cursor:zoom-in}.ps img{display:block;width:100%;aspect-ratio:210/297;object-fit:contain}
+.ps .acts{gap:.4rem;margin-top:.5rem}.ps .acts .g{flex:1 1 auto;padding:.3rem .5rem;font-size:.92rem;min-height:2.75rem}
+#big{position:fixed;inset:0;z-index:20;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}#big img{display:block;width:100%;max-width:62rem;margin:0 auto;height:auto;cursor:zoom-in}#big img.z{width:230%;max-width:none;cursor:zoom-out}
+#big p{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));margin:0;padding:.8rem 1rem;background:#fff;border-radius:8px;box-shadow:0 6px 24px rgba(0,20,60,.3);font-size:.95rem;font-weight:600;max-width:calc(100% - 8.5rem)}
+#big button{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));box-shadow:0 6px 24px rgba(0,20,60,.3)}
 /* the line that stays at the bottom */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid #B9C6DA;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom))}
 .bar>div{max-width:42rem;margin:0 auto;display:flex;align-items:center;gap:.7rem}.bar p{margin:0;flex:1;font-size:.95rem;font-weight:600}.bar .b,.bar .g{flex:none}
@@ -90,6 +101,7 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
     <div id="mn" hidden><p id="em" translate="no"></p><a href="/staff/" id="hm">Staff page</a><a href="/" id="out">Sign out</a></div></div>
 </header>
 <main id="main"><p class="say">Loading the level tests…</p></main>
+<div id="big" role="dialog" aria-modal="true" aria-label="The child’s writing" hidden></div>
 <div id="print" aria-hidden="true" translate="no"></div>
 <script src="/auth.js"></script>
 <script>
@@ -117,6 +129,18 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
     if (short && li >= 0 && cap != null) v[li] = Math.min(v[li], cap);
     return { v, short };
   }
+  /* What the child works on next: the lowest of the three areas a family sees (words, reading, writing), and in it the lowest part. It is the shortest bar of
+     the details, whatever the part is worth. Until 30 December 2026 it was the part that lost the most points: with 42 points for the body, three of four
+     families would have read the same line. A part worth under SMALL points (the bridge, the conclusion) is named only when nothing bigger of the writing is open.
+     Two equal bars: the one that counts more. Never the part that is named as the strength, as long as another one is open. */
+  const SMALL = 10, share = (p) => p.got / p.max;
+  function nextOf(areas, best) {
+    const low = (L) => L.reduce((x, y) => (share(y) < share(x) || share(y) === share(x) && y.lost > x.lost ? y : x)), open = (L) => L.filter((p) => p.lost > 0 && p !== best);
+    const all = areas.map((L) => ({ L: open(L), s: sum(L.map((p) => p.got)) / sum(L.map((p) => p.max)) })).filter((a) => a.L.length);
+    if (!all.length) return best;                                   // everything right, or the only open part is the strength itself
+    const L = all.reduce((x, y) => (y.s < x.s ? y : x)).L, big = L.filter((p) => !p.small);
+    return low(big.length ? big : L);
+  }
   function score(rec, K, D) {
     const P = K.forms[rec.form][rec.paper], Q = P.questions, w = rec.wrong || [], W = writing(P, K), B = boxes(W, D);
     const got = (q) => (w[q.n - 1] ? 0 : q.points);
@@ -135,10 +159,10 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
     const lifted = near && !!b && !!iv && iv.every((m) => m >= 3);
     if (lifted) band += 1;
     const skills = Object.entries(K.reading.countedAs).map(([name, list]) => { const of = rq.filter((q) => list.includes(q.skill)); return { key: name, got: of.filter((q) => !w[q.n - 1]).length, max: of.length, lost: sum(of.map((q) => q.points - got(q))) }; });
-    const ep = W.rows.map((r, i) => ({ key: r.name, got: parts[i], max: r.points, lost: (r.points - parts[i]) * W.points / W.rubricTotal }));
+    const ep = W.rows.map((r, i) => Object.assign({ key: r.name, got: parts[i], max: r.points, lost: (r.points - parts[i]) * W.points / W.rubricTotal }, r.points < SMALL ? { small: true } : {}));
     const vo = { key: 'Vocabulary', got: vq.filter((q) => !w[q.n - 1]).length, max: vq.length, lost: K.points.vocabulary - vocab };
     const all = [vo, ...skills, ...ep];
-    const best = all.reduce((x, y) => (y.got / y.max > x.got / x.max ? y : x)), next = all.reduce((x, y) => (y.lost > x.lost ? y : x));
+    const best = all.reduce((x, y) => (share(y) > share(x) ? y : x)), next = nextOf([[vo], skills, ep], best);
     const suggested = D.LEVEL[rec.paper][band], level = rec.chosen || suggested;
     return { vocab, reading, rubric, essay, total, band, capped, near, under, nextFrom, needSecond: near && !b, lifted, iv, skills, parts: ep, vo, best, next, perfect: next.lost === 0, suggested, level, overruled: !!rec.chosen && rec.chosen !== suggested, right: { vocab: vo.got, reading: rq.filter((q) => !w[q.n - 1]).length }, paper: P, writing: W, boxes: B, rubricTotal: W.rubricTotal, short: A.short || !!(A2 && A2.short) };
   }
@@ -228,7 +252,7 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
       let d = iso(D.OPENING); const t = iso(rec.date); if (t) { const n = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1); if (n > d) d = n; }
       for (let i = 0; i < 14; i++) { if (cls.weekdays.includes(d.getDay())) return KO.day(d); d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); } return '';
     }
-    // x: what is not in the record: { shield, photo (pictures), retest, contact (lines under every result) }
+    // x: what is not in the record: { shield, photos (the pages the child wrote on, one or two pictures), retest, contact (lines under every result) }
     function model(rec, r, x) {
       x = x || {};
       const s = (v) => String(v == null ? '' : v).trim(), nm = (p) => KO.names[p.key][0], ratio = (p) => p.got / p.max;
@@ -249,7 +273,7 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
         areas: [{ name: '어휘', what: KO.names.Vocabulary[1], ratio: r.vo.got / r.vo.max }, { name: '독해', what: KO.area.reading, ratio: r.right.reading / (r.paper.questions.length - r.vo.max) }, { name: '글쓰기', what: KO.area.writing, ratio: r.rubric / r.rubricTotal }],
         reading: r.skills.map(row), essay: r.parts.map(row), writingTitle: KO.writingTitle(r.parts.length),
         iv: r.iv ? ivn.map((n, i) => ({ name: KO.marks[n][0], what: KO.marks[n][1][r.iv[i] - 1], dots: r.iv[i] })) : null,
-        photo: x.photo || null, comment: s(rec.comment),
+        photos: (x.photos || []).filter(Boolean), comment: s(rec.comment),
         foot: [KO.ask, rt ? `다음 레벨테스트는 ${rt}입니다.` : '', s(x.contact)].filter(Boolean),
       };
     }
@@ -303,7 +327,11 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
     header: (m) => (g, x, y, w) => {
       if (!g.dry && m.shield) g.ctx.drawImage(m.shield, x, y, 60, 62);
       g.t('LEAGUE ACADEMY', x + 78, y + 27, F(400, 28, GRAD), C.royal); g.t('레벨테스트 결과', x + 78, y + 58, F(500, 24), C.ink);
-      g.t(m.name, x + w, y + 27, F(700, 32), C.ink, 'right'); g.t(m.gradeLine, x + w, y + 58, F(500, 24), C.ink, 'right');
+      // a long name gets smaller letters, and past the smallest it ends in dots: it never runs into the name of the school
+      const room = w - 78 - g.w('LEAGUE ACADEMY', F(400, 28, GRAD)) - 28; let px = 32, nm = m.name;
+      while (px > 22 && g.w(nm, F(700, px)) > room) px--;
+      if (g.w(nm, F(700, px)) > room) { while (nm.length > 1 && g.w(nm + '…', F(700, px)) > room) nm = nm.slice(0, -1); nm = nm.trim() + '…'; }
+      g.t(nm, x + w, y + 27, F(700, px), C.ink, 'right'); g.t(m.gradeLine, x + w, y + 58, F(500, 24), C.ink, 'right');
       g.rect(x, y + 96, w, 2, C.line); return 98;
     },
     // what a mother looks for first: the level, the class, its days and the first day
@@ -347,7 +375,8 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
       });
       return h - 8;
     },
-    photo: (m) => (g, x, y, w) => { g.t('아이가 쓴 글', x, y + 34, F(700, 36), C.royal); const ih = Math.round(w * m.photo.height / m.photo.width); g.rect(x, y + 58, w, ih + 4, C.line); if (!g.dry) g.ctx.drawImage(m.photo, x + 2, y + 60, w - 4, ih); return 58 + ih + 4; },
+    // the pages the child wrote on, one under the other
+    photos: (list) => (g, x, y, w) => { g.t('아이가 쓴 글', x, y + 34, F(700, 36), C.royal); let h = 58; list.forEach((p, i) => { if (i) h += 28; const ih = Math.round((w - 4) * p.height / p.width); g.rect(x, y + h, w, ih + 4, C.line); if (!g.dry) g.ctx.drawImage(p, x + 2, y + h + 2, w - 4, ih); h += ih + 4; }); return h; },
     note: (m) => (g, x, y, w) => { const p = 40, L = g.wrap(m.comment, F(400, 31), w - 2 * p), h = p + 34 + 12 + L.length * 47 + p - 10; g.rr(x, y, w, h, 32, C.t1); g.t('선생님 의견', x + p, y + p + 26, F(700, 27), C.royal); L.forEach((l, i) => g.t(l, x + p, y + p + 34 + 12 + 33 + i * 47, F(400, 31), C.ink)); return h; },
     foot: (m) => { const fn = (g, x, y, w) => { let h = 0; m.foot.forEach((s) => { h += g.para(s, x, y + h + 30, F(400, 27), 40, w, C.ink); }); return h; }; fn.tag = 'foot'; return fn; },
   };
@@ -365,9 +394,9 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
   const phone = (m) => tall(m, one(m), 32);
   const ONE_SCREEN = 1690;   // 780 wide and this tall is a phone screen held upright; a longer picture has to be scrolled
   // the details, for the talk or when the family asks: bars, no points
-  function detail(m) { const L = [[0, B.title('자세한 결과')]].concat(more(m).map(([gap, fn], i) => [i ? gap : 44, fn])); if (m.photo) L.push([64, B.photo(m)]); return tall(m, L, 44); }
+  function detail(m) { const L = [[0, B.title('자세한 결과')]].concat(more(m).map(([gap, fn], i) => [i ? gap : 44, fn])); if (m.photos.length) L.push([64, B.photos(m.photos)]); return tall(m, L, 44); }
   // One printed sheet. Left: the level and the class, the strength, the next step, the three areas, the comment. Right: reading, writing, interview.
-  // A second page comes only for the child's own essay page, or when a very long comment pushes something over.
+  // A second page comes only for the page the child wrote on (a third for the second page of an essay), or when a very long comment pushes something over.
   function a4(m) {
     const S = 0.9, W = Math.round(1900 / S), Ht = Math.round(2687 / S), w = 760, gut = 110, x0 = Math.round((W - 2 * w - gut) / 2), cols = [x0, x0 + w + gut];
     const topY = 165, bottom = Ht - 175, d = scratch(), pages = [], rest = [];
@@ -379,15 +408,16 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
     const open = () => { const c = document.createElement('canvas'); c.width = 1900; c.height = 2687; const ctx = c.getContext('2d'); ctx.scale(S, S); const g = G(ctx, false); g.rect(0, 0, W, Ht, C.white); const hh = B.header(m)(g, cols[0], topY, 2 * w + gut); pages.push(c); page = { g, y0: topY + hh + 60 }; };
     const fill = (list, x) => { let y = page.y0, over = false; list.forEach(([gap, fn]) => { const h = fn(d, 0, 0, w), at = y === page.y0 ? y : y + gap; if (over || at + h > bottom) { over = true; rest.push([gap, fn]); return; } fn(page.g, x, at, w); y = at + h; }); };
     open(); fill(left, cols[0]); fill(right, cols[1]);
-    if (rest.length || m.photo) {
+    const beside = rest.length && m.photos.length === 1;   // one photo stands beside what did not fit on the first page; two get a page each
+    if (rest.length) {
       open(); let col = 0, y = page.y0;
-      rest.forEach(([gap, fn]) => { const h = fn(d, 0, 0, w); let at = y === page.y0 ? y : y + gap; if (at + h > bottom && y !== page.y0) { if (col === 0 && !m.photo) col = 1; else { open(); col = 0; } y = page.y0; at = y; } fn(page.g, cols[col], at, w); y = at + h; });
-      if (m.photo) {
-        const alone = !rest.length, room = alone ? 2 * w + gut : w, ratio = m.photo.height / m.photo.width, pw = Math.min(room, Math.floor((bottom - page.y0 - 62) / ratio));
-        if (!alone && col === 1) open();
-        B.photo(m)(page.g, alone ? cols[0] + Math.round((room - pw) / 2) : cols[1], page.y0, pw);
-      }
+      rest.forEach(([gap, fn]) => { const h = fn(d, 0, 0, w); let at = y === page.y0 ? y : y + gap; if (at + h > bottom && y !== page.y0) { if (col === 0 && !beside) col = 1; else { open(); col = 0; } y = page.y0; at = y; } fn(page.g, cols[col], at, w); y = at + h; });
     }
+    m.photos.forEach((p) => {
+      if (!beside) open();
+      const room = beside ? w : 2 * w + gut, pw = Math.min(room, Math.floor((bottom - page.y0 - 62) * p.width / p.height));
+      B.photos([p])(page.g, beside ? cols[1] : cols[0] + Math.round((room - pw) / 2), page.y0, pw);
+    });
     pages.forEach((c, i) => { const ctx = c.getContext('2d'), g = G(ctx, false); g.t(`${m.name} · 레벨테스트 결과`, cols[0], Ht - 92, F(400, 24), C.ink); g.t(`${i + 1} / ${pages.length}`, cols[1] + w, Ht - 92, F(400, 24), C.ink, 'right'); });
     return pages;
   }
@@ -405,7 +435,8 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
    A teacher sees the level tests of their own classes page and types the scores of those children.
    An owner or the director sees every level test, says yes to the level, and gets the picture for the family.
    This page holds no answers, no questions, no level table and no names. All of that comes from the sign-in program after signing in,
-   stays in memory, and is gone when the page closes. Only numbers that were typed and not saved yet are kept on the device, until they are saved. */
+   stays in memory, and is gone when the page closes. Only numbers that were typed and not saved yet are kept on the device, until they are saved.
+   A photo of the child's writing is made small here, without the place and the time a phone writes into its photos, and goes to the program: this page keeps none. */
 (function () {
   'use strict';
   const LT = window.LT, KO = window.KO, LTM = window.LTM, MOM = window.MOM, League = window.League;
@@ -432,7 +463,7 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
 
   let ME = null, K = null, D = null, M = null, TESTS = [], NOW = '', LOADED = 0;
   let view = 'load', cur = null, rec = null, dirty = false, receipt = null, sending = false;
-  let Y = null, base = null, sug = '', photo = null, shield = null, picture = null, drawn = 0, assets = null, notice = '';
+  let Y = null, base = null, sug = '', shield = null, picture = null, drawn = 0, assets = null, notice = '';
 
   const call = (o) => Promise.race([League.call(Object.assign({ token: League.token() }, o)), new Promise((_, no) => setTimeout(() => no(new Error('no answer')), 45000))]);
   const admin = () => ME.role === 'admin';
@@ -465,7 +496,87 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
   // typed, not saved: kept on this device together with the saving it started from. A later saving from another device wins over it.
   const stamp = () => (cur.s ? cur.s.at : '');
   const keep = () => { dirty = true; receipt = null; ls.set(DRAFT + cur.key, { at: Date.now(), base: stamp(), rec }); status(); const rc = $('#rc'); if (rc) rc.innerHTML = ''; };
-  const hasDraft = (t) => { const d = ls.get(DRAFT + t.key); return !!(d && d.base === (t.s ? t.s.at : '')); };
+  const typed = (t) => { const d = ls.get(DRAFT + t.key); return !!(d && d.base === (t.s ? t.s.at : '')); };
+
+  /* ---------- the photo of the child's writing ---------- */
+  // For each child the pages the child wrote on: { src: a small upright JPEG, dirty: not saved yet, gone: taken away and that is not saved yet }.
+  // In memory only. A photo that was not saved is gone when the page closes, and its empty place says so.
+  const PH = {}, LONG = 1500, MOST = 420000, JPEG = 'data:image/jpeg;base64,';
+  const box = (key) => PH[key] || (PH[key] = { p: {}, load: null, done: false, err: '', busy: 0, sending: false });
+  const unsent = (key) => (PH[key] ? Object.keys(PH[key].p).filter((n) => PH[key].p[n].dirty) : []);
+  const pagesOf = (r) => K.forms[r.form][r.paper].pages || [];           // none: this program does not take photos
+  const shown = (key) => Object.keys(box(key).p).map(Number).filter((n) => !box(key).p[n].gone).sort((a, b) => a - b);
+  const saved = (t) => String(t.s && t.s.photo || '').split(',').filter(Boolean).map(Number);
+  const pageList = (L) => L.map((n) => 'page ' + n).join(' and ');
+  const picOf = (src) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(new Error('no picture')); im.src = src; });
+  // drawn on white, no larger than LONG, a quarter turned if asked, and made a JPEG small enough to send. What a phone writes into a photo, the place and the time, stays behind.
+  function small(im, turn, long) {
+    const w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, (long || LONG) / Math.max(w, h)), W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k)), cv = document.createElement('canvas'), x = cv.getContext('2d');
+    cv.width = turn ? H : W; cv.height = turn ? W : H; x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.imageSmoothingQuality = 'high';
+    if (turn) { x.translate(H, 0); x.rotate(Math.PI / 2); } x.drawImage(im, 0, 0, W, H);
+    for (const q of [.76, .66, .56, .46]) { const src = cv.toDataURL('image/jpeg', q); if (src.indexOf(JPEG) !== 0) throw new Error('no jpeg'); if (src.length <= MOST) return src; }
+    if ((long || LONG) < 700) throw new Error('too large'); return small(im, turn, (long || LONG) * .8);
+  }
+  async function takePhoto(page, file) {
+    const key = cur.key, b = box(key); let url = '';
+    b.err = ''; b.busy = page; photoCard();
+    try { url = URL.createObjectURL(file); b.p[page] = { src: small(await picOf(url)), dirty: true }; }
+    catch (e) { b.err = 'This photo could not be read. Take it again here, with “Take photo”.'; }
+    if (url) URL.revokeObjectURL(url); if (b.busy === page) b.busy = 0; photoChanged(key);
+  }
+  async function turnPhoto(page) { const key = cur.key, o = box(key).p[page]; if (!o || o.gone) return; const src = small(await picOf(o.src), true); if (box(key).p[page] !== o) return; box(key).p[page] = { src, dirty: true }; photoChanged(key); }
+  function dropPhoto(page) { const b = box(cur.key); b.err = ''; if (saved(cur).includes(page)) b.p[page] = { gone: true, dirty: true }; else delete b.p[page]; photoChanged(cur.key); }
+  // on the form a photo goes with Save; on the director's page, where there is no Save, it goes at once
+  function photoChanged(key) {
+    if (!cur || cur.key !== key) return; photoCard();
+    if (view === 'form') { receipt = null; const rc = $('#rc'); if (rc) rc.innerHTML = ''; status(); } else if (view === 'result' && unsent(key).length) sendPhotos(cur);
+  }
+  // the photos the program holds for this child, fetched once
+  function loadPhotos(t) {
+    const b = box(t.key); if (saved(t).every((n) => b.p[n])) return Promise.resolve(true);
+    if (!b.load) b.load = (async () => {
+      let r, ok = true; b.err = ''; b.done = false; try { r = await call({ action: 'lvtphoto', key: t.key }); } catch (e) { r = null; }
+      if (!r || !r.ok) ok = false; else for (const f of r.photos) { const src = JPEG + f.img.replace(/-/g, '+').replace(/_/g, '/'); try { await picOf(src); if (!b.p[f.page]) b.p[f.page] = { src }; } catch (e) { ok = false; } }
+      if (ok && !saved(t).every((n) => b.p[n])) ok = false;
+      b.done = true; b.load = null; if (!ok) b.err = 'The photo could not be loaded.'; if (cur && cur.key === t.key) photoCard(); return ok;
+    })();
+    if (cur && cur.key === t.key) photoCard();
+    return b.load;
+  }
+  async function sendPhotos(t) {
+    const b = box(t.key); if (b.sending) return false; b.sending = true; b.err = ''; if (cur === t) photoCard(); let r = null, n;
+    while ((n = unsent(t.key)[0])) {                                     // also what was changed while the one before was on its way
+      const o = b.p[n], p = { action: 'lvtphoto', key: t.key, page: n }; if (o.gone) p.off = '1'; else p.img = o.src.slice(JPEG.length).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      try { r = await call(p); } catch (e) { r = null; }
+      if (!r || !r.ok) break;
+      t.s.photo = r.photo; if (b.p[n] === o) { if (o.gone) delete b.p[n]; else o.dirty = false; }
+    }
+    b.sending = false; const ok = !unsent(t.key).length;
+    if (!ok) b.err = r && r.error === 'signin' ? 'Your sign-in has run out, so the photo is not saved. Sign in again and take it once more.' : r && WHY[r.error] ? WHY[r.error].replace('Press Save again.', 'Try again.') : 'The photo is not saved yet.';
+    if (cur === t) photoCard(); return ok;
+  }
+  // the places for the photos: one for each page the child wrote on (one on Papers 1 and 2, two for an essay)
+  function photoCard() {
+    const e = $('#ph'); if (!e || !cur || !rec) return; const b = box(cur.key), have = saved(cur).filter((n) => !(b.p[n] && b.p[n].gone)), L = shown(cur.key), off = b.sending ? ' disabled' : '', res = view === 'result';
+    const pages = Array.from(new Set(pagesOf(rec).concat(L, have))).sort((x, y) => x - y);
+    e.innerHTML = `<div class="phs">${pages.map((n) => {
+      const o = b.p[n];
+      if (b.busy === n || !o && have.includes(n)) return `<div class="pa off">Page ${n}<span>${b.busy === n ? 'One moment…' : b.load ? 'Loading the photo…' : 'Saved, not loaded'}</span></div>`;
+      return o && !o.gone ? `<figure class="ps"><figcaption>Page ${n}</figcaption><button type="button" class="see" data-see="${n}" aria-label="Page ${n}, larger"><img src="${o.src}" alt="Page ${n}: the child’s writing"></button><div class="acts"><button type="button" class="g" data-turn="${n}"${off}>Turn</button><button type="button" class="g" data-drop="${n}"${off}>Take away</button></div></figure>`
+        : `<label class="pa">Page ${n}<span>Take or choose a photo</span><input type="file" accept="image/*" data-page="${n}" aria-label="A photo of page ${n}"></label>`;
+    }).join('')}</div><p class="stp" role="status">${esc(b.sending ? 'Saving the photo…' : b.err)}</p>${b.err && !b.sending && (res && unsent(cur.key).length || !b.load && have.some((n) => !b.p[n])) ? '<button type="button" class="g" id="b-photo">Try again</button>' : ''}`;
+    const w = $('#phh'), kw = $('#keepw'); if (kw) kw.hidden = !L.length;
+    if (w && res) w.textContent = (L.length || have.length ? 'Tap a page to read it.' : `No photo yet. The teacher can still add ${pageList(pagesOf(rec))}, and so can you.`) + ' A photo is deleted two months after the test.';
+  }
+  let backTo = null;
+  function large(page) {
+    const o = box(cur.key).p[page], e = $('#big'); if (!o || o.gone) return; backTo = page;
+    e.innerHTML = `<img src="${o.src}" alt="Page ${page}: the child’s writing"><p>Tap the page to make it larger.</p><button type="button" class="b" id="b-small">Close</button>`; e.hidden = false; e.scrollTop = 0;
+    $('#main').inert = $('header').inert = true; document.body.style.overflow = 'hidden'; $('#b-small').focus();
+  }
+  // a tap makes the page larger around the place that was tapped, and the next one small again
+  function zoom(im, ev) { const e = $('#big'), r = im.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height; im.classList.toggle('z'); const n = $('p', e); if (n) n.hidden = true; const q = im.getBoundingClientRect(); e.scrollLeft = x * q.width - e.clientWidth / 2; e.scrollTop = y * q.height - e.clientHeight / 2; }
+  function shut() { const e = $('#big'); if (e.hidden) return; e.hidden = true; e.innerHTML = ''; $('#main').inert = $('header').inert = false; document.body.style.overflow = ''; const f = $(`[data-see="${backTo}"]`); if (f) f.focus(); }
 
   /* ---------- loading ---------- */
   function fail() { view = 'fail'; $('#main').innerHTML = '<p class="say">The level tests could not be loaded.<button type="button" class="b" id="again">Try again</button></p>'; }
@@ -490,7 +601,7 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
   function route() {
     const m = /^#([te])=(.+)$/.exec(location.hash || ''); let key = ''; try { key = m ? decodeURIComponent(m[2]) : ''; } catch (e) { key = ''; }
     const t = key ? TESTS.find((x) => x.key === key) : null;
-    document.body.classList.remove('busy'); window.scrollTo(0, 0);
+    shut(); window.scrollTo(0, 0);
     if (!t) { cur = null; rec = null; view = 'list'; return list(); }
     if (admin() && m[1] === 't' && t.s) { view = 'result'; cur = t; return result(); }
     view = 'form'; return openForm(t);
@@ -505,7 +616,7 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
       ['Sent to the family', (t) => t.s && t.s.sent, 1, 1], ['Older than two weeks, no scores', (t) => !t.s && t.open && t.date < back, 1, 1]]
       : [['Today', (t) => t.date === today, 0, 0], ['Earlier', (t) => t.date < today, 1, 0], ['Coming', (t) => t.date > today, 0, 0]];
     const state = (t) => {
-      if (hasDraft(t) && (a || !(t.s && t.s.locked))) return ['wait', 'Not saved yet'];   // after the director's yes a teacher's late numbers count for nothing
+      if (typed(t) && (a || !(t.s && t.s.locked)) || unsent(t.key).length) return ['wait', 'Not saved yet'];   // after the director's yes a teacher's late numbers count for nothing; a photo still does
       if (a) return !t.s ? (t.open ? ['', 'No scores'] : ['', dayName(t.date)]) : !t.s.yes ? ['do', 'Say yes'] : !t.s.sent ? ['wait', 'Send'] : ['ok', 'Sent'];
       return !t.s ? (t.open ? ['do', 'Type the scores'] : ['', 'On the day']) : t.s.locked ? ['ok', 'Yes said'] : ['ok', 'Saved'];
     };
@@ -536,7 +647,7 @@ details{margin-top:.9rem}summary{font-weight:600;color:var(--blue);cursor:pointe
     P.passages.forEach((p) => groups.push([`Reading ${p.n}: ${p.title}`, `${K.reading.pointsEach} points each`, Q.filter((q) => q.n >= p.firstQuestion && q.n <= p.lastQuestion)]));
     $('#main').innerHTML = `<button type="button" class="back" data-go="${a && t.s ? 't' : ''}">‹ ${a && t.s ? 'The result' : 'All level tests'}</button>
 <h1 translate="no">${esc(t.name)}</h1><p class="sub">${esc(when(t))}</p>
-${locked ? '<p class="warn">The director has said yes to the level. Only she can change the scores now.</p>' : !t.open ? '<p class="note">The scores can be saved from the day of the test.</p>' : ''}
+${locked ? `<p class="warn">The director has said yes to the level. Only the director can change the scores now.${pagesOf(rec).length ? ' A photo of the writing can still be added below.' : ''}</p>` : !t.open ? '<p class="note">The scores can be saved from the day of the test.</p>' : ''}
 <div id="rc"></div>
 <section class="card"><h2>The child</h2><div class="grid"><label>School grade<select id="f-grade"><option value="">Choose</option>${opt(LTM.GRADES, rec.grade)}</select></label></div>${rec.grade ? '' : '<p class="stp">Choose the school grade first. The talk and the paper follow from it.</p>'}</section>
 ${!rec.grade ? '' : `${talk ? `<section class="card"><h2>The talk, before the paper</h2><p class="hint">About ten minutes, while the child is fresh. No points. It shows which paper fits.</p>
@@ -550,10 +661,11 @@ ${groups.map(([title, pts, qs]) => `<div class="qg"><div class="gt"><b>${esc(tit
 ${B.map((b, i) => `<div class="er"><div class="el"><b>${esc(b.label)}</b><span>out of ${b.max}</span></div><div class="chips">${chips(i, b.steps)}<input class="num" type="number" inputmode="numeric" min="0" max="${b.max}" data-e="${i}" value="${rec.tb[i] ? rec.essay[i] : ''}" aria-label="${esc(b.label)}, your number">${rec.essay2 ? `<input class="num two" type="number" inputmode="numeric" min="0" max="${b.max}" data-e2="${i}" value="${rec.tb2[i] ? rec.essay2[i] : ''}" aria-label="${esc(b.label)}, the second teacher’s number">` : ''}</div><p class="stp" data-st="${i}"></p></div>`).join('')}
 ${essay ? `<label class="ck"><input type="checkbox" id="f-short"${rec.short ? ' checked' : ''}><span>Fewer than ${D.SHORT} sentences in all. Language counts ${D.SHORT_LANGUAGE} at most.</span></label>` : `<p class="stp">With one sentence only, Language counts ${D.ONE_SENTENCE.language} at most. That is counted by itself.</p>`}
 ${two ? `<label class="ck"><input type="checkbox" id="f-two"${rec.essay2 ? ' checked' : ''}><span>A second teacher has read the writing. Type that teacher’s numbers into the boxes with the dark edge. The two are averaged.</span></label>` : ''}</section>
-<section class="card"><h2>For the director</h2><label>A note, when there is something she should know<textarea id="f-note" maxlength="600" rows="3">${esc(rec.note)}</textarea></label></section>`}
-<div class="bar"><div class="warn" id="msg" role="alert" hidden></div><div><p id="status"></p>${locked ? '' : '<button type="button" class="b" id="b-save">Save</button>'}</div></div>`;
+${pagesOf(rec).length ? `<section class="card" id="phc"><h2>Photo of the writing</h2><p class="hint">The director reads it before saying yes. Only ${pageList(pagesOf(rec))}, where the child wrote, and no question on it. If your phone keeps a copy among your own photos, delete it there.</p><div id="ph"></div></section>` : ''}
+<section class="card"><h2>For the director</h2><label>A note, when there is something to know<textarea id="f-note" maxlength="600" rows="3">${esc(rec.note)}</textarea></label></section>`}
+<div class="bar"><div class="warn" id="msg" role="alert" hidden></div><div><p id="status"></p><button type="button" class="b" id="b-save">Save</button></div></div>`;
     if (locked) $$('#main select, #main input, #main textarea, #main .chip, #main .qb').forEach((e) => { e.disabled = true; });
-    refresh();
+    refresh(); photoCard(); loadPhotos(t);               // the photo can still be added after the director's yes: it changes no score
   }
   function refresh() {
     if (!rec.grade) return status();                     // nothing but the grade is on the page yet
@@ -573,7 +685,11 @@ ${two ? `<label class="ck"><input type="checkbox" id="f-two"${rec.essay2 ? ' che
   function follow() { if (rec.pick || started()) return false; const rt = M.route(rec), g = rt ? rt.paper : LTM.paperFor(rec.grade || LTM.GRADES[0]); if (g === rec.paper) return false; setPaper(rec, g); return true; }
   function status() {
     const e = $('#status'); if (!e) return;
-    if (view === 'form') { e.textContent = sending ? 'Saving…' : dirty ? 'Not saved yet.' : cur.s ? `Saved ${cur.s.at.slice(0, 10) === NOW.slice(0, 10) ? 'at ' + cur.s.at.slice(11) : 'on ' + dayName(cur.s.at.slice(0, 10))}.` : 'Nothing typed yet.'; const b = $('#b-save'); if (b) b.disabled = sending || !cur.open; }
+    if (view === 'form') {
+      const n = unsent(cur.key).length, locked = !!(cur.s && cur.s.locked) && !admin();
+      e.textContent = sending ? (sending === 'photo' ? 'Saving the photo…' : 'Saving…') : dirty ? 'Not saved yet.' : n ? 'The photo is not saved yet.' : cur.s ? `Saved ${cur.s.at.slice(0, 10) === NOW.slice(0, 10) ? 'at ' + cur.s.at.slice(11) : 'on ' + dayName(cur.s.at.slice(0, 10))}.` : 'Nothing typed yet.';
+      const b = $('#b-save'); if (b) { b.disabled = !!sending || !cur.open; b.hidden = locked && !n; }
+    }
   }
   function say(list) { const m = $('#msg'); if (!m) return; m.hidden = !list.length; m.innerHTML = list.map(esc).join('<br>'); }
   function problems() {
@@ -584,23 +700,29 @@ ${two ? `<label class="ck"><input type="checkbox" id="f-two"${rec.essay2 ? ' che
     if (rec.essay2 && rec.tb2.some((x) => !x)) m.push('The second teacher’s numbers are not complete. Type all of them, or take the tick away.');
     return m;
   }
-  const WHY = { test: 'This level test is not on your calendar any more. Ask the office.', early: 'The scores can be saved from the day of the test.', locked: 'The director has said yes to the level. Only she can change the scores now.', busy: 'The program is busy for a moment. Press Save again.', form: 'Something is not filled in as the program expects. Load the page again and try once more.', role: 'This login cannot do that.', why: 'Write one line why the level differs from the score.', yes: 'Say yes to the level first.' };
+  const WHY = { test: 'This level test is not on your calendar any more. Ask the office.', early: 'The scores can be saved from the day of the test.', locked: 'The director has said yes to the level. Only the director can change the scores now.', busy: 'The program is busy for a moment. Press Save again.', form: 'Something is not filled in as the program expects. Load the page again and try once more.', role: 'This login cannot do that.', why: 'Write one line why the level differs from the score.', yes: 'Say yes to the level first.', first: 'The scores of this child are not saved yet. They come first, then the photo.', big: 'This photo is too large. Take it again here, with “Take photo”.' };
   function refused(r) {
     if (!r) return say(['No answer from the program. What you typed is kept on this device: try again in a moment.']);
     if (r.error === 'signin') { League.drop(); return say(['Your sign-in has run out. What you typed is kept on this device. Sign in again, come back to this page and press the button once more.']); }
     say([WHY[r.error] || 'That did not work. Try again in a moment.']);
   }
   async function save() {
-    if (sending) return; const m = problems(); if (m.length) return say(m);
+    if (sending) return;
+    if (cur.s && !dirty && unsent(cur.key).length) {      // the scores stand as they are: only the photo goes
+      const t = cur; say([]); sending = 'photo'; status(); const ok = await sendPhotos(t); sending = false; if (cur !== t) return;
+      status(); if (ok && admin()) return go('t', t.key); if (ok) { receipt = { photo: true }; showReceipt(); } return;
+    }
+    const m = problems(); if (m.length) return say(m);
     say([]); sending = true; status(); const r0yes = cur.s && cur.s.yes;
     const wrong = rec.wrong.map((x) => (x ? 1 : 0)).join(''), essay = rec.essay.join(','), essay2 = rec.essay2 ? rec.essay2.join(',') : '', iv = rec.iv.join('');
     let r; try { r = await call({ action: 'lvtsave', key: cur.key, grade: rec.grade, paper: rec.paper, form: rec.form, wrong, essay, essay2, short: rec.short ? '1' : '', iv, note: rec.note }); } catch (e) { r = null; }
     sending = false;
     if (!r || !r.ok) { refused(r); return status(); }
-    ls.del(DRAFT + cur.key); dirty = false;
+    ls.del(DRAFT + cur.key); dirty = false; const child = cur;
     cur.s = Object.assign({}, cur.s || {}, { paper: rec.paper, form: rec.form, wrong, essay, essay2, short: rec.short ? 1 : 0, iv, note: rec.note.trim(), at: r.at, locked: cur.s && cur.s.locked ? 1 : 0 });
     if (r.second) cur.s.second = 1; else delete cur.s.second;
     cur.grade = rec.grade;
+    if (unsent(cur.key).length) { sending = 'photo'; status(); await sendPhotos(cur); sending = false; if (cur !== child) return; }   // the scores are saved now, whatever becomes of the photo
     if (admin()) {
       const key = cur.key, had = !!r0yes; await load(true); const t2 = TESTS.find((x) => x.key === key) || cur;
       if (Y && Y.key === key) Y.level = '';                // the level is read again from the new scores; the words typed for the family stay
@@ -610,8 +732,10 @@ ${two ? `<label class="ck"><input type="checkbox" id="f-two"${rec.essay2 ? ' che
     receipt = r; form(); showReceipt(); window.scrollTo(0, 0);
   }
   function showReceipt() {
-    const r = receipt, rc = $('#rc'); if (!r || !rc) return; const s = r.said || {};
-    rc.innerHTML = `<div class="done" role="status"><b>Saved at ${esc(String(r.at).slice(11))}.</b><p>${esc(paperName(rec.paper))}, Form ${esc(rec.form)} · Words ${s.words} of ${s.wordsOf} right · Reading ${s.reading} of ${s.readingOf} right · Writing ${s.writing} of ${s.writingOf}.</p><p>The director sees the scores now and tells the family the level.</p>${r.second ? '<p><b>Close to a border.</b> The total is 1 to 3 points under the next band. Ask a second teacher to read the writing, tick the box under the writing and type that teacher’s numbers.</p>' : ''}</div>`;
+    const r = receipt, rc = $('#rc'); if (!r || !rc) return; const s = r.said || {}, L = shown(cur.key), wait = unsent(cur.key).length;
+    if (r.photo) { rc.innerHTML = `<div class="done" role="status"><b>${L.length ? 'The photo is saved.' : 'The photo is taken away.'}</b></div>`; window.scrollTo(0, 0); return; }
+    const ph = wait ? '<p><b>The photo is not saved yet.</b> Press Save once more.</p>' : L.length ? `<p>With the photo of ${pageList(L)}.</p>` : pagesOf(rec).length ? '<p>No photo of the writing yet. If you can, add it below: the director reads it before saying yes.</p>' : '';
+    rc.innerHTML = `<div class="done" role="status"><b>Saved at ${esc(String(r.at).slice(11))}.</b><p>${esc(paperName(rec.paper))}, Form ${esc(rec.form)} · Words ${s.words} of ${s.wordsOf} right · Reading ${s.reading} of ${s.readingOf} right · Writing ${s.writing} of ${s.writingOf}.</p>${ph}<p>The director sees the scores now and tells the family the level.</p>${r.second ? '<p><b>Close to a border.</b> The total is 1 to 3 points under the next band. Ask a second teacher to read the writing, tick the box under the writing and type that teacher’s numbers.</p>' : ''}</div>`;
   }
 
   /* ---------- the result: the director's yes and the family's picture ---------- */
@@ -619,7 +743,7 @@ ${two ? `<label class="ck"><input type="checkbox" id="f-two"${rec.essay2 ? ' che
     const t = cur, s = t.s; rec = fromServer(t); sending = false;
     base = LT.score(Object.assign({}, rec, { chosen: 0 }), K, D); sug = rec.paper === 'g1' && base.band === 0 ? 'talk' : String(base.suggested);
     const say0 = s.say || {};
-    if (!Y || Y.key !== t.key) { Y = { key: t.key, level: s.yes || sug, why: s.why || '', comment: say0.comment || '', tip: say0.tip || '', first: say0.first || '', extra: say0.extra || '', price: say0.price || '', dirty: false }; photo = null; }
+    if (!Y || Y.key !== t.key) { Y = { key: t.key, level: s.yes || sug, why: s.why || '', comment: say0.comment || '', tip: say0.tip || '', first: say0.first || '', extra: say0.extra || '', price: say0.price || '', dirty: false, ph: true }; }
     if (!Y.level) { Y.level = s.yes || sug; Y.why = s.why || ''; }
     const P = K.forms[rec.form][rec.paper], cls = sug === 'talk' ? null : M.classOf(base.suggested), flags = [], foot = ls.get(FOOT) || {};
     if (String(s.level) !== sug || String(s.total) !== String(base.total)) flags.push('This page and the program count differently. Load the page again before you say yes.');
@@ -641,6 +765,8 @@ ${flags.length ? `<ul class="flags">${flags.map((f) => `<li>${esc(f)}</li>`).joi
 ${iv ? `<p class="kv"><b>The talk:</b> ${iv}</p>` : ''}${s.note ? `<p class="kv"><b>The teacher’s note:</b> <span translate="no">${esc(s.note)}</span></p>` : ''}
 <p class="kv">Typed by ${esc(s.byName || s.by)}, ${esc(at(s.at))}.</p>
 <div class="acts"><button type="button" class="g" data-go="e">Change the scores, or add a second reading</button></div></section>
+${pagesOf(rec).length || s.photo ? `<section class="card" id="phc"><h2>The child’s writing</h2><p class="hint" id="phh"></p><div id="ph"></div>
+<label class="ck" id="keepw" hidden><input type="checkbox" id="y-ph"${Y.ph ? ' checked' : ''}><span>Show it in the details and on the A4 sheet. It is never on the first picture.</span></label></section>` : ''}
 <section class="card"><h2>The level</h2>
 <p class="sug">${cls ? `The score suggests <b>Level ${base.suggested}</b>: <span lang="ko">${esc(cls.name)}</span>, ${esc(cls.en)}.` : 'The score names no level: the class is found in a talk with the family.'}</p>
 <div class="chips" id="lv">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" class="chip${String(n) === sug ? ' sg' : ''}" data-lv="${n}">${n}</button>`).join('')}${sug === 'talk' ? '<button type="button" class="chip sg" data-lv="talk">After a talk</button>' : ''}</div>
@@ -652,19 +778,18 @@ ${iv ? `<p class="kv"><b>The talk:</b> ${iv}</p>` : ''}${s.note ? `<p class="kv"
 <label>First class. Empty: the date below.<input type="text" id="y-first" maxlength="200" value="${esc(Y.first)}" autocomplete="off"></label><p class="stp" id="offerauto"></p>
 <label>One more line under the class<input type="text" id="y-extra" maxlength="200" value="${esc(Y.extra)}" autocomplete="off"></label>
 <label>Price line. Empty until the price is settled.<input type="text" id="y-price" maxlength="200" value="${esc(Y.price)}" autocomplete="off"></label>
-<label>Line under every result made on this device, such as League’s phone number<input type="text" id="y-contact" maxlength="80" value="${esc(foot.contact || '')}" autocomplete="off"></label>
-<label>Photo of the writing page, for the details and the A4 sheet. It is not kept.<input type="file" id="y-photo" accept="image/*" style="max-width:100%"></label></details>
+<label>Line under every result made on this device, such as League’s phone number<input type="text" id="y-contact" maxlength="80" value="${esc(foot.contact || '')}" autocomplete="off"></label></details>
 <img id="pv" alt="The result as the family sees it" hidden><p class="stp" id="pvnote">Making the picture…</p>
 <div class="acts" id="acts"></div>
 <label class="ck" id="sentw" hidden><input type="checkbox" id="y-sent"><span>Sent to the family</span></label></section>
 <div class="bar"><div class="warn" id="msg" role="alert" hidden></div><div><p id="status"></p><span id="bb"></span></div></div>`;
-    notice = ''; refreshResult(); draw();
+    notice = ''; refreshResult(); photoCard(); loadPhotos(t); draw();
   }
   // the level she is about to say yes to, as the sums understand it: 0 = the level of the score
   const chosen = () => (Y.level === 'talk' ? 0 : sug === 'talk' ? +Y.level : +Y.level === base.suggested ? 0 : +Y.level);
-  function modelNow() {
+  function modelNow(photos) {
     const foot = ls.get(FOOT) || {}, r0 = Object.assign({}, rec, { chosen: chosen(), name: cur.name, date: cur.date, comment: Y.comment, tip: Y.tip, first: Y.first, extra: Y.extra, price: Y.price });
-    return { rec: r0, r: LT.score(r0, K, D), x: { shield, photo, contact: foot.contact || '' } };
+    return { rec: r0, r: LT.score(r0, K, D), x: { shield, photos: photos || [], contact: foot.contact || '' } };
   }
   const same = () => { const s = cur.s, y = s.say || {}; return !!s.yes && !Y.dirty && s.yes === Y.level && ['comment', 'tip', 'first', 'extra', 'price'].every((k) => (y[k] || '') === Y[k].trim()) && (s.why || '') === (Y.level === sug ? '' : Y.why.trim()); };
   function refreshResult() {
@@ -687,7 +812,12 @@ ${iv ? `<p class="kv"><b>The talk:</b> ${iv}</p>` : ''}${s.note ? `<p class="kv"
     });
     return assets;
   }
-  async function made() { await getAssets(); const m = modelNow(), md = M.model(m.rec, m.r, m.x); await MOM.ready(md); return md; }
+  async function made(photos) { await getAssets(); const m = modelNow(photos), md = M.model(m.rec, m.r, m.x); await MOM.ready(md); return md; }
+  // the pages of the child's writing for the details and the A4 sheet
+  async function writing() {
+    if (!Y.ph) return []; const t = cur, ok = await loadPhotos(t); say(ok ? [] : ['The photo of the writing could not be loaded, so it is not on this picture.']);
+    return Promise.all(shown(t.key).map((n) => picOf(box(t.key).p[n].src)));
+  }
   async function draw() {
     const n = ++drawn; let md; try { md = await made(); } catch (e) { md = null; }
     if (n !== drawn || view !== 'result') return; const im = $('#pv'), note = $('#pvnote'); if (!im) return;
@@ -703,9 +833,9 @@ ${iv ? `<p class="kv"><b>The talk:</b> ${iv}</p>` : ''}${s.note ? `<p class="kv"
     const md = await made(); picture = MOM.phone(md); const b = await blobOf(picture), f = window.File ? new File([b], fileName('결과'), { type: 'image/png' }) : null;
     if (f && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch (e) { /* closed without sharing */ } } else down(b, fileName('결과'));
   }
-  async function savePic(detail) { const md = await made(), c = detail ? MOM.detail(md) : MOM.phone(md); down(await blobOf(c), fileName(detail ? '자세한 결과' : '결과')); }
+  async function savePic(detail) { const md = await made(detail ? await writing() : []), c = detail ? MOM.detail(md) : MOM.phone(md); down(await blobOf(c), fileName(detail ? '자세한 결과' : '결과')); }
   async function printA4() {
-    const md = await made(), pages = MOM.a4(md), box = $('#print'); box.innerHTML = '';
+    const md = await made(await writing()), pages = MOM.a4(md), box = $('#print'); box.innerHTML = '';
     await Promise.all(pages.map((c) => new Promise((res) => { const im = new Image(); im.onload = res; im.onerror = res; im.src = c.toDataURL('image/png'); box.appendChild(im); })));
     window.print();
   }
@@ -733,7 +863,13 @@ ${iv ? `<p class="kv"><b>The talk:</b> ${iv}</p>` : ''}${s.note ? `<p class="kv"
     if (meB) { mn.hidden = !mn.hidden; meB.setAttribute('aria-expanded', String(!mn.hidden)); return; }
     if (!ev.target.closest('#mn') && !mn.hidden) { mn.hidden = true; $('#me').setAttribute('aria-expanded', 'false'); }
     if (ev.target.closest('#out')) { ev.preventDefault(); drafts().forEach(ls.del); ls.del(FOOT); League.out(); return; }
+    if (ev.target.matches('#big img')) return zoom(ev.target, ev);
     const b = ev.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
+    if (b.id === 'b-small') return shut();
+    if (b.id === 'b-photo') return void (unsent(cur.key).length ? sendPhotos(cur) : loadPhotos(cur));
+    if (d.see) return large(+d.see);
+    if (d.turn) return turnPhoto(+d.turn);
+    if (d.drop) return dropPhoto(+d.drop);
     if (b.id === 'again') { $('#main').innerHTML = '<p class="say">Loading the level tests…</p>'; return void load().then((ok) => { if (ok) route(); }); }
     if (d.key !== undefined) return go(admin() && (TESTS.find((x) => x.key === d.key) || {}).s ? 't' : 'e', d.key);
     if (d.go !== undefined) return d.go ? go(d.go, cur.key) : go('');
@@ -767,9 +903,10 @@ ${iv ? `<p class="kv"><b>The talk:</b> ${iv}</p>` : ''}${s.note ? `<p class="kv"
   });
   document.addEventListener('change', (ev) => {
     const t = ev.target, id = t.id;
+    if (t.dataset.page) { const f = t.files && t.files[0]; if (f) takePhoto(+t.dataset.page, f); return; }
     if (view === 'form') {
       if (id === 'f-grade') { rec.grade = t.value; follow(); keep(); form(); }
-      else if (id === 'f-paper') { setPaper(rec, t.value); rec.pick = true; keep(); form(); }
+      else if (id === 'f-paper') { setPaper(rec, t.value); rec.pick = true; keep(); shown(cur.key).filter((n) => !pagesOf(rec).includes(n)).forEach(dropPhoto); form(); }
       else if (id === 'f-form') { setPaper(rec, null, t.value); keep(); form(); }
       else if (id === 'f-short') { rec.short = t.checked; keep(); }
       else if (id === 'f-two') { const n = rec.essay.length; rec.essay2 = t.checked ? Array(n).fill(0) : null; rec.tb2 = t.checked ? Array(n).fill(false) : null; keep(); form(); }
@@ -777,10 +914,10 @@ ${iv ? `<p class="kv"><b>The talk:</b> ${iv}</p>` : ''}${s.note ? `<p class="kv"
       else if (t.dataset.e2 !== undefined && rec.essay2) t.value = rec.tb2[+t.dataset.e2] ? rec.essay2[+t.dataset.e2] : '';
     } else if (view === 'result') {
       if (id === 'y-sent') sent(t.checked);
-      else if (id === 'y-photo') { const f = t.files && t.files[0]; if (!f) { photo = null; return; } const im = new Image(); im.onload = () => { photo = im; }; im.src = URL.createObjectURL(f); }
+      else if (id === 'y-ph') Y.ph = t.checked;
     }
   });
-  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { $('#mn').hidden = true; $('#me').setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { shut(); $('#mn').hidden = true; $('#me').setAttribute('aria-expanded', 'false'); } });
   // the address after # says which child is open. A step back or forward changes it, and that alone is listened to: listening to the history as well would draw every page twice.
   window.addEventListener('hashchange', () => { if (ME) route(); });
   // back on the list after a while: the list is read again, so a yes or a saving from another device shows
