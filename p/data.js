@@ -1,5 +1,5 @@
 /* SAMPLE DATA ONLY: a made-up child. Same shape as the League Parent API (?a=child). */
-window.RUBRIC=[{k:'hook',ko:'도입',en:'Hook',max:10},{k:'bridge',ko:'연결',en:'Bridge',max:4},{k:'thesis',ko:'주제문',en:'Thesis',max:22},{k:'body',ko:'본론',en:'Body',max:30},{k:'conclusion',ko:'결론',en:'Conclusion',max:12},{k:'language',ko:'어휘·문법',en:'Language',max:22}];
+window.RUBRIC=[{k:'hook',ko:'도입',en:'Hook',max:10},{k:'bridge',ko:'연결',en:'Bridge',max:4},{k:'thesis',ko:'주제문',en:'Thesis',max:14},{k:'body',ko:'본론',en:'Body',max:42},{k:'conclusion',ko:'결론',en:'Conclusion',max:8},{k:'language',ko:'어휘·문법',en:'Language',max:22}];
 window.scanUrl=id=>'/p/scans/'+id+'.jpg';
 window.CHILD={
 "student": {
@@ -122,8 +122,8 @@ window.CHILD={
 "scores": {
 "hook": 7,
 "bridge": 2,
-"thesis": 16,
-"body": 21,
+"thesis": 14,
+"body": 23,
 "conclusion": 7,
 "language": 13
 },
@@ -145,8 +145,8 @@ window.CHILD={
 "scores": {
 "hook": 7,
 "bridge": 3,
-"thesis": 16,
-"body": 22,
+"thesis": 14,
+"body": 24,
 "conclusion": 8,
 "language": 15
 },
@@ -168,8 +168,8 @@ window.CHILD={
 "scores": {
 "hook": 7,
 "bridge": 3,
-"thesis": 16,
-"body": 22,
+"thesis": 14,
+"body": 24,
 "conclusion": 7,
 "language": 15
 },
@@ -191,9 +191,9 @@ window.CHILD={
 "scores": {
 "hook": 7,
 "bridge": 3,
-"thesis": 18,
-"body": 23,
-"conclusion": 9,
+"thesis": 14,
+"body": 28,
+"conclusion": 8,
 "language": 16
 },
 "total": 76,
@@ -214,9 +214,9 @@ window.CHILD={
 "scores": {
 "hook": 10,
 "bridge": 3,
-"thesis": 18,
-"body": 24,
-"conclusion": 9,
+"thesis": 14,
+"body": 29,
+"conclusion": 8,
 "language": 17
 },
 "total": 81,
@@ -237,9 +237,9 @@ window.CHILD={
 "scores": {
 "hook": 10,
 "bridge": 3,
-"thesis": 20,
-"body": 25,
-"conclusion": 9,
+"thesis": 14,
+"body": 32,
+"conclusion": 8,
 "language": 17
 },
 "total": 84,
@@ -260,9 +260,9 @@ window.CHILD={
 "scores": {
 "hook": 10,
 "bridge": 4,
-"thesis": 20,
-"body": 26,
-"conclusion": 10,
+"thesis": 12,
+"body": 36,
+"conclusion": 8,
 "language": 18
 },
 "total": 88,
@@ -283,9 +283,9 @@ window.CHILD={
 "scores": {
 "hook": 10,
 "bridge": 4,
-"thesis": 22,
-"body": 27,
-"conclusion": 10,
+"thesis": 14,
+"body": 37,
+"conclusion": 8,
 "language": 20
 },
 "total": 93,
