@@ -106,7 +106,7 @@ body{background:#fff}
  <section class="qf" id="form"><h2 class="sr">신청</h2>
   <div class="sw" role="tablist" aria-label="신청하실 내용">
    <button type="button" role="tab" id="q-level" aria-controls="p-level" aria-selected="true">레벨테스트<small>지필 + 인터뷰</small></button>
-   <button type="button" role="tab" id="q-seminar" aria-controls="p-seminar" aria-selected="false" tabindex="-1">학부모 설명회<small>2월 4·5·6일 오전 10시</small></button>
+   <button type="button" role="tab" id="q-seminar" aria-controls="p-seminar" aria-selected="false" tabindex="-1">학부모 설명회<small>2월 4·5일 오전 10시</small></button>
   </div>
   <div class="bd" id="p-level" role="tabpanel" aria-labelledby="q-level">
   <form class="fm" name="level-test" data-from="poster" method="POST" action="/thanks.html">
@@ -133,7 +133,7 @@ body{background:#fff}
   </form></div>
   <div class="bd" id="p-seminar" role="tabpanel" aria-labelledby="q-seminar" hidden><div id="s-card">
   <form class="fm" name="seminar" method="POST">
-    <fieldset class="wd sd" id="s-days"><legend>날짜 <small>모두 오전 10시</small></legend><p><label><input type="radio" name="day" value="2027-02-04 10:00" data-w="2월 4일(목) 오전 10시"><span><small>목요일</small>2월 4일</span></label><label><input type="radio" name="day" value="2027-02-05 10:00" data-w="2월 5일(금) 오전 10시"><span><small>금요일</small>2월 5일</span></label><label><input type="radio" name="day" value="2027-02-06 10:00" data-w="2월 6일(토) 오전 10시"><span><small>토요일</small>2월 6일</span></label></p></fieldset>
+    <fieldset class="wd sd" id="s-days"><legend>날짜 <small>모두 오전 10시</small></legend><p style="grid-template-columns:repeat(2,minmax(0,1fr))"><label><input type="radio" name="day" value="2027-02-04 10:00" data-w="2월 4일(목) 오전 10시"><span><small>목요일</small>2월 4일</span></label><label><input type="radio" name="day" value="2027-02-05 10:00" data-w="2월 5일(금) 오전 10시"><span><small>금요일</small>2월 5일</span></label></p></fieldset>
     <div class="g k"><label>학부모 이름<input id="s-name" type="text" name="name" required maxlength="60" autocomplete="name"></label>
     <label>자녀 학년<select id="s-grade" name="grade" required><option value="">선택</option><option>6세</option><option>7세</option><option>예비 초1</option><option>초1</option><option>초2</option><option>초3</option><option>초4</option><option>초5</option><option>초6</option><option>중1</option><option>중2</option><option>중3</option><option>기타</option></select></label>
     <label>연락처<input id="s-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" required placeholder="010-0000-0000"></label>
